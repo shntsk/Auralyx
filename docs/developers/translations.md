@@ -20,12 +20,12 @@ locale resolution (`Language::resolve`) and plural categories (`plural_category`
 
 `i18n/en.json` is the canonical English source catalog extracted from Android's `strings*.xml` and
 every client's translation calls. Each target language (`i18n/es.json`, `i18n/pl.json`,
-`i18n/zh-Hans.json`, `i18n/zh-Hant.json`) uses the same JSON structure:
+`i18n/pt-BR.json`, `i18n/zh-Hans.json`, `i18n/zh-Hant.json`) uses the same JSON structure:
 
 - `strings`: map from canonical English string to its translation. Placeholders (`%s`, `%d`,
   `%1$s`, `{name}`, ...) must match the source string.
 - `plurals`: map from plural key (such as `"songs"` or `"albums"`) to CLDR quantity forms
-  (`one` and `other`; Polish adds `few` and `many`; Chinese has only `other`).
+  (`one` and `other`; Polish adds `few` and `many`; Brazilian Portuguese adds `many` for exact integer millions; Chinese has only `other`).
 - `arrays`: map from array key (such as `"stats_weekdays"`) to a list of the same length as `en`.
 - `android_overrides` (optional): per-Android-resource-name override when two Android resources
   share the same English string but need different translations in context.
