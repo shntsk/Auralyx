@@ -247,7 +247,7 @@
       "other": "Obrigado por %d meses de apoio."
     },
     "sync_confirm_leaves": {
-      "one": "%1$s deixará de sincronizar com seu outro dispositivo.",
+      "one": "%1$s deixará de sincronizar com mais %2$d dispositivo.",
       "many": "%1$s deixará de sincronizar com seus outros %2$d dispositivos.",
       "other": "%1$s deixará de sincronizar com seus outros %2$d dispositivos."
     },
