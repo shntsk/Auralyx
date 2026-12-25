@@ -109,7 +109,7 @@ jobs:
           printf '%s\n' "$entries" | grep -Fq 'lib/arm64-v8a/'
           printf '%s\n' "$entries" | grep -Fq 'lib/x86_64/'
       - name: Check startup, search and playback on the test emulator
-
+        env:
           ANDROID_SERIAL: emulator-5554
           NORI_E2E_SERVER: local
           PLAYBACK: ${{ inputs.playback }}
