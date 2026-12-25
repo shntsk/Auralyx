@@ -12,6 +12,7 @@ export type LocaleBundle = {
 const loaders: Record<string, () => Promise<{ default: LocaleBundle }>> = {
   es: () => import("../i18n/es.json") as Promise<{ default: LocaleBundle }>,
   pl: () => import("../i18n/pl.json") as Promise<{ default: LocaleBundle }>,
+  "pt-BR": () => import("../i18n/pt-BR.json") as Promise<{ default: LocaleBundle }>,
   "zh-Hans": () => import("../i18n/zh-Hans.json") as Promise<{ default: LocaleBundle }>,
   "zh-Hant": () => import("../i18n/zh-Hant.json") as Promise<{ default: LocaleBundle }>,
 };
@@ -60,6 +61,8 @@ class I18n {
     const table = this.categories;
     const cycle = table.length / 2;
     const at = Math.abs(Math.trunc(n));
+    // CLDR Portuguese uses `many` for exact integer millions, outside the 100-count cycle.
+    if (this.lang === "pt-BR" && at > 0 && at % 1_000_000 === 0) return "many";
     return (at < table.length ? table[at] : table[cycle + (at % cycle)]) ?? "other";
   }
 }
