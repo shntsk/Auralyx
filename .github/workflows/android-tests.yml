@@ -129,6 +129,14 @@ jobs:
           if [[ "$PLAYBACK" == true ]]; then
             tools/smoke.sh --only launch,play,controls,queue,crashes
           fi
+      - name: Upload the tested debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: nori-android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
       - if: (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/candidate/')) && steps.dev-music.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
