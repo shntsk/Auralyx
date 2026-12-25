@@ -191,6 +191,7 @@ pub enum Language {
     Polish,
     ChineseSimplified,
     ChineseTraditional,
+    PortugueseBrazil,
 }
 
 impl Language {
@@ -203,6 +204,7 @@ impl Language {
             Language::Polish => Some("pl"),
             Language::ChineseSimplified => Some("zh-Hans"),
             Language::ChineseTraditional => Some("zh-Hant"),
+            Language::PortugueseBrazil => Some("pt-BR"),
         }
     }
 
@@ -219,6 +221,8 @@ impl Language {
             "es"
         } else if primary.eq_ignore_ascii_case("pl") {
             "pl"
+        } else if primary.eq_ignore_ascii_case("pt") {
+            "pt-BR"
         } else if primary.eq_ignore_ascii_case("zh") {
             // The script decides when it is given; otherwise Taiwan, Hong Kong and Macau write Traditional.
             let rest: Vec<&str> = subtags.collect();
@@ -251,6 +255,9 @@ pub fn plural_category(lang: &str, count: u64) -> PluralCategory {
     if primary.eq_ignore_ascii_case("zh") {
         // Chinese counts with a measure word and never inflects for number.
         PluralCategory::Other
+    } else if primary.eq_ignore_ascii_case("pt") {
+        // CLDR Portuguese: zero and one use `one`; exact integer millions use `many`.
+        if count <= 1 { PluralCategory::One } else if count % 1_000_000 == 0 { PluralCategory::Many } else { PluralCategory::Other }
     } else if primary.eq_ignore_ascii_case("pl") {
         let mod10 = count % 10;
         let mod100 = count % 100;
@@ -4408,11 +4415,14 @@ mod tests {
         assert_eq!(Language::System.resolve("es-ES"), "es");
         assert_eq!(Language::System.resolve("es_419.UTF-8"), "es");
         assert_eq!(Language::System.resolve("pl_PL.UTF-8"), "pl");
+        assert_eq!(Language::System.resolve("pt-BR"), "pt-BR");
+        assert_eq!(Language::System.resolve("pt_BR.UTF-8"), "pt-BR");
         assert_eq!(Language::System.resolve("de-DE"), "en");
         assert_eq!(Language::System.resolve(""), "en");
         assert_eq!(Language::English.resolve("pl_PL.UTF-8"), "en");
         assert_eq!(Language::Spanish.resolve("en-US"), "es");
         assert_eq!(Language::Polish.resolve("en-US"), "pl");
+        assert_eq!(Language::PortugueseBrazil.resolve("en-US"), "pt-BR");
         for (locale, tag) in [
             ("zh", "zh-Hans"),
             ("zh-CN", "zh-Hans"),
@@ -4429,10 +4439,12 @@ mod tests {
         assert_eq!(Language::ChineseTraditional.resolve("zh-CN"), "zh-Hant");
         assert_eq!(set_by_name(&StoredPrefs::default(), "language", "CHINESE_SIMPLIFIED").map(|c| c.prefs.language), Some(Language::ChineseSimplified));
         assert_eq!(set_by_name(&StoredPrefs::default(), "language", "SPANISH").map(|c| c.prefs.language), Some(Language::Spanish));
+        assert_eq!(set_by_name(&StoredPrefs::default(), "language", "PORTUGUESE_BRAZIL").map(|c| c.prefs.language), Some(Language::PortugueseBrazil));
 
         use PluralCategory::*;
         assert_eq!([0, 1, 2, 5].map(|n| plural_category("en", n)), [Other, One, Other, Other]);
         assert_eq!([0, 1, 2, 5].map(|n| plural_category("es", n)), [Other, One, Other, Other]);
+        assert_eq!([0, 1, 2, 999_999, 1_000_000, 2_000_000].map(|n| plural_category("pt-BR", n)), [One, One, Other, Other, Many, Many]);
         assert_eq!([0, 1, 2, 3, 4, 5, 11, 12, 14, 21, 22, 24, 25, 112, 122].map(|n| plural_category("pl", n)), [Many, One, Few, Few, Few, Many, Many, Many, Many, Many, Few, Few, Many, Many, Few]);
         assert_eq!([0, 1, 2, 5].map(|n| plural_category("zh-Hant", n)), [Other, Other, Other, Other]);
     }
