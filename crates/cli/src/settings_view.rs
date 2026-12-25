@@ -1700,6 +1700,7 @@ fn option_words(name: &str, v: &str) -> String {
         ("language", "POLISH") => "Polski".into(),
         ("language", "CHINESE_SIMPLIFIED") => "简体中文".into(),
         ("language", "CHINESE_TRADITIONAL") => "繁體中文".into(),
+        ("language", "PORTUGUESE_BRAZIL") => "Português (Brasil)".into(),
         ("autoFill", "OFF") => tr("Stop").into(),
         ("autoFill", "SONGS") => tr("Add songs").into(),
         ("autoFill", "ALBUMS") => tr("Add albums").into(),
@@ -2388,7 +2389,7 @@ mod tests {
                     if title == "Appearance"
                         && options.iter().map(|o| o.0.as_str()).collect::<Vec<_>>() == ["System", "Day", "Night", "Midnight"]
                         && lang_title == "Language"
-                        && lang_opts.iter().map(|o| o.0.as_str()).collect::<Vec<_>>() == ["System", "English", "Español", "Polski", "简体中文", "繁體中文"]
+                        && lang_opts.iter().map(|o| o.0.as_str()).collect::<Vec<_>>() == ["System", "English", "Español", "Polski", "简体中文", "繁體中文", "Português (Brasil)"]
             ),
             "{theme:?}"
         );
