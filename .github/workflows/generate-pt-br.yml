@@ -1,0 +1,30 @@
+name: Generate Brazilian Portuguese resources
+
+on:
+  push:
+    branches: [candidate/pt-br]
+    paths:
+      - ".github/workflows/generate-pt-br.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Generate all client translations
+        run: python3 tools/i18n.py generate
+      - name: Commit generated files and remove this one-off workflow
+        run: |
+          git rm .github/workflows/generate-pt-br.yml
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "build(i18n): generate Brazilian Portuguese client resources"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
