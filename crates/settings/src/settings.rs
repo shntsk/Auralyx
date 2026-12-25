@@ -257,7 +257,7 @@ pub fn plural_category(lang: &str, count: u64) -> PluralCategory {
         PluralCategory::Other
     } else if primary.eq_ignore_ascii_case("pt") {
         // CLDR Portuguese: zero and one use `one`; exact integer millions use `many`.
-        if count <= 1 { PluralCategory::One } else if count % 1_000_000 == 0 { PluralCategory::Many } else { PluralCategory::Other }
+        if count <= 1 { PluralCategory::One } else if count.is_multiple_of(1_000_000) { PluralCategory::Many } else { PluralCategory::Other }
     } else if primary.eq_ignore_ascii_case("pl") {
         let mod10 = count % 10;
         let mod100 = count % 100;
