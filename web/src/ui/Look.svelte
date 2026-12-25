@@ -32,6 +32,7 @@
 
   const kanji: Record<string, string> = { SPRING: "kanji-spring", SUMMER: "kanji-summer", AUTUMN: "kanji-autumn", WINTER: "kanji-winter" };
   const themes = ["SYSTEM", "LIGHT", "DARK", "MIDNIGHT"];
+  // Match the core Language variants; each explicit choice has a lazy-loaded catalog.
   const languages = ["SYSTEM", "ENGLISH", "SPANISH", "POLISH", "CHINESE_SIMPLIFIED", "CHINESE_TRADITIONAL", "PORTUGUESE_BRAZIL"];
   const following = $derived(look.season === "FOLLOW");
   /** The tile worn: the calendar's while following. */
