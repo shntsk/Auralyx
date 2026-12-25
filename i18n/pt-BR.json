@@ -1,227 +1,280 @@
 {
   "arrays": {
     "stats_weekdays": [
-      "Mondays",
-      "Tuesdays",
-      "Wednesdays",
-      "Thursdays",
-      "Fridays",
-      "Saturdays",
-      "Sundays"
+      "às segundas-feiras",
+      "às terças-feiras",
+      "às quartas-feiras",
+      "às quintas-feiras",
+      "às sextas-feiras",
+      "aos sábados",
+      "aos domingos"
     ]
   },
   "plurals": {
     "albums": {
-      "one": "%d album",
-      "other": "%d albums"
+      "one": "%d álbum",
+      "many": "%d álbuns",
+      "other": "%d álbuns"
     },
     "analysis_offer_title": {
-      "one": "Analyze %d downloaded song?",
-      "other": "Analyze %d downloaded songs?"
+      "one": "Analisar %d música baixada?",
+      "many": "Analisar %d músicas baixadas?",
+      "other": "Analisar %d músicas baixadas?"
     },
     "artists": {
-      "one": "%d artist",
-      "other": "%d artists"
+      "one": "%d artista",
+      "many": "%d artistas",
+      "other": "%d artistas"
     },
     "car_song_count": {
-      "one": "%1$d song",
-      "other": "%1$d songs"
+      "one": "%1$d música",
+      "many": "%1$d músicas",
+      "other": "%1$d músicas"
     },
     "download_ask_title": {
-      "one": "Download %d song?",
-      "other": "Download %d songs?"
+      "one": "Baixar %d música?",
+      "many": "Baixar %d músicas?",
+      "other": "Baixar %d músicas?"
     },
     "downloads_more": {
-      "one": "%d more",
-      "other": "%d more"
+      "one": "%d a mais",
+      "many": "%d a mais",
+      "other": "%d a mais"
     },
     "extra_header_count": {
-      "one": "%d header",
-      "other": "%d headers"
+      "one": "%d cabeçalho",
+      "many": "%d cabeçalhos",
+      "other": "%d cabeçalhos"
     },
     "folders": {
-      "one": "%d folder",
-      "other": "%d folders"
+      "one": "%d pasta",
+      "many": "%d pastas",
+      "other": "%d pastas"
     },
     "playlist_has_all": {
-      "one": "Has it",
-      "other": "Has all %d"
+      "one": "Tem",
+      "many": "Tem todas as %d",
+      "other": "Tem todas as %d"
     },
     "playlists": {
       "one": "1 playlist",
+      "many": "%d playlists",
       "other": "%d playlists"
     },
     "plugins_repo_count": {
       "one": "%1$d plugin",
+      "many": "%1$d plugins",
       "other": "%1$d plugins"
     },
     "processing_analysing": {
-      "one": "%d to analyze",
-      "other": "%d to analyze"
+      "one": "%d para analisar",
+      "many": "%d para analisar",
+      "other": "%d para analisar"
     },
     "processing_beats": {
-      "one": "%d for beat detection",
-      "other": "%d for beat detection"
+      "one": "%d para detectar batidas",
+      "many": "%d para detectar batidas",
+      "other": "%d para detectar batidas"
     },
     "queue_cleared": {
-      "one": "Cleared %1$d song",
-      "other": "Cleared %1$d songs"
+      "one": "%1$d música removida",
+      "many": "%1$d músicas removidas",
+      "other": "%1$d músicas removidas"
     },
     "queued_end": {
-      "one": "%d song added to the queue",
-      "other": "%d songs added to the queue"
+      "one": "%d música adicionada à fila",
+      "many": "%d músicas adicionadas à fila",
+      "other": "%d músicas adicionadas à fila"
     },
     "queued_next": {
-      "one": "%d song plays next",
-      "other": "%d songs play next"
+      "one": "%d música será reproduzida em seguida",
+      "many": "%d músicas serão reproduzidas em seguida",
+      "other": "%d músicas serão reproduzidas em seguida"
     },
     "releases": {
-      "one": "%d release",
-      "other": "%d releases"
+      "one": "%d lançamento",
+      "many": "%d lançamentos",
+      "other": "%d lançamentos"
     },
     "remove_downloads_text": {
-      "one": "It no longer plays offline.",
-      "other": "They no longer play offline."
+      "one": "Ela não será mais reproduzida offline.",
+      "many": "Elas não serão mais reproduzidas offline.",
+      "other": "Elas não serão mais reproduzidas offline."
     },
     "remove_downloads_title": {
-      "one": "Remove the download?",
-      "other": "Remove %d downloads?"
+      "one": "Remover o download?",
+      "many": "Remover %d downloads?",
+      "other": "Remover %d downloads?"
     },
     "said_analysing_downloads": {
-      "one": "Analyzing %d downloaded song",
-      "other": "Analyzing %d downloaded songs"
+      "one": "Analisando %d música baixada",
+      "many": "Analisando %d músicas baixadas",
+      "other": "Analisando %d músicas baixadas"
     },
     "said_downloading": {
-      "one": "Downloading %d song",
-      "other": "Downloading %d songs"
+      "one": "Baixando %d música",
+      "many": "Baixando %d músicas",
+      "other": "Baixando %d músicas"
     },
     "said_downloads_removed": {
-      "one": "Removed %d download",
-      "other": "Removed %d downloads"
+      "one": "%d download removido",
+      "many": "%d downloads removidos",
+      "other": "%d downloads removidos"
     },
     "settings_ahead_songs": {
-      "one": "%1$d song",
-      "other": "%1$d songs"
+      "one": "%1$d música",
+      "many": "%1$d músicas",
+      "other": "%1$d músicas"
     },
     "settings_albums": {
-      "one": "%1$d album",
-      "other": "%1$d albums"
+      "one": "%1$d álbum",
+      "many": "%1$d álbuns",
+      "other": "%1$d álbuns"
     },
     "settings_artists": {
-      "one": "%1$d artist",
-      "other": "%1$d artists"
+      "one": "%1$d artista",
+      "many": "%1$d artistas",
+      "other": "%1$d artistas"
     },
     "settings_covers_failed": {
-      "one": "%1$d album cover couldn't be saved",
-      "other": "%1$d album covers couldn't be saved"
+      "one": "%1$d capa de álbum não pôde ser salva",
+      "many": "%1$d capas de álbum não puderam ser salvas",
+      "other": "%1$d capas de álbum não puderam ser salvas"
     },
     "settings_lyrics_sources_on": {
-      "one": "%1$d on",
-      "other": "%1$d on"
+      "one": "%1$d ativada",
+      "many": "%1$d ativadas",
+      "other": "%1$d ativadas"
     },
     "settings_songs": {
-      "one": "%1$d song",
-      "other": "%1$d songs"
+      "one": "%1$d música",
+      "many": "%1$d músicas",
+      "other": "%1$d músicas"
     },
     "settings_stored_downloads": {
       "one": "%1$d download",
+      "many": "%1$d downloads",
       "other": "%1$d downloads"
     },
     "settings_unsent_dropped": {
-      "one": "%1$d the server would not take",
-      "other": "%1$d the server would not take"
+      "one": "%1$d alteração não aceita pelo servidor",
+      "many": "%1$d alterações não aceitas pelo servidor",
+      "other": "%1$d alterações não aceitas pelo servidor"
     },
     "settings_unsent_waiting": {
-      "one": "%1$d waiting for the server",
-      "other": "%1$d waiting for the server"
+      "one": "%1$d aguardando o servidor",
+      "many": "%1$d aguardando o servidor",
+      "other": "%1$d aguardando o servidor"
     },
     "signature_ends": {
-      "one": "nori stops opening in %d day",
-      "other": "nori stops opening in %d days"
+      "one": "o nori deixará de abrir em %d dia",
+      "many": "o nori deixará de abrir em %d dias",
+      "other": "o nori deixará de abrir em %d dias"
     },
     "sleep_minutes": {
-      "one": "1 minute",
-      "other": "%d minutes"
+      "one": "1 minuto",
+      "many": "%d minutos",
+      "other": "%d minutos"
     },
     "sleep_songs": {
-      "one": "After 1 song",
-      "other": "After %d songs"
+      "one": "Após 1 música",
+      "many": "Após %d músicas",
+      "other": "Após %d músicas"
     },
     "songs": {
-      "one": "%d song",
-      "other": "%d songs"
+      "one": "%d música",
+      "many": "%d músicas",
+      "other": "%d músicas"
     },
     "stat_active_days": {
-      "one": "%d active day",
-      "other": "%d active days"
+      "one": "%d dia ativo",
+      "many": "%d dias ativos",
+      "other": "%d dias ativos"
     },
     "stat_artists": {
-      "one": "%d artist",
-      "other": "%d artists"
+      "one": "%d artista",
+      "many": "%d artistas",
+      "other": "%d artistas"
     },
     "stat_day_streak": {
-      "one": "%d-day streak",
-      "other": "%d-day streak"
+      "one": "%d dia consecutivo",
+      "many": "%d dias consecutivos",
+      "other": "%d dias consecutivos"
     },
     "stat_skips": {
-      "one": "%d skip",
-      "other": "%d skips"
+      "one": "%d pulo",
+      "many": "%d pulos",
+      "other": "%d pulos"
     },
     "stats_plays": {
-      "one": "%s play",
-      "other": "%s plays"
+      "one": "%s reprodução",
+      "many": "%s reproduções",
+      "other": "%s reproduções"
     },
     "stop_all_text": {
-      "one": "%d song that has not finished downloading leaves the queue. Songs already downloaded stay.",
-      "other": "%d songs that have not finished downloading leave the queue. Songs already downloaded stay."
+      "one": "%d música que ainda não terminou de baixar será removida da fila. As músicas já baixadas serão mantidas.",
+      "many": "%d músicas que ainda não terminaram de baixar serão removidas da fila. As músicas já baixadas serão mantidas.",
+      "other": "%d músicas que ainda não terminaram de baixar serão removidas da fila. As músicas já baixadas serão mantidas."
     },
     "summary_analysing": {
-      "one": "Analyzing %d song…",
-      "other": "Analyzing %d songs…"
+      "one": "Analisando %d música…",
+      "many": "Analisando %d músicas…",
+      "other": "Analisando %d músicas…"
     },
     "summary_detecting_beats": {
-      "one": "Detecting beats for %d song…",
-      "other": "Detecting beats for %d songs…"
+      "one": "Detectando batidas de %d música…",
+      "many": "Detectando batidas de %d músicas…",
+      "other": "Detectando batidas de %d músicas…"
     },
     "summary_downloaded": {
-      "one": "%d song downloaded",
-      "other": "%d songs downloaded"
+      "one": "%d música baixada",
+      "many": "%d músicas baixadas",
+      "other": "%d músicas baixadas"
     },
     "summary_failed": {
-      "one": "%d song couldn’t be downloaded",
-      "other": "%d songs couldn’t be downloaded"
+      "one": "Não foi possível baixar %d música",
+      "many": "Não foi possível baixar %d músicas",
+      "other": "Não foi possível baixar %d músicas"
     },
     "summary_finding_lyrics": {
-      "one": "Finding lyrics for %d song…",
-      "other": "Finding lyrics for %d songs…"
+      "one": "Buscando letras de %d música…",
+      "many": "Buscando letras de %d músicas…",
+      "other": "Buscando letras de %d músicas…"
     },
     "support_thanks_months": {
-      "one": "Thank you for a month of support.",
-      "other": "Thank you for %d months of support."
+      "one": "Obrigado por um mês de apoio.",
+      "many": "Obrigado por %d meses de apoio.",
+      "other": "Obrigado por %d meses de apoio."
     },
     "sync_confirm_leaves": {
-      "one": "%1$s will stop syncing with its %2$d other device.",
-      "other": "%1$s will stop syncing with its %2$d other devices."
+      "one": "%1$s deixará de sincronizar com seu outro dispositivo.",
+      "many": "%1$s deixará de sincronizar com seus outros %2$d dispositivos.",
+      "other": "%1$s deixará de sincronizar com seus outros %2$d dispositivos."
     },
     "sync_confirm_title": {
-      "one": "Give %1$s your sign-ins for %2$d profile?",
-      "other": "Give %1$s your sign-ins for %2$d profiles?"
+      "one": "Permitir que %1$s use seus logins em %2$d perfil?",
+      "many": "Permitir que %1$s use seus logins em %2$d perfis?",
+      "other": "Permitir que %1$s use seus logins em %2$d perfis?"
     },
     "sync_devices": {
-      "one": "%d device",
-      "other": "%d devices"
+      "one": "%d dispositivo",
+      "many": "%d dispositivos",
+      "other": "%d dispositivos"
     },
     "sync_seen_days": {
-      "one": "Seen %d day ago",
-      "other": "Seen %d days ago"
+      "one": "Visto há %d dia",
+      "many": "Visto há %d dias",
+      "other": "Visto há %d dias"
     },
     "sync_seen_hours": {
-      "one": "Seen %d hour ago",
-      "other": "Seen %d hours ago"
+      "one": "Visto há %d hora",
+      "many": "Visto há %d horas",
+      "other": "Visto há %d horas"
     },
     "sync_seen_minutes": {
-      "one": "Seen %d minute ago",
-      "other": "Seen %d minutes ago"
+      "one": "Visto há %d minuto",
+      "many": "Visto há %d minutos",
+      "other": "Visto há %d minutos"
     }
   },
   "strings": {
