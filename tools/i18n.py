@@ -68,6 +68,7 @@ REQUIRED_PLURALS = {
     "en": ("one", "other"),
     "es": ("one", "other"),
     "pl": ("one", "few", "many"),
+    "pt-BR": ("one", "many", "other"),
     "zh-Hans": ("other",),
     "zh-Hant": ("other",),
 }
@@ -262,7 +263,7 @@ def web_word_literals() -> set[str]:
     # Match object property string values (`key: "Value"`), skipping non-translatable technical keys.
     skip = {
         "nori", "OpenSubsonic", "ListenBrainz", "Libre.fm", "Last.fm", "AutoEQ", "AutoMix",
-        "MP3", "Opus", "DJ", "English", "Español", "Polski", "简体中文", "繁體中文", "EUR", "USD", "GBP", "PLN",
+        "MP3", "Opus", "DJ", "English", "Español", "Polski", "简体中文", "繁體中文", "Português (Brasil)", "EUR", "USD", "GBP", "PLN",
         "CHF", "CZK", "SEK", "NOK", "DKK", "CAD", "AUD", "JPY", "https://…/jam#…",
         "user/repo or https://…/index.json",
     }
