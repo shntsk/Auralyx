@@ -28,13 +28,13 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/android-toolchain
         with:
-          targets: x86_64-linux-android
+          targets: x86_64-linux-android aarch64-linux-android
       - uses: ./.github/actions/cargo-cache
         with:
           name: android-debug
       # The app job generates the same bindings from this cache.
       - name: Build the core and the binding generator
-        run: tools/with-resource.py build ./gradlew :core:cargoNdkBuild :core:uniffiBindgen -PrustTargets=x86_64
+        run: tools/with-resource.py build ./gradlew :core:cargoNdkBuild :core:uniffiBindgen -PrustTargets=x86_64,arm64-v8a
       - uses: actions/upload-artifact@v7
         with:
           name: android-core-debug
@@ -89,7 +89,7 @@ jobs:
           .github/actions/wait-artifacts.sh "$RUNNER_TEMP/core" '(^|/ )core$' android-core-debug &
           core=$!
           gradle() {
-            nice -n 10 tools/with-resource.py build ./gradlew "$@" -PrustTargets=x86_64 -PrustJniLibs="$RUNNER_TEMP/core" 2>&1 |
+            nice -n 10 tools/with-resource.py build ./gradlew "$@" -PrustTargets=x86_64,arm64-v8a -PrustJniLibs="$RUNNER_TEMP/core" 2>&1 |
               tee -a "$RUNNER_TEMP/nori-android-build.log"
           }
           gradle :app:compileDebugKotlin :core:testDebugUnitTest :app:testDebugUnitTest
