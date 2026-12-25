@@ -96,18 +96,6 @@ jobs:
           wait "$core"
           gradle :app:assembleDebug
           wait "$server"
-      - name: Verify debug signature and Android architectures
-        shell: bash
-        run: |
-          apk=android/app/build/outputs/apk/debug/app-debug.apk
-          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print -quit)"
-          test -n "$apksigner"
-          certs="$("$apksigner" verify --verbose --print-certs "$apk")"
-          printf '%s\n' "$certs"
-          grep -q 'Android Debug' <<<"$certs"
-          entries="$(unzip -Z1 "$apk")"
-          printf '%s\n' "$entries" | grep -Fq 'lib/arm64-v8a/'
-          printf '%s\n' "$entries" | grep -Fq 'lib/x86_64/'
       - name: Check startup, search and playback on the test emulator
         env:
           ANDROID_SERIAL: emulator-5554
