@@ -157,7 +157,7 @@ android {
     buildFeatures { compose = true; buildConfig = true }
 
     // Keep only nori's shipped locales (Chinese also by region, as libraries name it); third-party libraries (Stripe's sheet ships some 160) would only add weight.
-    androidResources { localeFilters += listOf("en", "es", "pl", "b+zh+Hans", "b+zh+Hant", "zh-rCN", "zh-rTW", "zh-rHK") }
+    androidResources { localeFilters += listOf("en", "es", "pl", "b+pt+BR", "b+zh+Hans", "b+zh+Hant", "zh-rCN", "zh-rTW", "zh-rHK") }
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
