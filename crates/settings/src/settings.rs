@@ -180,7 +180,7 @@ pub enum ThemeMode {
     Midnight,
 }
 
-/// UI language (`System` follows the OS or browser locale and falls back to English).
+/// UI language (`System` follows the OS or browser locale and falls back to English). Portuguese locales use the supported Brazilian catalog (`pt-BR`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, nori_settings_derive::Choice)]
 #[cfg_attr(feature = "ffi", derive(uniffi::Enum))]
 pub enum Language {
@@ -240,7 +240,7 @@ pub fn resolve_language(language: Language, system_locale: String) -> String {
     language.resolve(&system_locale).to_string()
 }
 
-/// CLDR cardinal plural category for integer counts.
+/// CLDR cardinal plural category for integer counts. Portuguese uses `many` for exact integer millions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PluralCategory {
     One,
