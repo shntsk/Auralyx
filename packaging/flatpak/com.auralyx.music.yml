@@ -1,7 +1,7 @@
 # nori built from source as a Flatpak, for our releases' source archive and CI. Don't submit this file to
 # Flathub: it is partly AI-written, which Flathub forbids for manifests, even when disclosed
 # (https://docs.flathub.org/docs/for-app-authors/requirements#generative-ai-policy).
-id: com.norifm.nori
+id: com.auralyx.music
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
@@ -72,7 +72,7 @@ modules:
       - install -Dm644 LICENSE /app/share/licenses/com.norifm.nori/LICENSE
     sources:
       - type: git
-        url: https://github.com/norifm/nori.git
+        url: https://github.com/shntsk/Auralyx.git
         tag: v1.3.7
       - cargo-sources.json
       # The tag skia-bindings names in its Cargo.toml ([package.metadata] skia).

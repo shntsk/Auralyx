@@ -26,7 +26,7 @@ import zipfile
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-APP_ID = "com.norifm.nori"
+APP_ID = "com.auralyx.music"
 ROOT = Path(__file__).resolve().parent.parent
 DESKTOP = ROOT / "packaging/linux" / f"{APP_ID}.desktop"
 METAINFO = ROOT / "packaging/linux" / f"{APP_ID}.metainfo.xml"
@@ -226,7 +226,7 @@ def render_releases_xml(releases: list[tuple[str, str, list[str]]]) -> str:
     lines = ["  <releases>"]
     for version, date, items in releases:
         lines.append(f'    <release version="{version}" date="{date}">')
-        lines.append(f"      <url type=\"details\">https://github.com/norifm/nori/releases/tag/v{version}</url>")
+        lines.append(f"      <url type=\"details\">https://github.com/shntsk/Auralyx/releases/tag/v{version}</url>")
         if items:
             lines.append("      <description>")
             lines.append("        <ul>")
@@ -263,7 +263,7 @@ def release_manifest(text: str, tag: str, commit: str | None) -> str:
         raise ValueError(f"expected 40-char commit SHA, got: {commit}")
     pin = r"\n\g<2>commit: " + commit if commit else ""
     text, n = re.subn(
-        r"(url: https://github\.com/norifm/nori\.git\n)( +)tag: [^\n]+(?:\n\2commit: [0-9a-f]+)?",
+        r"(url: https://github\.com/shntsk/Auralyx\.git\n)( +)tag: [^\n]+(?:\n\2commit: [0-9a-f]+)?",
         rf"\g<1>\g<2>tag: {tag}{pin}",
         text,
         count=1,
@@ -276,7 +276,7 @@ def release_manifest(text: str, tag: str, commit: str | None) -> str:
 def local_manifest(text: str, checkout: Path, sources: Path) -> str:
     """The manifest with nori's own source taken from `checkout`, so a change is built before it is tagged."""
     text, n = re.subn(
-        r"( +)- type: git\n +url: https://github\.com/norifm/nori\.git\n +tag: [^\n]+\n(?: +commit: [0-9a-f]+\n)?",
+        r"( +)- type: git\n +url: https://github\.com/shntsk/Auralyx\.git\n +tag: [^\n]+\n(?: +commit: [0-9a-f]+\n)?",
         rf"\g<1>- type: dir\n\g<1>  path: {checkout}\n\g<1>  skip: [.git, target, build, .flatpak-builder]\n",
         text,
     )

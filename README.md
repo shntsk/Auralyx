@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/norifm/nori/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/norifm/nori?style=flat-square&label=release&color=b64d1d"></a>
+  <a href="https://github.com/shntsk/Auralyx/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/norifm/nori?style=flat-square&label=release&color=b64d1d"></a>
   <img alt="Android · Android TV · iPhone · Windows · macOS · Linux · terminal" src="https://img.shields.io/badge/Android%20%C2%B7%20Android%20TV%20%C2%B7%20iPhone%20%C2%B7%20Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20terminal-555?style=flat-square">
   <a href="LICENSE"><img alt="AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-555?style=flat-square"></a>
 </p>
@@ -39,21 +39,21 @@
 ## Install
 
 The [download page](https://norifm.com/#download) suggests a package for your device.
-For other builds, see the [latest release](https://github.com/norifm/nori/releases/latest).
+For other builds, see the [latest release](https://github.com/shntsk/Auralyx/releases/latest).
 
 | Platform | Requires | File |
 |---|---|---|
 | Android phones and Android TV | Android 8.0 or later | `nori-music-<version>-arm64-v8a.apk` |
 | Windows | x86-64 | `nori-desktop-<version>-windows-x86_64-setup.exe` installs Auralyx for your account and adds it to Start. Choose the desktop ZIP for a portable copy or the CLI ZIP for the terminal. |
 | macOS and Linux | x86-64 or ARM64 | `.dmg`, `.deb`, AppImage, Flatpak or an archive |
-| iPhone | iOS 18.0 or later (AltStore / SideStore) | `nori-iphone-<version>.ipa` |
+| iPhone | iOS 18.0 or later (AltStore / SideStore) | `Auralyx-iphone-<version>.ipa` |
 | Web (Docker) | Docker, modern browser | `ghcr.io/norifm/nori-web:latest` |
 
 On Android, take `armeabi-v7a` for 32-bit phones and TV boxes, and `x86_64` for emulators and
 Chromebooks. The [install guide](https://norifm.com/docs/start/install/#windows-macos-and-linux) covers
 the desktop and terminal packages, [The iPhone client](docs/developers/iphone.md) covers sideloading
 with AltStore, and the [web guide](https://norifm.com/docs/clients/web/) covers self-hosting the web
-client with Docker. The legacy iPod touch app stopped at [v1.3.7](https://github.com/norifm/nori/releases/tag/v1.3.7),
+client with Docker. The legacy iPod touch app stopped at [v1.3.7](https://github.com/shntsk/Auralyx/releases/tag/v1.3.7),
 where its last `.ipa` remains available.
 
 ## Build
@@ -108,7 +108,7 @@ See [Building](docs/developers/building.md) for the iPhone build and the details
 - [User docs](https://norifm.com/docs/), at norifm.com
 - [Developer docs](docs/developers/README.md), in this repository
 - [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md)
-- [Changelog](CHANGELOG.md) and [Issues](https://github.com/norifm/nori/issues)
+- [Changelog](CHANGELOG.md) and [Issues](https://github.com/shntsk/Auralyx/issues)
 
 ## License
 

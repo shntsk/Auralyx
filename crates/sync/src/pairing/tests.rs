@@ -167,6 +167,7 @@ fn codes_that_are_wrong_or_from_a_newer_nori_are_refused() {
     let mac = hub.link();
     let mut joining = start(&mac, "MacBook");
     let link = shown(&mac, &mut joining);
+    assert!(link.starts_with("auralyx://pair#"), "{link}");
     let read = |text: &str| Admitting::read(text, "Pixel".into(), None).err();
     assert_eq!(read(&format!("  {link}\n")), None, "pasted with spaces");
     assert!(crate::is_pairing_code(link.clone()) && !crate::is_pairing_code("nori://jam?s=x&k=y".into()));

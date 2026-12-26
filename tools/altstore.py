@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the AltStore source for a built nori .ipa.
 
-  tools/altstore.py build/iphone/nori-iphone-1.4.0.ipa build/iphone/altstore.json
+  tools/altstore.py build/iphone/Auralyx-iphone-1.4.0.ipa build/iphone/altstore.json
   tools/altstore.py NEW.ipa OUT.json --previous OLD.json   # keep the versions already in OLD.json
 
 AltStore refuses an app whose permissions differ from its source's, so everything about the app is read
@@ -22,8 +22,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "https://github.com/norifm/nori"
-RAW = "https://raw.githubusercontent.com/norifm/nori/master"
+REPO = "https://github.com/shntsk/Auralyx"
+RAW = "https://raw.githubusercontent.com/shntsk/Auralyx/master"
 STORE = ROOT / "fastlane/metadata/android/en-US"
 # Every app has these, and AltStore names them itself.
 OWN_ENTITLEMENTS = {"application-identifier", "com.apple.developer.team-identifier", "get-task-allow", "keychain-access-groups"}
@@ -58,7 +58,7 @@ def version(app: dict, size: int, notes: str, date: str) -> dict:
         "buildVersion": app["CFBundleVersion"],
         "date": date,
         "localizedDescription": notes,
-        "downloadURL": f"{REPO}/releases/download/v{number}/nori-iphone-{number}.ipa",
+        "downloadURL": f"{REPO}/releases/download/v{number}/Auralyx-iphone-{number}.ipa",
         "size": size,
         "minOSVersion": app["MinimumOSVersion"],
     }
@@ -69,8 +69,8 @@ def source(app: dict, asks: dict, new: dict, previous: dict | None) -> dict:
     older = previous["apps"][0]["versions"] if previous else []
     versions = [new, *(v for v in older if (v["version"], v["buildVersion"]) != (new["version"], new["buildVersion"]))]
     return {
-        "name": "nori",
-        "identifier": "com.norifm.nori.altstore",
+        "name": "Auralyx",
+        "identifier": "com.auralyx.music.altstore",
         "subtitle": (STORE / "short_description.txt").read_text().strip(),
         "website": "https://norifm.com",
         "iconURL": f"{RAW}/iphone/App/Assets.xcassets/AppIcon.appiconset/icon.png",
@@ -79,7 +79,7 @@ def source(app: dict, asks: dict, new: dict, previous: dict | None) -> dict:
             {
                 "name": "nori",
                 "bundleIdentifier": app["CFBundleIdentifier"],
-                "developerName": "nori",
+                "developerName": "Auralyx",
                 "subtitle": (STORE / "short_description.txt").read_text().strip(),
                 "localizedDescription": DESCRIPTION,
                 "iconURL": f"{RAW}/iphone/App/Assets.xcassets/AppIcon.appiconset/icon.png",
@@ -93,7 +93,7 @@ def source(app: dict, asks: dict, new: dict, previous: dict | None) -> dict:
     }
 
 
-DESCRIPTION = """nori is a music player for the music you keep on your own server. It plays from Navidrome, any Subsonic or OpenSubsonic server and octo-fiesta. With plugins, it also plays YouTube Music and SoundCloud, with no server.
+DESCRIPTION = """Auralyx is a music player for the music you keep on your own server. It plays from Navidrome, any Subsonic or OpenSubsonic server and octo-fiesta. With plugins, it also plays YouTube Music and SoundCloud, with no server.
 
 • Gapless albums, AutoMix transitions on the beat, an equalizer with AutoEQ curves and a sound profile for each output
 • Lyrics from your server and online services, word by word where a service has that
@@ -101,14 +101,14 @@ DESCRIPTION = """nori is a music player for the music you keep on your own serve
 • Downloads that play offline, widgets and a Live Activity
 • No account and no analytics
 
-An app signed with a free Apple ID opens for 7 days. AltStore refreshes it, and nori tells you before the time is up."""
+An app signed with a free Apple ID opens for 7 days. AltStore refreshes it, and Auralyx tells you before the time is up."""
 
 
 def notes(number: str) -> str:
     """The version's highlights from CHANGELOG.md, as plain text; a plain line for one not in it yet."""
     section = (ROOT / "CHANGELOG.md").read_text().split(f"\n## [{number}]", 1)
     if len(section) < 2:
-        return f"nori {number}"
+        return f"Auralyx {number}"
     lines = section[1].split("\n## [", 1)[0].split("### Highlights", 1)[-1].split("\n### ", 1)[0].splitlines()
     said = [line[2:].replace("**", "") for line in lines if line.startswith("- ")]
     return "\n".join(f"• {line}" for line in said) or f"nori {number}"

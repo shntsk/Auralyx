@@ -37,7 +37,8 @@ pub fn is_guest_key(api_key: &str) -> bool {
 }
 
 /// The app's own invite link, which Android opens nori with; the invite page hands the invite over as one.
-const APP_INVITE: &str = "nori://jam";
+const APP_INVITE: &str = "auralyx://jam";
+const LEGACY_APP_INVITE: &str = "nori://jam";
 
 /// The public service hosts the player and the relay at separate origins.
 pub const NORI_SERVER: &str = "https://sync.norifm.com";
@@ -114,7 +115,7 @@ pub fn app_invite_link(servers: &[String], invite: &str) -> String {
 /// anything else.
 pub fn parse_invite(link: &str) -> Option<Invite> {
     let link = link.trim();
-    let query = match link.strip_prefix(APP_INVITE) {
+    let query = match link.strip_prefix(APP_INVITE).or_else(|| link.strip_prefix(LEGACY_APP_INVITE)) {
         Some(rest) => rest.strip_prefix('?')?,
         None => {
             let (page, fragment) = link.split_once('#')?;
@@ -281,7 +282,9 @@ mod tests {
             assert!(link.starts_with(&format!("{page}/jam#s=")), "{link}");
             let sync = Some(Invite::Sync { server: server.into(), key: "k3y_-".into(), host: "h0st".into() });
             assert_eq!(parse_invite(&link), sync, "{link}");
-            assert_eq!(parse_invite(&app_invite(server, "k3y_-", "h0st")), sync, "the app's form");
+            let app = app_invite(server, "k3y_-", "h0st");
+            assert!(app.starts_with("auralyx://jam?"), "{app}");
+            assert_eq!(parse_invite(&app), sync, "the app's form");
         }
         assert!(is_guest_key(&guest_key("abc")) && !is_guest_key("abc"));
         assert_ne!(new_id(), new_id());

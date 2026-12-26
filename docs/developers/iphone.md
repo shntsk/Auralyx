@@ -12,10 +12,10 @@ This page holds what the app must do, how it compares with Android, and why it i
 Build the `.ipa` ([Building](building.md#build-the-iphone-app)), send it to the iPhone and open it in AltStore. AltStore signs it with your
 Apple ID and installs it. With a free Apple ID:
 
-- The app opens for seven days after each signing. AltStore refreshes it in the background while the iPhone can reach AltServer. nori shows
+- The app opens for seven days after each signing. AltStore refreshes it in the background while the iPhone can reach AltServer. Auralyx shows
   a notice on Home for the last two days.
 - Three sideloaded apps can be active at once, AltStore among them.
-- nori takes two of the ten App IDs an account can register in seven days: the app and its extension.
+- Auralyx takes two of the ten App IDs an account can register in seven days: the app and its extension.
 
 An update keeps your profiles, settings and downloads. iOS moves the app's folder each time, so nothing may store a full path
 into it (`Disk::here` in `crates/local` covers paths kept before).
@@ -37,16 +37,16 @@ Nothing has run on an iPhone yet.
 | R8 | Equalizer, AutoEQ, per-output sound, AutoMix | simulator, on the one output it has |
 | R9 | Profiles, groups, scrobbling accounts, encrypted backups | profiles, groups, making a backup: simulator; restoring one built; scrobbling accounts: simulator, against a stand-in for ListenBrainz |
 | R10 | Pairing and sync, remote control, joining and hosting jams | simulator, against the terminal app |
-| R11 | Plugins, interpreted: install, permissions, settings, providers | simulator: SoundCloud from the official repo. Signing in with a code: simulator, with the test plugin; no real account was signed in. What plugins add to nori's screens, including looping sleeves: simulator |
+| R11 | Plugins, interpreted: install, permissions, settings, providers | simulator: SoundCloud from the official repo. Signing in with a code: simulator, with the test plugin; no real account was signed in. What plugins add to Auralyx's screens, including looping sleeves: simulator |
 | R12 | Playlist editing, smart playlists, imports, radio, stats, history | playlists, smart playlists, stats, history, importing a file: simulator; saving an M3U, importing a Spotify link and playing a station built |
 | R13 | Widgets, a Live Activity and Shortcuts in one extension, working after AltStore re-signs | widgets and Live Activity: simulator, the Lyrics widget without timed lyrics; Shortcuts built. The re-signed app group needs a phone |
 | R14 | A notice before the 7-day signature runs out | simulator, with a stand-in provisioning profile |
 | R15 | An AltStore source generated from the built app, with matching permissions | built and tested; not loaded into AltStore |
-| R16 | Nori Seasons: seasons, four appearances, motion setting; VoiceOver and Dynamic Type | simulator; VoiceOver labels only read through the accessibility tree |
+| R16 | Auralyx Seasons: seasons, four appearances, motion setting; VoiceOver and Dynamic Type | simulator; VoiceOver labels only read through the accessibility tree |
 | R17 | English, Spanish, Polish, Simplified and Traditional Chinese | simulator |
 | R18 | Updates offered from GitHub, a crash or a problem to report | the pages: simulator; an update found, and a crash offered, built |
 | R19 | Shared behavior tested in Rust; other clients unchanged | workspace tests pass |
-| R20 | A support card on Home after nori is signed again, until it is closed, in place of the queue left to continue (`crates/ios/src/phone/signed.rs`) | simulator, with a stand-in provisioning profile and history |
+| R20 | A support card on Home after Auralyx is signed again, until it is closed, in place of the queue left to continue (`crates/ios/src/phone/signed.rs`) | simulator, with a stand-in provisioning profile and history |
 
 To check on a phone first: the widgets after AltStore signs them, sound during a call and after it, AirPods and CarPlay controls, a
 downloads run with the screen off, and battery use over an hour of playback.
@@ -73,10 +73,10 @@ downloads run with the screen off, and battery use over an hour of playback.
     carries on at the finger's speed. SwiftUI's own animations can't be caught halfway like that.
 10. **Lyrics on the Home Screen are a timeline.** The app hands the Lyrics widget every line with its time, once per song,
     and iOS turns them over (`LyricsProvider`). Nothing wakes the app between lines, but iOS may show a line late.
-11. **An update is another `.ipa`.** nori looks for a file with `iphone` in its name among a release's (`nori_core::update`)
+11. **An update is another `.ipa`.** Auralyx looks for a file with `iphone` in its name among a release's (`nori_core::update`)
     and hands it to AltStore or SideStore, or to Safari without them. It can't install one itself.
 12. **CI and releases.** `checks.yml` builds the simulator app and widgets on `macos-26`; `release.yml` and `nightly.yml`
-    build `nori-iphone-<version>.ipa` (and `altstore.json` on releases).
+    build `Auralyx-iphone-<version>.ipa` (and `altstore.json` on releases).
 
 ## C interface and audio rules
 
@@ -102,7 +102,7 @@ downloads run with the screen off, and battery use over an hour of playback.
 |---|---|
 | CarPlay browsing | Needs an entitlement from Apple. The system's Now Playing screen works |
 | Waking a paused phone for remote control | Needs push, which a free account can't sign |
-| `https` links opening the app | Needs associated domains. `nori://` links work |
+| `https` links opening the app | Needs associated domains. `auralyx://` links work (older `nori://` links remain supported) |
 | Finding DLNA speakers | Needs the multicast entitlement |
 | Plugins over USB and classic Bluetooth | iOS offers apps neither |
 | Resuming when Bluetooth connects | iOS doesn't wake a suspended app for it |

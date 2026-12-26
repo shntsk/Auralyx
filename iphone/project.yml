@@ -1,7 +1,7 @@
 # The iPhone app's Xcode project, made by XcodeGen (tools/iphone.sh); nori.xcodeproj is never committed.
 name: nori
 options:
-  bundleIdPrefix: dev.nori
+  bundleIdPrefix: com.auralyx.music
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
@@ -41,8 +41,8 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.nori.music.iphone
-        PRODUCT_NAME: nori
+        PRODUCT_BUNDLE_IDENTIFIER: com.auralyx.music.iphone
+        PRODUCT_NAME: Auralyx
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: App/nori.entitlements
         SWIFT_OBJC_BRIDGING_HEADER: App/nori_iphone.h
@@ -71,8 +71,8 @@ targets:
         includes: ["*.ttf"]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.nori.music.iphone.widgets
-        PRODUCT_NAME: noriWidgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.auralyx.music.iphone.widgets
+        PRODUCT_NAME: AuralyxWidgets
         INFOPLIST_FILE: Widgets/Info.plist
         CODE_SIGN_ENTITLEMENTS: Widgets/widgets.entitlements
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) NORI_WIDGETS"

@@ -34,8 +34,11 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="auralyx" android:host="jam" />
                 <data android:scheme="nori" android:host="jam" />
+                <data android:scheme="auralyx" android:host="pair" />
                 <data android:scheme="nori" android:host="pair" />
+                <data android:scheme="auralyx" android:host="share" />
                 <data android:scheme="nori" android:host="share" />
             </intent-filter>
             <!-- Verify the web player's invitations and older links shared through the relay. -->

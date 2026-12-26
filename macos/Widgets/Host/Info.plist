@@ -11,7 +11,7 @@
 	<key>CFBundleIconFile</key>
 	<string>nori</string>
 	<key>CFBundleIdentifier</key>
-	<string>dev.nori.desktop.widget-host</string>
+	<string>com.auralyx.music.desktop.widget-host</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -28,9 +28,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>dev.nori.desktop.widget-host</string>
+			<string>com.auralyx.music.desktop.widget-host</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>auralyx-widget</string>
 				<string>nori-widget</string>
 			</array>
 		</dict>

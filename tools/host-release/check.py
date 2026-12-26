@@ -32,7 +32,7 @@ for archive in output.glob("*.tar.gz"):
         binary = root / f"nori-{client}"
         if platform.system() == "Darwin":
             if client == "desktop":
-                bundle = root / "nori.app"
+                bundle = root / "Auralyx.app"
                 info = plistlib.loads((bundle / "Contents/Info.plist").read_bytes())
                 binary = bundle / "Contents/MacOS" / info["CFBundleExecutable"]
                 subprocess.run(["codesign", "--verify", "--strict", str(bundle)], check=True)

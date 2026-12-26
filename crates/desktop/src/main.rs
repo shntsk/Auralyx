@@ -45,7 +45,7 @@ use nori_desktop_ui::*;
 
 /// The app's id on Linux: its .desktop file's name (packaging/linux/com.norifm.nori.desktop), its
 /// window's class and Wayland app id, and its media controls' `DesktopEntry` and MPRIS bus name.
-const APP_ID: &str = "com.norifm.nori";
+const APP_ID: &str = "com.auralyx.music";
 
 fn main() -> Result<(), String> {
     // The writer of the app's dump, started by the app as a process of its own (`watch::dump_now`).
@@ -120,7 +120,7 @@ fn run() -> Result<(), String> {
             "--silent-output" => output = Some(nori_host::desktop::Output::Silent),
             given if app::takes_link(given) => link = Some(a),
             // A link of a kind a newer Auralyx takes: the app opens without it.
-            given if given.starts_with("nori:") => {}
+            given if given.starts_with("auralyx:") || given.starts_with("nori:") => {}
             // Asked for, so no error: one opens a dialog where there is no terminal (`unopened`), and a script waits on it.
             "--help" => {
                 println!("{}", usage());

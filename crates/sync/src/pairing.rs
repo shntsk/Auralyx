@@ -30,7 +30,8 @@ use crate::room::{Heard, Member, Refusal, Relay, RoomKind, To};
 use crate::session::{Copied, Outcome, Profiles, Session};
 use crate::short::Showing;
 
-const LINK: &str = "nori://pair#";
+const LINK: &str = "auralyx://pair#";
+const LEGACY_LINK: &str = "nori://pair#";
 /// How long a code lives.
 pub const CODE_MS: i64 = 5 * 60 * 1000;
 /// The version of the code and of the key sent through it.
@@ -132,7 +133,8 @@ impl Code {
 
     fn parse(text: &str) -> Result<Code, PairingRefused> {
         use PairingRefused::NotACode;
-        let fragment = text.trim().strip_prefix(LINK).ok_or(NotACode)?;
+        let text = text.trim();
+        let fragment = text.strip_prefix(LINK).or_else(|| text.strip_prefix(LEGACY_LINK)).ok_or(NotACode)?;
         let field = |k: &str| fragment.split('&').filter_map(|kv| kv.split_once('=')).find(|(key, _)| *key == k).map(|(_, v)| v);
         // Up to 1.3.7 a code had no version, and `k` held its 256-bit invite in hex.
         if field("v").is_none() && field("k").is_some_and(|k| k.len() == 64 && k.bytes().all(|b| b.is_ascii_hexdigit())) {
@@ -169,7 +171,7 @@ impl Code {
 
 /// Whether `text` is a pairing link, whatever [`Code::parse`] makes of it.
 pub(crate) fn is_link(text: &str) -> bool {
-    text.trim().starts_with(LINK)
+    text.trim().starts_with(LINK) || text.trim().starts_with(LEGACY_LINK)
 }
 
 /// The name and kind of the device whose code `text` is; None when it is no code.

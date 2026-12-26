@@ -77,13 +77,13 @@ def package(binaries, output, version, system, arch):
                     packaging = ROOT / "packaging/linux"
                     applications = deb / "usr/share/applications"
                     applications.mkdir(parents=True)
-                    shutil.copy2(packaging / "com.norifm.nori.desktop", applications / "com.norifm.nori.desktop")
+                    shutil.copy2(packaging / "com.auralyx.music.desktop", applications / "com.auralyx.music.desktop")
                     metainfo = deb / "usr/share/metainfo"
                     metainfo.mkdir(parents=True)
-                    shutil.copy2(packaging / "com.norifm.nori.metainfo.xml", metainfo / "com.norifm.nori.metainfo.xml")
+                    shutil.copy2(packaging / "com.auralyx.music.metainfo.xml", metainfo / "com.auralyx.music.metainfo.xml")
                     icons = deb / "usr/share/icons/hicolor/512x512/apps"
                     icons.mkdir(parents=True)
-                    shutil.copy2(packaging / "com.norifm.nori.png", icons / "com.norifm.nori.png")
+                    shutil.copy2(packaging / "com.auralyx.music.png", icons / "com.auralyx.music.png")
                 doc = deb / f"usr/share/doc/nori-{client}"
                 doc.mkdir(parents=True)
                 shutil.copy2(ROOT / "LICENSE", doc / "copyright")

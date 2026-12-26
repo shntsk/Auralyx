@@ -38,8 +38,8 @@ lib() {
 
 # Where Xcode leaves the app for $1.
 product() {
-  if [ "$1" = sim ]; then echo "$out/derived/Build/Products/Debug-iphonesimulator/nori.app"
-  else echo "$out/derived/Build/Products/Release-iphoneos/nori.app"; fi
+  if [ "$1" = sim ]; then echo "$out/derived/Build/Products/Debug-iphonesimulator/Auralyx.app"
+  else echo "$out/derived/Build/Products/Release-iphoneos/Auralyx.app"; fi
 }
 
 # $1 sim or ios: the app around it.
@@ -68,20 +68,20 @@ swift() {
 ipa() {
   local stage file
   stage=$(mktemp -d "${TMPDIR:-/tmp}/nori-iphone.XXXXXX")
-  file="$PWD/$out/nori-iphone-$NORI_VERSION.ipa"
+  file="$PWD/$out/Auralyx-iphone-$NORI_VERSION.ipa"
   mkdir "$stage/Payload"
   cp -R "$(product ios)" "$stage/Payload/"
-  codesign --force --sign - --entitlements iphone/Widgets/widgets.entitlements "$stage/Payload/nori.app/PlugIns/noriWidgets.appex"
-  codesign --force --sign - --entitlements iphone/App/nori.entitlements "$stage/Payload/nori.app"
-  (cd "$stage" && zip -qry nori.ipa Payload)
-  mv -f "$stage/nori.ipa" "$file"
+  codesign --force --sign - --entitlements iphone/Widgets/widgets.entitlements "$stage/Payload/Auralyx.app/PlugIns/AuralyxWidgets.appex"
+  codesign --force --sign - --entitlements iphone/App/nori.entitlements "$stage/Payload/Auralyx.app"
+  (cd "$stage" && zip -qry Auralyx.ipa Payload)
+  mv -f "$stage/Auralyx.ipa" "$file"
   echo "$file"
 }
 
 case "${1:-}" in
   sim) lib sim; swift sim ;;
   ipa) lib ios; swift ios; ipa ;;
-  source) python3 tools/altstore.py "$out/nori-iphone-$NORI_VERSION.ipa" "$out/altstore.json" ;;
+  source) python3 tools/altstore.py "$out/Auralyx-iphone-$NORI_VERSION.ipa" "$out/altstore.json" ;;
   lib | swift) "$1" "${2:-sim}" ;;
   *) sed -n '2,9s/^# \{0,1\}//p' "$0"; exit 2 ;;
 esac

@@ -1,5 +1,5 @@
 # Auralyx's recipe for F-Droid. The one to submit to https://gitlab.com/fdroid/fdroiddata, as
-# metadata/com.norifm.nori.yml, comes from this file with a release's version and commit filled in:
+# metadata/com.auralyx.music.yml, comes from this file with a release's version and commit filled in:
 #   python3 tools/fdroid.py --recipe v1.4.0 > com.norifm.nori.yml
 # 1.4.0 is the first release with this app id. Once the recipe is merged there, F-Droid's bot
 # adds later releases to their copy, and the versions here don't matter. F-Droid builds each tag once per ABI
@@ -14,7 +14,7 @@ Categories:
 License: AGPL-3.0-or-later
 AuthorName: norifm
 WebSite: https://norifm.com
-SourceCode: https://github.com/norifm/nori
+SourceCode: https://github.com/shntsk/Auralyx
 IssueTracker: https://github.com/norifm/nori/issues
 Changelog: https://github.com/norifm/nori/blob/HEAD/CHANGELOG.md
 Donate: https://support.norifm.com

@@ -11,11 +11,11 @@
 	<key>CFBundleExecutable</key>
 	<string>NoriWidgets</string>
 	<key>CFBundleIdentifier</key>
-	<string>dev.nori.desktop.widgets</string>
+	<string>com.auralyx.music.desktop.widgets</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>NoriWidgets</string>
+	<string>AuralyxWidgets</string>
 	<key>CFBundlePackageType</key>
 	<string>XPC!</string>
 	<key>CFBundleShortVersionString</key>

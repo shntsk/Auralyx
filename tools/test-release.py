@@ -29,7 +29,7 @@ class ReleaseHighlights(unittest.TestCase):
     def setUp(self):
         self.notes = "### Added\n\n- Pick a download folder\n\n### Fixed\n\n- Android starts again\n"
         self.item = {"label": "Download folder", "sentence": "Choose where to save downloads.", "sources": [1]}
-        self.url = "https://github.com/norifm/nori"
+        self.url = "https://github.com/shntsk/Auralyx"
 
     def test_request_limits_and_valid_response(self):
         response = {"status": "completed", "output": [
@@ -172,7 +172,7 @@ class Release(unittest.TestCase):
                               env=self.environment, capture_output=True, text=True)
 
     def test_stage_iphone_ipa_and_altstore_source(self):
-        ipa = self.output / f"nori-iphone-{VERSION}.ipa"
+        ipa = self.output / f"Auralyx-iphone-{VERSION}.ipa"
         source = self.output / "altstore.json"
         ipa.write_bytes(b"the worker's iPhone IPA")
         source.write_text('{"name":"nori"}\n')
@@ -238,7 +238,7 @@ esac
         self.git("init", "-q", "-b", "master")
         for path in ["tools/release.sh", "tools/flatpak.py", "tools/host-release/check.py",
                      "tools/host-release/dmg.py", "tools/host-release/app.py", "tools/host-release/pe.py",
-                     "packaging/linux/com.norifm.nori.metainfo.xml", "packaging/flatpak/com.norifm.nori.yml"]:
+                     "packaging/linux/com.auralyx.music.metainfo.xml", "packaging/flatpak/com.auralyx.music.yml"]:
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / path, self.root / path)
         self.version = self.root / "android/app/build.gradle.kts"
@@ -299,7 +299,7 @@ esac
         digest = hashlib.sha256(recipe.read_bytes()).hexdigest()
         self.assertIn(f"{digest}  {recipe.name}", (out / "SHA256SUMS").read_text())
         with zipfile.ZipFile(recipe) as z:
-            manifest = z.read("com.norifm.nori.yml").decode()
+            manifest = z.read("com.auralyx.music.yml").decode()
             self.assertIn(f"tag: v{version}\n        commit: {merged}\n", manifest)
             for name in ("cargo-sources.json", "flathub.json"):
                 self.assertEqual(z.read(name), (self.root / "packaging/flatpak" / name).read_bytes())
@@ -508,16 +508,16 @@ class FlatpakPackaging(unittest.TestCase):
                 "# Changelog\n\n## [Unreleased]\n\n## [2.0.0] - 2026-12-10\n\n### Added\n\n"
                 "- Added `Flathub` support with [docs](https://norifm.com/docs/)\n"
             )
-            metainfo = root / "com.norifm.nori.metainfo.xml"
+            metainfo = root / "com.auralyx.music.metainfo.xml"
             metainfo.write_text(
                 '<component>\n  <screenshots><screenshot><image>https://raw.githubusercontent.com/norifm/nori/v1.0.0/docs/screenshots/desktop-now-playing.png</image></screenshot></screenshots>\n'
                 '  <releases>\n    <release version="1.0.0" date="2026-01-01" />\n  </releases>\n</component>\n'
             )
-            manifest = root / "com.norifm.nori.yml"
+            manifest = root / "com.auralyx.music.yml"
             manifest.write_text(
                 "sources:\n"
                 "  - type: git\n"
-                "    url: https://github.com/norifm/nori.git\n"
+                "    url: https://github.com/shntsk/Auralyx.git\n"
                 "    tag: v1.0.0\n"
                 "    commit: 0000000000000000000000000000000000000000\n"
             )
@@ -546,7 +546,7 @@ class FlatpakPackaging(unittest.TestCase):
         for pin in (None, "a" * 40):
             manifest = self.flatpak["release_manifest"](self.flatpak["MANIFEST"].read_text(), "v2.0.0", pin)
             local = self.flatpak["local_manifest"](manifest, Path("/checkout"), Path("/checkout/sources.json"))
-            self.assertNotIn("norifm/nori.git", local)
+            self.assertNotIn("shntsk/Auralyx.git", local)
             self.assertNotIn("v2.0.0", local)
             self.assertIn("path: /checkout\n", local)
             self.assertIn("- /checkout/sources.json\n", local)
@@ -682,7 +682,7 @@ class MacosWidgetPackaging(unittest.TestCase):
         self.assertTrue(builder["ICON_SRC"].is_file())
         host_plist = plistlib.loads((builder["HOST_DIR"] / "Info.plist").read_bytes())
         self.assertIs(host_plist.get("LSBackgroundOnly"), True)
-        self.assertEqual(host_plist.get("CFBundleIdentifier"), "dev.nori.desktop.widget-host")
+        self.assertEqual(host_plist.get("CFBundleIdentifier"), "com.auralyx.music.desktop.widget-host")
         schemes = [s for item in host_plist.get("CFBundleURLTypes", []) for s in item.get("CFBundleURLSchemes", [])]
         self.assertIn("nori-widget", schemes)
 

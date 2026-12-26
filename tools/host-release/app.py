@@ -78,7 +78,7 @@ def widget_arch(binary, arch=None):
 
 
 def bundle(binary, directory, version, arch=None):
-    app = directory / "nori.app"
+    app = directory / "Auralyx.app"
     if app.exists():
         shutil.rmtree(app)
     executable = app / "Contents/MacOS/nori"
@@ -102,8 +102,8 @@ def bundle(binary, directory, version, arch=None):
         with Image.open(icon) as image:
             image.save(resources / "nori.icns", format="ICNS")
     info = {
-        "CFBundleName": "nori", "CFBundleDisplayName": "nori",
-        "CFBundleIdentifier": "dev.nori.desktop", "CFBundleExecutable": "nori",
+        "CFBundleName": "Auralyx", "CFBundleDisplayName": "Auralyx",
+        "CFBundleIdentifier": "com.auralyx.music.desktop", "CFBundleExecutable": "nori",
         "CFBundleIconFile": "nori", "CFBundlePackageType": "APPL",
         "CFBundleShortVersionString": version.split("-", 1)[0],
         "CFBundleVersion": version.replace("-beta.", "b").replace("-nightly.", "d"), "LSMinimumSystemVersion": "11.0",
@@ -112,7 +112,7 @@ def bundle(binary, directory, version, arch=None):
     }
     if platform.system() == "Darwin":
         # Pairing codes and jam invitations: crates/desktop/src/macos_links.rs takes them.
-        info["CFBundleURLTypes"] = [{"CFBundleURLName": "dev.nori.desktop.links", "CFBundleURLSchemes": ["nori"]}]
+        info["CFBundleURLTypes"] = [{"CFBundleURLName": "com.auralyx.music.desktop.links", "CFBundleURLSchemes": ["auralyx", "nori"]}]
     (app / "Contents/Info.plist").write_bytes(plistlib.dumps(info))
     shutil.copy2(ROOT / "LICENSE", resources / "LICENSE")
     if platform.system() == "Darwin":

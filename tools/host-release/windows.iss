@@ -1,13 +1,13 @@
 [Setup]
-AppId=dev.nori.desktop
+AppId=com.auralyx.music.desktop
 AppName=Auralyx
 AppVersion={#NoriVersion}
 AppPublisher=Auralyx
-AppPublisherURL=https://github.com/norifm/nori
+AppPublisherURL=https://github.com/shntsk/Auralyx
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-DefaultDirName={localappdata}\Programs\nori
+DefaultDirName={localappdata}\Programs\Auralyx
 DisableProgramGroupPage=yes
 UninstallDisplayIcon={app}\nori-desktop.exe
 SetupIconFile=..\..\docs\brand\nori.ico
@@ -25,3 +25,9 @@ Root: HKCU; Subkey: "Software\Classes\nori"; ValueType: string; ValueName: ""; V
 Root: HKCU; Subkey: "Software\Classes\nori"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCU; Subkey: "Software\Classes\nori\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\nori-desktop.exe,0"
 Root: HKCU; Subkey: "Software\Classes\nori\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\nori-desktop.exe"" ""%1"""
+
+; New Auralyx links; the nori scheme above remains registered for older invites.
+Root: HKCU; Subkey: "Software\Classes\auralyx"; ValueType: string; ValueName: ""; ValueData: "URL:auralyx"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\auralyx"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\auralyx\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\nori-desktop.exe,0"
+Root: HKCU; Subkey: "Software\Classes\auralyx\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\nori-desktop.exe"" ""%1"""

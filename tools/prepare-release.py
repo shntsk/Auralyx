@@ -61,8 +61,8 @@ def file_changes():
     for path in paths.rstrip("\0").split("\0"):
         if path not in {
             "Cargo.toml", "Cargo.lock", "crates/plugins/fixture/Cargo.lock", "android/app/build.gradle.kts",
-            "CHANGELOG.md", "packaging/linux/com.norifm.nori.metainfo.xml",
-            "packaging/flatpak/com.norifm.nori.yml", "packaging/flatpak/cargo-sources.json",
+            "CHANGELOG.md", "packaging/linux/com.auralyx.music.metainfo.xml",
+            "packaging/flatpak/com.auralyx.music.yml", "packaging/flatpak/cargo-sources.json",
         } and not re.fullmatch(r"crates/[\w-]+/BUILD\.bazel|fastlane/metadata/android/en-US/changelogs/\d+\.txt", path):
             raise ValueError(f"unexpected release change: {path}")
         file = Path(path)

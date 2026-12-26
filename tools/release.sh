@@ -31,7 +31,7 @@
 # Leaves one directory holding everything a release page needs:
 #
 #   nori-music-<version>-<abi>.apk   one per ABI (only the --abi one with --abi)
-#   nori-iphone-<version>.ipa   the iPhone app (docs/developers/iphone.md), ad-hoc signed for AltStore
+#   Auralyx-iphone-<version>.ipa   the iPhone app (docs/developers/iphone.md), ad-hoc signed for AltStore
 #   altstore.json               the AltStore source for that .ipa
 #   SHA256SUMS                  one line per file, as `sha256sum -c` wants it
 #   RELEASE.txt                 version, commit, ABIs, size, signing certificate
@@ -270,7 +270,7 @@ apks_built() {
   for apk in "${apks[@]}"; do [ -f "$out/$apk" ] || return 1; done
 }
 iphone_ipa=""
-if [ "$IPHONE" = 1 ]; then iphone_ipa="nori-iphone-$version.ipa"; fi
+if [ "$IPHONE" = 1 ]; then iphone_ipa="Auralyx-iphone-$version.ipa"; fi
 HOST_PLATFORMS="macos-aarch64 macos-x86_64 linux-aarch64 linux-x86_64"
 if [ -z "$FROM" ]; then
 if [ "$HOSTS" = 1 ]; then

@@ -134,12 +134,12 @@ rustPlatform.buildRustPackage {
     install -Dm644 LICENSE "$out/share/licenses/nori-desktop/LICENSE"
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
-    install -Dm644 packaging/linux/com.norifm.nori.desktop \
-      "$out/share/applications/com.norifm.nori.desktop"
-    install -Dm644 packaging/linux/com.norifm.nori.metainfo.xml \
-      "$out/share/metainfo/com.norifm.nori.metainfo.xml"
-    install -Dm644 packaging/linux/com.norifm.nori.png \
-      "$out/share/icons/hicolor/512x512/apps/com.norifm.nori.png"
+    install -Dm644 packaging/linux/com.auralyx.music.desktop \
+      "$out/share/applications/com.auralyx.music.desktop"
+    install -Dm644 packaging/linux/com.auralyx.music.metainfo.xml \
+      "$out/share/metainfo/com.auralyx.music.metainfo.xml"
+    install -Dm644 packaging/linux/com.auralyx.music.png \
+      "$out/share/icons/hicolor/512x512/apps/com.auralyx.music.png"
   '';
 
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
@@ -159,7 +159,7 @@ rustPlatform.buildRustPackage {
     grep -q "usage: nori-desktop" <<< "$output"
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
-    desktop-file-validate "$out/share/applications/com.norifm.nori.desktop"
+    desktop-file-validate "$out/share/applications/com.auralyx.music.desktop"
   ''
   + ''
     runHook postInstallCheck

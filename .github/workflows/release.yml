@@ -219,7 +219,7 @@ jobs:
           if gh release download --pattern altstore.json -D "$RUNNER_TEMP" 2>/dev/null && [ -f "$RUNNER_TEMP/altstore.json" ]; then
             prev=(--previous "$RUNNER_TEMP/altstore.json")
           fi
-          python3 tools/altstore.py build/iphone/nori-iphone-*.ipa build/iphone/altstore.json "${prev[@]}"
+          python3 tools/altstore.py build/iphone/Auralyx-iphone-*.ipa build/iphone/altstore.json "${prev[@]}"
           (cd build/iphone && shasum -a 256 -- *.ipa altstore.json > SHA256SUMS-iphone)
       - uses: actions/upload-artifact@v7
         with:
