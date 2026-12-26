@@ -57,13 +57,13 @@ const HINT_EDGE: f32 = 2.0;
 const SIDE: f32 = 16.0;
 #[cfg(target_os = "macos")]
 const TRAFFIC: f32 = 92.0;
-/// The caption buttons nori draws in the top right corner (`CaptionBar`), and the gap the top pill keeps from
+/// The caption buttons Auralyx draws in the top right corner (`CaptionBar`), and the gap the top pill keeps from
 /// them.
 pub(crate) const CAPTION_W: f32 = 128.0;
 const CAPTION_H: f32 = TOP_Y + TOP_H;
 #[cfg(any(test, not(target_os = "macos")))]
 const CAPTION_GAP: f32 = 12.0;
-/// How far in from the window's edge a press resizes it while nori draws the title bar, and how far along an
+/// How far in from the window's edge a press resizes it while Auralyx draws the title bar, and how far along an
 /// edge from a corner it takes the corner.
 const RESIZE_BORDER: f32 = 6.0;
 const RESIZE_CORNER: f32 = 16.0;
@@ -184,7 +184,7 @@ enum Role {
     Page,
     Top,
     Player,
-    /// The caption buttons, where nori draws the title bar.
+    /// The caption buttons, where Auralyx draws the title bar.
     Caption,
 }
 
@@ -210,7 +210,7 @@ struct Shared {
     /// How much of each pill shows (0 to 1), fading as it is shown or hidden.
     top_seen: Cell<PillShown>,
     player_seen: Cell<PillShown>,
-    /// nori draws the title bar: the caption buttons show, and the window's edges resize it.
+    /// Auralyx draws the title bar: the caption buttons show, and the window's edges resize it.
     own_title_bar: Cell<bool>,
     /// The window is maximized, as `on_maximized` was last told.
     maximized: Cell<bool>,
@@ -220,7 +220,7 @@ struct Shared {
     pill_light: Cell<[f32; 4]>,
     /// The window is not on screen (minimised, covered, locked): nothing is drawn until it shows again.
     occluded: Cell<bool>,
-    /// A redraw nori asked the window for is still to come.
+    /// A redraw Auralyx asked the window for is still to come.
     asked: Cell<bool>,
     /// The next frame draws all of the window: the system asked for one, having lost what was on screen.
     whole: Cell<bool>,
@@ -442,7 +442,7 @@ type FocusSource = Box<dyn Fn() -> Option<Focus>>;
 type RaisedSource = Box<dyn Fn() -> Vec<Raised>>;
 
 /// The time a frame shows, for its animations: the display's next refresh, on a grid of its period from
-/// when nori started. A frame starts when the last one is done, which is anywhere within a refresh, so an
+/// when Auralyx started. A frame starts when the last one is done, which is anywhere within a refresh, so an
 /// animation read at the frame's start would move unevenly from one refresh to the next (a long step,
 /// then a short one) though the frames themselves come evenly; read on the grid, each moves the same.
 struct FrameClock {
@@ -974,7 +974,7 @@ impl Compositor {
         }
     }
 
-    /// nori draws the title bar (its caption buttons, the window without the system's frame) or the system does.
+    /// Auralyx draws the title bar (its caption buttons, the window without the system's frame) or the system does.
     /// Whether that changed, and with it the room the pills have.
     pub fn set_own_title_bar(&self, own: bool) -> bool {
         let s = &self.0;
@@ -1144,7 +1144,7 @@ fn pill_rect(role: Role, window: LogicalSize, corner: f32, sidebar: f32) -> Rect
         return player;
     }
     // The top pill shares the player pill's edges, except where it would run under the window's controls: the
-    // traffic lights at the left, or nori's caption buttons in the right corner (over the sidebar once it is
+    // traffic lights at the left, or Auralyx's caption buttons in the right corner (over the sidebar once it is
     // wider than them). The other side reaches as far as the player pill.
     let (left, right) = if cfg!(target_os = "macos") { (corner, SIDE) } else { (SIDE, (corner - sidebar).max(SIDE)) };
     let x = player.x.max(left);
@@ -1314,7 +1314,7 @@ struct Runner {
     swipe: swipe::Wheel,
     /// A press that closed another layer's menus: it and its release go nowhere.
     swallowed: bool,
-    /// The window edge under the pointer, which a press resizes from (where nori draws the title bar).
+    /// The window edge under the pointer, which a press resizes from (where Auralyx draws the title bar).
     edge: Option<winit::window::ResizeDirection>,
     modifiers: winit::keyboard::ModifiersState,
     /// Wayland window activation, wheel timestamps and touchpad holds.
@@ -1566,12 +1566,12 @@ fn paints(asked: bool, window: &slint::Window) -> bool {
 }
 
 /// How far a wheel notch scrolls a window `height` logical pixels high: GTK's step on Linux, the page to
-/// the power 2/3 (about 90 for a window 850 high), so nori moves as the desktop's other apps do; 60 elsewhere.
+/// the power 2/3 (about 90 for a window 850 high), so Auralyx moves as the desktop's other apps do; 60 elsewhere.
 fn notch_step(height: f32) -> f32 {
     if cfg!(target_os = "linux") { height.max(1.0).powf(2.0 / 3.0) } else { 60.0 }
 }
 
-/// How far a touchpad's pixel of scroll moves a page on Linux: GTK's factor, so nori scrolls as fast as
+/// How far a touchpad's pixel of scroll moves a page on Linux: GTK's factor, so Auralyx scrolls as fast as
 /// the desktop's other apps (Wayland's axis values are the touchpad's own motion). Elsewhere the system
 /// scales them already.
 const PIXEL_SCROLL: f32 = if cfg!(target_os = "linux") { 2.5 } else { 1.0 };
@@ -1724,7 +1724,7 @@ fn wheel_event(position: LogicalPosition, dx: f32, dy: f32, phase: winit::event:
 }
 
 /// Whether a synthetic key event is a key pressed before the window had the focus. X11 and Windows send a
-/// press for each key held as the focus comes, on X11 before the modifiers: Super+5, switching to nori's
+/// press for each key held as the focus comes, on X11 before the modifiers: Super+5, switching to Auralyx's
 /// workspace, would come as a 5 typed alone. The modifiers pass, as Slint counts them from their presses.
 fn held_from_before(key: &WKey, state: ElementState) -> bool {
     let modifier = matches!(key, WKey::Named(NamedKey::Shift | NamedKey::Control | NamedKey::Alt | NamedKey::AltGraph | NamedKey::Super | NamedKey::Meta));
@@ -2426,7 +2426,7 @@ fn macos_window(window: &WinitWindow, shared: &Rc<Shared>) -> Option<swipe::Moni
 mod tests {
     use super::*;
 
-    /// Super+5 back to nori's workspace on X11: the 5 still held comes as the focus does, ahead of Super.
+    /// Super+5 back to Auralyx's workspace on X11: the 5 still held comes as the focus does, ahead of Super.
     #[test]
     fn keys_held_as_the_focus_comes_are_not_typed() {
         let five = WKey::Character("5".into());
@@ -2749,8 +2749,8 @@ mod tests {
         moves: Vec<(f64, f32)>,
     }
 
-    /// A recorded touchpad (swipes.txt) replayed as nori runs on Wayland: Slint's clock on the frame clock of
-    /// a 60 Hz display, frames at each refresh, and each wheel event timed by its frame on nori's Wayland
+    /// A recorded touchpad (swipes.txt) replayed as Auralyx runs on Wayland: Slint's clock on the frame clock of
+    /// a 60 Hz display, frames at each refresh, and each wheel event timed by its frame on Auralyx's Wayland
     /// queue, which reads frames a pass of the event loop before winit passes their events on. The times and
     /// list positions of the frames, and each swipe's start, end and motion.
     #[cfg(target_os = "linux")]
