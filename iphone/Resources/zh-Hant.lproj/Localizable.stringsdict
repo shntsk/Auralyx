@@ -447,7 +447,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>d</string>
       <key>other</key>
-      <string>nori 將在 %d 天後無法打開</string>
+      <string>Auralyx 將在 %d 天後無法打開</string>
     </dict>
   </dict>
   <key>sleep_minutes</key>
