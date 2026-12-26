@@ -1229,7 +1229,7 @@ pub struct App {
     download_keys: Vec<nori_core::ItemKey>,
     /// What the share sheet is open on: its kind, source, id and name.
     sharing: Option<(nori_core::share::ShareKind, Option<String>, String, String)>,
-    /// A link to a song, album or playlist nori was started with, until the profile it is looked up in
+    /// A link to a song, album or playlist Auralyx was started with, until the profile it is looked up in
     /// is open.
     shared_waiting: Option<String>,
     downloads_stored: Option<nori_core::library::DownloadedLibrary>,
@@ -1311,7 +1311,7 @@ pub struct App {
     /// The player pill and the top pill: windows of their own, laid over the blurred page.
     player: Option<PlayerBar>,
     top: Option<TopBar>,
-    /// The caption buttons' window, where nori draws the title bar (Windows, Linux).
+    /// The caption buttons' window, where Auralyx draws the title bar (Windows, Linux).
     caption: Option<CaptionBar>,
     /// Cover id whose wash is the window backdrop.
     backdrop: Option<String>,
@@ -1950,13 +1950,13 @@ pub fn serve_launches(app: &Rc<RefCell<App>>, held: &nori_host::desktop::instanc
     });
 }
 
-/// Whether nori takes `link` when opened with it: a pairing code, a jam invitation or a nori link to a
+/// Whether Auralyx takes `link` when opened with it: a pairing code, a jam invitation or a Auralyx link to a
 /// song, album or playlist.
 pub fn takes_link(link: &str) -> bool {
     nori_core::sync::is_pairing_code(link.to_string()) || nori_core::remote::is_invite(link) || nori_core::share::is_share_link(link)
 }
 
-/// What hands `app` a link nori was opened with, taken once the app runs; anything else is dropped.
+/// What hands `app` a link Auralyx was opened with, taken once the app runs; anything else is dropped.
 pub fn link_taker(app: &Rc<RefCell<App>>) -> impl Fn(String) + 'static {
     let tx = app.borrow().tx.clone();
     move |link| {
@@ -2303,7 +2303,7 @@ pub fn start(ui: &AppWindow, root: Arc<Root>, compositor: Compositor, crashed: O
             a.say(&words::plugins_safe(&safe, &names), true);
         }
         if let Some(crash) = crashed {
-            a.ask(crate::i18n_gen::tr("nori closed unexpectedly"), crate::i18n_gen::tr("Report"), Asked::Crash(crash));
+            a.ask(crate::i18n_gen::tr("Auralyx closed unexpectedly"), crate::i18n_gen::tr("Report"), Asked::Crash(crash));
         }
         a.plugins_read();
         let wake = a.me.clone();
@@ -3347,7 +3347,7 @@ impl App {
         }
     }
 
-    /// The window's close button: the window hidden while closing keeps nori playing, else nori quits.
+    /// The window's close button: the window hidden while closing keeps Auralyx playing, else Auralyx quits.
     fn close_window(&self) {
         if self.root.app.settings.in_effect(|p| p.close_keeps_playing) {
             self.compositor.hide_window();
@@ -3449,7 +3449,7 @@ impl App {
                 self.download_location_change = Some(DownloadLocationChange::Choosing(parent));
                 ui.set_download_location_open(true);
             }
-            Err(_) => self.say(crate::i18n_gen::tr("Choose a folder nori can write to"), true),
+            Err(_) => self.say(crate::i18n_gen::tr("Choose a folder Auralyx can write to"), true),
         }
     }
 
@@ -3557,7 +3557,7 @@ impl App {
         self.waiting = self.kinds().waits(profile.clone()).map(|_| profile.clone());
         if self.waiting.is_some() {
             // The first screen, where its plugin's row installs it or turns it on; one built for an older
-            // nori is updated now, and the profile opens once it is (`open_waiting`).
+            // Auralyx is updated now, and the profile opens once it is (`open_waiting`).
             self.update_plugins();
             return self.choose_provider();
         }
@@ -4589,7 +4589,7 @@ impl App {
         self.ui().set_covers_tint(prefs.theme.covers_tint_pages());
         let papers = crate::look::papers(&prefs, self.compositor.system_dark(), crate::look::Today::now());
         let paper_changed = self.dyed_on.replace(papers.clone()).is_some_and(|before| before != papers);
-        // nori's Motion setting, as on Android: animations run unless it asks for less.
+        // Auralyx's Motion setting, as on Android: animations run unless it asks for less.
         let motion = prefs.motion;
         let reduced = motion != nori_core::settings::Motion::Full;
         self.still = motion == nori_core::settings::Motion::Eink;
@@ -5233,7 +5233,7 @@ impl App {
         });
     }
 
-    /// The mix shown kept on the account as a playlist, named by the core (`saved_mix_name`): "nori <mix>",
+    /// The mix shown kept on the account as a playlist, named by the core (`saved_mix_name`): "Auralyx <mix>",
     /// counted on when that is taken.
     fn save_mix(&self) {
         let (Some(PageShown::Mix(Some((_, title)))), Some(s)) = (&self.page, &self.session) else { return };
@@ -7153,7 +7153,7 @@ impl App {
         self.picker = choices;
     }
 
-    /// Whether the profile may change `p`: nori's own always; a source's as the core's `playlist_editable`
+    /// Whether the profile may change `p`: Auralyx's own always; a source's as the core's `playlist_editable`
     /// says, signed in to that source as its user, by that source's rules.
     fn editable(&self, p: &nori_core::Playlist) -> bool {
         let Some(s) = &self.session else { return false };
@@ -7781,7 +7781,7 @@ impl App {
                 if let (true, Some(Fetch::Playlist(id, at))) = (ui.get_page_seals(), &self.page_fetch) {
                     let on = !ui.get_page_starred();
                     ui.set_page_starred(on);
-                    // nori's own is kept in the profile open.
+                    // Auralyx's own is kept in the profile open.
                     let source = match at {
                         PlaylistAt::Source { source } => source.clone(),
                         PlaylistAt::Device => None,
@@ -8095,7 +8095,7 @@ impl App {
         self.plugins_shown();
     }
 
-    /// The kinds of profile this computer opens: nori's own and its plugins'.
+    /// The kinds of profile this computer opens: Auralyx's own and its plugins'.
     fn kinds(&self) -> &Arc<nori_core::providers::Kinds> {
         &self.root.plugins().kinds
     }
@@ -9311,7 +9311,7 @@ impl App {
                 self.ask_sheet(&title, &note, words::DOWNLOAD_ASK, words::download(), None, false);
             }
             Msg::Ask { text, action } => self.ask(&text, &action, Asked::Curve),
-            Msg::Update { version, page } => self.ask(&crate::i18n_gen::tr("nori {version} is out").replace("{version}", &version), crate::i18n_gen::tr("Get it"), Asked::Page(page)),
+            Msg::Update { version, page } => self.ask(&crate::i18n_gen::tr("Auralyx {version} is out").replace("{version}", &version), crate::i18n_gen::tr("Get it"), Asked::Page(page)),
             Msg::AnalysisOffer(offer) => {
                 let (title, why, time) = words::analysis_offer(&offer);
                 let ui = self.ui();
@@ -9649,7 +9649,7 @@ impl App {
                     let text = if moving {
                         crate::i18n_gen::tr("Could not move all downloads. Check the storage and free space.")
                     } else {
-                        crate::i18n_gen::tr("Choose a folder nori can write to")
+                        crate::i18n_gen::tr("Choose a folder Auralyx can write to")
                     };
                     self.say(text, true);
                 }
@@ -10309,7 +10309,7 @@ impl App {
         ui.set_profiles_editable(self.facts.rules.settings.contains(&nori_core::settings_pages::SettingsPart::ServerOptions));
     }
 
-    /// nori's caption buttons, or the system's title bar where the setting asks for it.
+    /// Auralyx's caption buttons, or the system's title bar where the setting asks for it.
     fn title_bar(&self) {
         let system = self.root.app.settings.effective().is_some_and(|p| p.system_title_bar);
         let own = self.caption.is_some() && !system;
@@ -10457,7 +10457,7 @@ impl App {
     }
 
     /// The pairing sheet's own sync server: its address, and the auth key it lets this computer in with. What
-    /// doesn't read stays to be corrected; no address goes back to nori's.
+    /// doesn't read stays to be corrected; no address goes back to Auralyx's.
     fn own_server_typed(&mut self, address: &str, key: &str) {
         let typed = if address.is_empty() { nori_core::sync::ServerTyped { address: self.sync.use_server(String::new()), key: true } } else { self.sync.use_own_server(address.into(), key.into(), nori_host::device_name()) };
         let ui = self.ui();
@@ -10560,7 +10560,7 @@ impl App {
         self.pair_shown();
     }
 
-    /// nori was opened with `link`, as a phone opens one: Pair a device takes a pairing code, where both
+    /// Auralyx was opened with `link`, as a phone opens one: Pair a device takes a pairing code, where both
     /// users still compare the words, Join a Jam joins an invitation and shows what went wrong, and a
     /// link to a song, album or playlist opens it ([`App::shared_opened`]).
     fn link_given(&mut self, link: String) {
@@ -10578,7 +10578,7 @@ impl App {
             ui.set_join_open(true);
             self.join_jam(link);
         } else if nori_core::share::is_share_link(&link) {
-            // A link nori was started with comes before its profile is open, and the library answers it.
+            // A link Auralyx was started with comes before its profile is open, and the library answers it.
             if self.session.is_none() && self.opening.is_some() {
                 self.shared_waiting = Some(link);
                 return;
@@ -10596,7 +10596,7 @@ impl App {
         }
     }
 
-    /// What a nori link names is shown: its album or playlist where the open profile's library has it,
+    /// What a Auralyx link names is shown: its album or playlist where the open profile's library has it,
     /// else the public link it carries, in the browser.
     fn shared_opened(&mut self, at: nori_core::share::SharedAt) {
         use nori_core::share::{ShareKind, SharedAt};
@@ -11933,12 +11933,12 @@ fn card_source(source: &Option<String>) -> SharedString {
     source.as_deref().unwrap_or_default().into()
 }
 
-/// The page of playlist `p`: nori's own, or its source's.
+/// The page of playlist `p`: Auralyx's own, or its source's.
 fn playlist_ask(p: &nori_core::Playlist) -> PageAsk {
     PageAsk::Playlist(p.id.clone(), nori_core::sources::playlist_at(p))
 }
 
-/// Where a playlist card's or callback's playlist is kept: nori's own on this device (`mixed`), else in
+/// Where a playlist card's or callback's playlist is kept: Auralyx's own on this device (`mixed`), else in
 /// its source (empty: the profile's own).
 fn playlist_of(source: &SharedString, mixed: bool) -> PlaylistAt {
     if mixed { PlaylistAt::Device } else { PlaylistAt::Source { source: source_of(source) } }
@@ -12003,7 +12003,7 @@ fn card_page(c: &Card) -> Option<PageAsk> {
 }
 
 /// The songs card `id` of `Card::kind` (or 4, a mix; 6, a genre) from `source` stands for, fetched whole
-/// (a playlist of nori's own, `mixed`, from this device); a song card's are at hand.
+/// (a playlist of Auralyx's own, `mixed`, from this device); a song card's are at hand.
 fn card_fetch(kind: i32, id: String, source: &SharedString, mixed: bool) -> Option<Fetch> {
     match kind {
         0 => Some(Fetch::Album(id, source_of(source))),
@@ -13222,7 +13222,7 @@ pub(crate) mod tests {
         assert!((mode.absolute_position().x - layout.absolute_position().x).abs() < 1.0);
     }
 
-    /// The playing device's own equalizer on the page: nothing of it without one, nori's editor away while the
+    /// The playing device's own equalizer on the page: nothing of it without one, Auralyx's editor away while the
     /// equalizer runs on the device, and a save that is never one click.
     #[test]
     fn equalizer_makes_room_for_the_playing_devices_own() {
@@ -13248,7 +13248,7 @@ pub(crate) mod tests {
             rig.settle();
         };
         keep_shot(&settled(ui), "onboard-none");
-        assert!(has("Graphic") && !has("In nori"));
+        assert!(has("Graphic") && !has("In Auralyx"));
         let band = |kind, freq, gain_db, q| SoundBand { kind, freq, gain_db, q, channel: BandChannel::Both };
         let curve = OnboardCurve { bands: vec![band(nori_core::EqKind::LowShelf, 84., 2.7, 0.7), band(nori_core::EqKind::Peaking, 1260., -2., 1.), band(nori_core::EqKind::Peaking, 7550., -6.4, 3.01)], preamp_db: -5. };
         let show = |on_device, save| {
@@ -13259,12 +13259,12 @@ pub(crate) mod tests {
         };
         show(false, OnboardSave::Idle);
         keep_shot(&settled(ui), "onboard-in-nori");
-        assert!(has("Graphic"), "nori's editor stays while nori has the equalizer");
+        assert!(has("Graphic"), "Auralyx's editor stays while Auralyx has the equalizer");
         click("On Test DAC");
         assert_eq!(*heard.borrow(), [OnboardAct::Choose(EqPlace::Device)]);
         show(true, OnboardSave::Idle);
         keep_shot(&settled(ui), "onboard-on-device");
-        assert!(!has("Graphic") && has("In nori"));
+        assert!(!has("Graphic") && has("In Auralyx"));
         show(true, OnboardSave::Preview { fit: OnboardFit { curve: curve.clone(), rms_db: 0.09 } });
         keep_shot(&settled(ui), "onboard-preview");
         heard.borrow_mut().clear();
@@ -13279,7 +13279,7 @@ pub(crate) mod tests {
         keep_shot(&settled(ui), "onboard-saved");
         crate::onboard::shown(ui, &OnboardView::hidden(), Some(&prefs));
         rig.settle();
-        assert!(has("Graphic") && !has("In nori"), "gone with its plugin");
+        assert!(has("Graphic") && !has("In Auralyx"), "gone with its plugin");
     }
 
     #[test]
@@ -14190,14 +14190,14 @@ pub(crate) mod tests {
     fn support_stands_beside_the_settings_rail() {
         use i_slint_backend_testing::ElementHandle;
         let rig = super::search_tests::rig(1440.0, 900.0, false);
-        rig.ui.set_settings_tabs(ModelRc::new(VecModel::from(vec![SharedString::from("Playback"), SharedString::from("Support nori")])));
+        rig.ui.set_settings_tabs(ModelRc::new(VecModel::from(vec![SharedString::from("Playback"), SharedString::from("Support Auralyx")])));
         rig.ui.set_settings_tab(1);
         rig.ui.set_view(View::Support);
         rig.settle();
         let tab = |label: &str| {
             ElementHandle::find_by_accessible_label(&rig.ui, label).find(|e| e.accessible_role() == Some(i_slint_backend_testing::AccessibleRole::Tab)).map(|e| e.accessible_checked())
         };
-        assert_eq!(tab("Support nori"), Some(Some(true)), "Support raised in the rail");
+        assert_eq!(tab("Support Auralyx"), Some(Some(true)), "Support raised in the rail");
         assert_eq!(tab("Playback"), Some(Some(false)));
     }
 
@@ -14212,7 +14212,7 @@ pub(crate) mod tests {
         ui.window().set_size(slint::LogicalSize::new(1280.0, 820.0));
         ui.global::<crate::Chrome>().set_top_x(190.0);
         ui.global::<crate::Chrome>().set_top_w(900.0);
-        ui.set_settings_tabs(ModelRc::new(VecModel::from(vec![SharedString::from("Playback"), SharedString::from("Support nori")])));
+        ui.set_settings_tabs(ModelRc::new(VecModel::from(vec![SharedString::from("Playback"), SharedString::from("Support Auralyx")])));
         ui.set_settings_tab(1);
         ui.set_view(View::Support);
         ui.show().unwrap();
@@ -14624,7 +14624,7 @@ pub(crate) mod tests {
         ui.set_view(View::Settings);
         ui.show().unwrap();
         let long = "Search and play YouTube Music. Best effort: YouTube can stop it working at any time. Sign in with Google to see your own Home, your library and your likes.";
-        let quiet = "0.81 · nori’s own";
+        let quiet = "0.81 · Auralyx’s own";
         let one = |label: &str| {
             let found: Vec<ElementHandle> = ElementHandle::find_by_accessible_label(&ui, label).collect();
             assert_eq!(found.len(), 1, "{label}");
@@ -19442,7 +19442,7 @@ pub(crate) mod tests {
         click(&ui, "Show this computer’s code");
         assert_eq!(*heard.borrow(), ["take nori://pair#v=1", "role 0"]);
         pair.fill(&ui, &PairingView::Refused { reason: PairingRefused::NotACode }, true);
-        assert!(shown(&ui, "This isn’t a nori pairing code."));
+        assert!(shown(&ui, "This isn’t a Auralyx pairing code."));
         let ask = |leaves, asks_keep_copy| PairingView::Confirm { confirmation: Confirmation { name: "Pixel 8".into(), profiles: 3, leaves, words: ["acorn", "bison", "cedar"].map(String::from).to_vec(), asks_keep_copy } };
         pair.fill(&ui, &ask(Some(1), true), true);
         shot(&ui, "pair-confirm");
@@ -19624,7 +19624,7 @@ pub(crate) mod tests {
         shot(&ui, "setup-pair-day");
         dress(nori_core::settings::ThemeMode::Dark);
         shot(&ui, "setup-pair-night");
-        for line in ["Pair a device", "Use a sync server", "nori’s server", "Your own server", "Keep an encrypted copy", "Start listening"] {
+        for line in ["Pair a device", "Use a sync server", "Auralyx’s server", "Your own server", "Keep an encrypted copy", "Start listening"] {
             assert!(shown(&ui, line), "{line}");
         }
         click_last(&ui, "Pair a device");
@@ -19677,9 +19677,9 @@ pub(crate) mod tests {
             page.on_upgrade_later(move || h.borrow_mut().push("later".into()));
             ui.show().unwrap();
             assert!(ui.get_dialog_open() && shown(&ui, title) && shown(&ui, why));
-            assert!(shown(&ui, "nori’s server") && shown(&ui, words::keep_copy()) && !shown(&ui, words::sync_address()));
+            assert!(shown(&ui, "Auralyx’s server") && shown(&ui, words::keep_copy()) && !shown(&ui, words::sync_address()));
             shot(&ui, &format!("sync-upgrade-{name}"));
-            click(&ui, "nori’s server");
+            click(&ui, "Auralyx’s server");
             assert!(heard.borrow().is_empty(), "the one picked already does nothing");
             click(&ui, "Your own server");
             assert_eq!(heard.borrow_mut().drain(..).collect::<Vec<_>>(), ["sync-server-own"]);
@@ -19746,7 +19746,7 @@ pub(crate) mod tests {
                 ui.set_settings(crate::settings::your_devices_rows(&StoredPrefs { sync: on, ..Default::default() }, &crate::settings::Facts { sync, ..Default::default() }, today));
                 shot(&ui, &format!("your-devices-{name}-{theme}"));
                 assert!(shown(&ui, "Pair a device"));
-                assert_eq!(shown(&ui, "nori’s server"), on && name != "group-own", "{name}");
+                assert_eq!(shown(&ui, "Auralyx’s server"), on && name != "group-own", "{name}");
                 assert_eq!(shown(&ui, "Your own server"), on && name != "group", "{name}");
                 assert_eq!(shown(&ui, words::server_fixed()), name.starts_with("group"), "{name}");
                 assert_eq!(shown(&ui, words::keep_copy()), on, "{name}");
