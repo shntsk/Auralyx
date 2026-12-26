@@ -28,7 +28,7 @@ struct PageView<Top: View, Lead: View>: View {
     @State private var under: CGFloat = 0
 
     /// Which of a genre's or a decade's lists shows, kept for the next, and what Find holds of it or of a playlist.
-    @AppStorage("nori.scope.list") private var listed = "albums"
+    @AppStorage("Auralyx.scope.list") private var listed = "albums"
     @State private var orders: [String: Any]?
     @State private var narrowed = ""
     /// What Filter leaves of such a page's albums and of its songs, and each as it was read: the songs with the list they play from.
