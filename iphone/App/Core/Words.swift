@@ -10,10 +10,10 @@ extension Say {
         return (c["title"] as? String).map { LF("%1$@ asked for “%2$@”", name, $0) } ?? jamKnocking(name)
     }
 
-    /// Why plugins are off at this start: those nori stopped in, or every one.
+    /// Why plugins are off at this start: those Auralyx stopped in, or every one.
     static func pluginsStopped(_ names: [String]?) -> String {
-        guard let names, !names.isEmpty else { return L("nori didn’t finish starting last time. Plugins are off until it starts again.") }
-        return LF("nori stopped while %1$@ was running. It’s off now.", names.formatted(.list(type: .and)))
+        guard let names, !names.isEmpty else { return L("Auralyx didn’t finish starting last time. Plugins are off until it starts again.") }
+        return LF("Auralyx stopped while %1$@ was running. It’s off now.", names.formatted(.list(type: .and)))
     }
 
     /// A refusal of the phone door (crates/ios/src/phone) in words; nil for one the action's own words say best.
@@ -21,20 +21,20 @@ extension Say {
         switch why {
         case "NoPassword": return L("Enter a password.")
         case "WrongPassword": return L("Wrong password, or the file is damaged.")
-        case "NotABackup": return L("That isn’t a nori backup.")
-        case "Newer": return L("This backup was made by a newer nori. Update nori to restore it.")
+        case "NotABackup": return L("That isn’t a Auralyx backup.")
+        case "Newer": return L("This backup was made by a newer nori. Update Auralyx to restore it.")
         case "Damaged": return L("The backup is damaged.")
         case "Database": return database
         case "File", "Local": return detail
-        case "Unreadable": return L("That isn’t a nori plugin, or it is damaged.")
+        case "Unreadable": return L("That isn’t a Auralyx plugin, or it is damaged.")
         case "Api": return L("This plugin was made for another version of nori.")
-        case "Needs": return LF("This plugin needs what this nori lacks: %1$@.", detail ?? "")
+        case "Needs": return LF("This plugin needs what this Auralyx lacks: %1$@.", detail ?? "")
         case "Signature": return L("The plugin’s signature doesn’t match its author’s.")
         case "OtherKey": return L("Another author signed this version. Remove the plugin first to install it.")
         case "Id", "UnknownKey": return detail
         case "Unreachable": return L("Couldn’t reach that address.")
         case "NotFound", "NotARepo": return L("There’s no plugin repository at that address.")
-        case "Authentication", "Forbidden": return L("That repository doesn’t let nori in.")
+        case "Authentication", "Forbidden": return L("That repository doesn’t let Auralyx in.")
         case "RateLimited", "Server", "Http": return L("The repository didn’t answer properly. Try again later.")
         case "NoSyncServer": return L("Hosting a Jam needs a sync server. Turn it on under Your devices.")
         case "SmartNotJson": return L("The playlist definition needs valid JSON.")
@@ -64,9 +64,9 @@ extension Say {
 
     private static var database: String { L("Could not access the local database.") }
 
-    /// How long nori opens before AltStore must sign it again.
+    /// How long Auralyx opens before AltStore must sign it again.
     static func signatureEnds(_ days: Int) -> String {
-        days <= 0 ? L("nori stops opening today") : LP("signature_ends", days, "nori stops opening in %d day", "nori stops opening in %d days")
+        days <= 0 ? L("Auralyx stops opening today") : LP("signature_ends", days, "Auralyx stops opening in %d day", "Auralyx stops opening in %d days")
     }
     static var signatureHow: String { L("Refresh it in AltStore. Your music and settings stay.") }
 }
@@ -93,7 +93,7 @@ extension Say {
     }
 }
 
-/// What a profile plays from, in words: nori's own kinds, or a plugin by its name.
+/// What a profile plays from, in words: Auralyx's own kinds, or a plugin by its name.
 @MainActor enum Sources {
     private static var read: (at: String, plugins: [String: (name: String, about: String)]) = ("", [:])
 
