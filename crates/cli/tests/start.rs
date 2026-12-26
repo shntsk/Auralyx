@@ -20,6 +20,6 @@ fn a_script_on_a_folder_another_app_holds_ends() {
     let data = nori_testdir::TempDir::new("cli-script-held");
     let _running = claimed(data.path(), Client::Terminal).unwrap();
     let out = terminal(data.path(), "en_US.UTF-8", &["--script".as_ref(), "--data".as_ref(), data.path().as_os_str()]);
-    assert_eq!((out.status.code(), said(&out).as_str()), (Some(1), "nori is already running in another terminal"));
+    assert_eq!((out.status.code(), said(&out).as_str()), (Some(1), "Auralyx is already running in another terminal"));
     assert!(!data.join("nori.db").exists());
 }
