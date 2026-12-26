@@ -327,7 +327,7 @@
     <string name="settings_backup_favorites_warning">Ustawienia przywrócono, ale części ulubionych nie udało się zapisać.</string>
     <string name="settings_backup_no_password">Ustaw hasło do kopii.</string>
     <string name="settings_backup_wrong_password">Hasło nie otwiera kopii. Nagłówek kopii może być uszkodzony.</string>
-    <string name="settings_backup_not_backup">To nie jest kopia nori.</string>
+    <string name="settings_backup_not_backup">To nie jest kopia Auralyx.</string>
     <string name="settings_backup_newer">Utworzona przez nowsze nori: zaktualizuj, aby przywrócić.</string>
     <string name="settings_backup_damaged">Kopia jest uszkodzona.</string>
     <string name="settings_backup_database_read">Nie udało się odczytać ustawień do kopii.</string>
@@ -355,7 +355,7 @@
     <string name="remove_profile_title">Usunąć %1$s?</string>
     <string name="remove_profile_text">Dane, które Auralyx dla niego trzyma na tym urządzeniu, też znikną.</string>
     <string name="profiles_unsaved">Nie udało się zapisać profili.</string>
-    <string name="settings_music_folder_detail">Biblioteki widoczne w nori. Dotknij, aby ukryć.</string>
+    <string name="settings_music_folder_detail">Biblioteki widoczne w Auralyx. Dotknij, aby ukryć.</string>
     <string name="settings_alt_bitrate">Limit bitrate na drugim adresie</string>
     <string name="settings_alt_bitrate_none">Bez limitu</string>
     <string name="settings_hint_crossfade">Utwór płynnie przechodzi w następny</string>
@@ -485,7 +485,7 @@
     <string name="onboard_preamp">Wstępne wzmocnienie %1$s</string>
     <string name="onboard_slot">Aktywny slot %1$s</string>
     <string name="onboard_copy">Kopiuj do Auralyx</string>
-    <string name="onboard_copy_hint">Zastąpi pasma i wyłączy korektor w nori. %1$s nadal będzie stosować swoją krzywą.</string>
+    <string name="onboard_copy_hint">Zastąpi pasma i wyłączy korektor w Auralyx. %1$s nadal będzie stosować swoją krzywą.</string>
     <string name="onboard_copy_range">Auralyx nie może skopiować tej krzywej: wartość wykracza poza zakres.</string>
     <string name="onboard_fit">Dopasuj krzywą Auralyx do %1$s</string>
     <string name="onboard_fit_hint">Zobacz, co może zagrać. Zachowa swój korektor do chwili zapisu.</string>
