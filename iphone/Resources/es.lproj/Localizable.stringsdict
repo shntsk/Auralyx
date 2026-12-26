@@ -509,9 +509,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>d</string>
       <key>one</key>
-      <string>nori dejará de abrirse en %d día</string>
+      <string>Auralyx dejará de abrirse en %d día</string>
       <key>other</key>
-      <string>nori dejará de abrirse en %d días</string>
+      <string>Auralyx dejará de abrirse en %d días</string>
     </dict>
   </dict>
   <key>sleep_minutes</key>
