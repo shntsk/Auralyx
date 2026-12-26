@@ -319,7 +319,7 @@
     <string name="settings_backup_no_password">Defina uma senha para o backup.</string>
     <string name="settings_backup_wrong_password">A senha não conseguiu desbloquear o backup. O cabeçalho do backup pode estar danificado.</string>
     <string name="settings_backup_not_backup">Isso não é um backup do Auralyx.</string>
-    <string name="settings_backup_newer">Criado por uma versão mais recente do Auralyx: atualize para restaurá-lo.</string>
+    <string name="settings_backup_newer">Criado por uma versão mais recente do nori: atualize para restaurá-lo.</string>
     <string name="settings_backup_damaged">O backup está danificado.</string>
     <string name="settings_backup_database_read">Não foi possível ler as configurações do backup.</string>
     <string name="settings_backup_database_write">Não foi possível salvar as configurações restauradas.</string>
