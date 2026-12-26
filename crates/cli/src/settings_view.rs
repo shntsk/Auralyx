@@ -114,7 +114,7 @@ settings_groups! {
     (Gid::Core(SettingsPage::Data), tr("Downloads and storage"), tr("Quality, downloads and space")),
     (Gid::Plugins, tr("Plugins"), tr("Installed plugins and their settings")),
     (Gid::About, tr("About"), tr("Version, licenses")),
-    (Gid::Support, tr("Support nori"), tr("")),
+    (Gid::Support, tr("Support Auralyx"), tr("")),
 }
 
 /// The groups this build shows: Support only with a support service.
@@ -412,7 +412,7 @@ pub struct Own {
     pub assets: HashMap<String, Vec<AssetLine>>,
     /// The connected devices plugins control.
     pub controlled: Vec<ControlledDevice>,
-    /// The plugin repos: nori's own first.
+    /// The plugin repos: Auralyx's own first.
     pub repos: Vec<Repo>,
     pub shelf: Shelf,
     /// The plugin pages open over Settings › Plugins, each with the selection to come back to.
@@ -774,7 +774,7 @@ impl SettingsView {
             Some(Row::Repo { url, title, removable: true, .. }) => Some(ask(title, url.clone(), Cmd::Plugin(PluginCmd::RemoveRepo(url.clone())))),
             Some(Row::Server { id, label, name: Some(_), .. }) => {
                 let synced = self.own.sync.paired && self.own.sync.synced.contains(id);
-                let note = if synced { text::removed_everywhere() } else { tr("What nori keeps for it on this computer goes with it.") };
+                let note = if synced { text::removed_everywhere() } else { tr("What Auralyx keeps for it on this computer goes with it.") };
                 Some(ask(label, note.into(), Cmd::RemoveProfile(id.clone())))
             }
             _ => self.plugin_here().map(Self::remove_sheet),
@@ -890,7 +890,7 @@ pub fn page(id: Gid, p: &StoredPrefs, s: &SettingsState, f: &Facts, own: &Own, t
         Gid::Plugins => plugins_page(own, p.plugins_off),
         Gid::About if !f.rules.settings.contains(&SettingsPart::About) => Vec::new(),
         Gid::About => about(own),
-        Gid::Support => vec![section("", vec![Row::Link { title: tr("Support nori").into(), status: String::new(), action: Act::Support }])],
+        Gid::Support => vec![section("", vec![Row::Link { title: tr("Support Auralyx").into(), status: String::new(), action: Act::Support }])],
         Gid::Core(page) => core_sections(page, p, s, f, own, today),
     };
     let summary = localized_groups().iter().find(|g| g.id == id).map_or("", |g| g.summary).to_string();
@@ -1027,7 +1027,7 @@ fn sync_rows(p: &StoredPrefs, s: &crate::pairing::SyncShown) -> Vec<Row> {
     rows
 }
 
-/// nori's sync server or the user's own, whose address and auth key follow it, and the encrypted copy kept
+/// Auralyx's sync server or the user's own, whose address and auth key follow it, and the encrypted copy kept
 /// there. Once other devices meet on a server, there is no choice.
 fn server_rows(s: &crate::pairing::SyncShown) -> Vec<Row> {
     let own = s.server.own.as_ref();
@@ -2023,10 +2023,10 @@ fn quality(v: &str) -> String {
 /// Version, license and credits.
 fn about(own: &Own) -> Vec<Section> {
     let version = Section {
-        title: "nori".into(),
+        title: "Auralyx".into(),
         rows: vec![
             info(tr("Version"), env!("CARGO_PKG_VERSION").into()),
-            info(tr("nori is free software"), text::licence_line().into()),
+            info(tr("Auralyx is free software"), text::licence_line().into()),
             info(tr("Terminal client"), tr("ratatui over crossterm; covers through ratatui-image").into()),
             info(tr("Pictures drawn with"), own.protocol.clone()),
             info(tr("Data kept in"), own.data.clone()),
