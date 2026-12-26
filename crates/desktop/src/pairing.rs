@@ -179,7 +179,7 @@ impl ServerDraft {
         self.used = used;
     }
 
-    /// Picks the user's own server or nori's. Their own counts once its address is in.
+    /// Picks the user's own server or Auralyx's. Their own counts once its address is in.
     pub fn pick(&mut self, own: bool, sync: &Syncing) {
         self.own = own;
         (self.no_address, self.no_key) = (false, false);
@@ -223,7 +223,7 @@ mod tests {
         d.key = "34567-89ABC".into();
         d.follow(own("https://sync.example"), "34567-89ABC".into());
         d.follow(ServerInUse { own: None, fixed: false }, String::new());
-        assert_eq!((d.own, d.address.as_str(), d.key.as_str()), (false, "https://sync.example", ""), "back on nori's, the address stays to go back to");
+        assert_eq!((d.own, d.address.as_str(), d.key.as_str()), (false, "https://sync.example", ""), "back on Auralyx's, the address stays to go back to");
         assert!(!d.changed());
         d.own = true;
         d.address.clear();
@@ -264,7 +264,7 @@ mod tests {
         let mut take = Sheet::new(Role::Take);
         assert_eq!(take.shown(&PairingView::Idle).stage, TAKING);
         let refused = take.shown(&PairingView::Refused { reason: PairingRefused::NotACode });
-        assert_eq!((refused.stage, refused.error.as_str()), (TAKING, "This isn’t a nori pairing code."), "the link stays to fix, under its refusal");
+        assert_eq!((refused.stage, refused.error.as_str()), (TAKING, "This isn’t a Auralyx pairing code."), "the link stays to fix, under its refusal");
         assert_eq!(take.shown(&PairingView::Refused { reason: PairingRefused::Expired }).error, "This code expired. Make a new one.");
     }
 }
