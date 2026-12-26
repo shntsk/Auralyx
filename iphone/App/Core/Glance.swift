@@ -275,7 +275,7 @@ enum Commands {
 
 struct SearchIntent: AppIntent {
     static let title: LocalizedStringResource = "Play from search"
-    static let description = IntentDescription("Searches your library in nori and plays the best match.")
+    static let description = IntentDescription("Searches your library in Auralyx and plays the best match.")
     @Parameter(title: "Search") var query: String
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -320,7 +320,7 @@ struct PluginCommands: EntityQuery {
 
 struct PluginCommandIntent: AppIntent {
     static let title: LocalizedStringResource = "Run a plugin's command"
-    static let description = IntentDescription("Runs a command one of your nori plugins offers.")
+    static let description = IntentDescription("Runs a command one of your Auralyx plugins offers.")
     @Parameter(title: "Command") var command: PluginCommandEntity
 
     func perform() async throws -> some IntentResult {
