@@ -74,13 +74,13 @@ enum Say {
     static var syncRemoveNote: String { L("It keeps your sign-ins. If it’s lost, change your passwords.") }
     /// `syncRemoveNote` with an auth key, which a lost device could still get in with.
     static var syncRemoveNoteAuthKey: String { L("It keeps your sign-ins. If it’s lost, change the auth key, then your passwords.") }
-    static var syncRemoveFailed: String { L("Couldn’t unpair. Check your connection and update nori.") }
+    static var syncRemoveFailed: String { L("Couldn’t unpair. Check your connection and update Auralyx.") }
     static var syncResetConfirm: String { L("Unpair") }
     static var syncSectionDevices: String { L("Devices") }
     static var syncSectionServer: String { L("Sync server") }
     static var syncOn: String { L("Use a sync server") }
     static var syncServer: String { L("Sync server address") }
-    static var syncServerNori: String { L("nori’s server") }
+    static var syncServerNori: String { L("Auralyx’s server") }
     static var syncServerNoriDetail: String { L("End-to-end encrypted") }
     static var syncServerMine: String { L("Your own server") }
     static var syncServerFixed: String { L("Unpair to use another server") }
@@ -113,10 +113,10 @@ enum Say {
         switch refused {
         case "Limit": return L("The sync server is busy.")
         case "DailyWall": return L("The sync server reached its daily limit.")
-        case "Version": return L("Update nori to use this sync server.")
+        case "Version": return L("Update Auralyx to use this sync server.")
         case "WrongSecret": return L("Couldn’t save the encrypted copy.")
         case "Unavailable": return L("The sync server is down.")
-        case "Invalid": return L("Sync failed. Restart nori.")
+        case "Invalid": return L("Sync failed. Restart Auralyx.")
         case "AuthKey": return L("Check the sync server’s auth key.")
         default: return ""
         }
@@ -141,8 +141,8 @@ enum Say {
         case "NewDevice": return LF("New device paired: %@", name)
         case "DeviceLeft": return LF("%@ stopped syncing with this iPhone.", name)
         case "Unpaired": return LF("%@ unpaired this iPhone.", name)
-        case "UpdateThis": return L("Update nori to keep syncing.")
-        case "UpdateOther": return LF("Update nori on %@ to keep syncing.", name)
+        case "UpdateThis": return L("Update Auralyx to keep syncing.")
+        case "UpdateOther": return LF("Update Auralyx on %@ to keep syncing.", name)
         case "Refused": return syncRefused(refused)
         case "CopyTooLarge": return L("Your profiles are too large for the encrypted copy.")
         default: return nil
@@ -182,9 +182,9 @@ enum Say {
     /// code ran out; `server`: the server's refusal, or the sync server a typed code found nobody on.
     static func pairingRefused(_ reason: String, showing: Bool, server: String?) -> String {
         switch reason {
-        case "NotACode": return L("This isn’t a nori pairing code.")
-        case "Newer": return L("Update nori to pair.")
-        case "Older": return L("Update nori on the other device.")
+        case "NotACode": return L("This isn’t a Auralyx pairing code.")
+        case "Newer": return L("Update Auralyx to pair.")
+        case "Older": return L("Update Auralyx on the other device.")
         case "Expired": return showing ? L("This code expired.") : L("This code expired. Make a new one.")
         case "AlreadyPaired": return L("Already paired.")
         case "Gone": return L("This code no longer works.")
@@ -545,7 +545,7 @@ enum Say {
     static var resume: String { L("Resume") }
     /// The offered queue's line: "Artist · 3 of 12".
     static func offerPlace(_ artist: String, _ at: Int, _ of: Int) -> String { LF("%@ · %lld of %lld", artist, at, of) }
-    static var downloadsRun: String { L("Downloads run while nori is open or playing.") }
+    static var downloadsRun: String { L("Downloads run while Auralyx is open or playing.") }
     static var searchHint: String { L("Songs, albums, artists") }
     /// The search's first chip: every kind.
     static var searchAll: String { L("All") }
@@ -563,7 +563,7 @@ enum Say {
     static func unopened(kind: String, said: String) -> String {
         switch kind {
         case "storage": return L("Could not access the local database.")
-        case "repairing": return L("nori’s data is being repaired. Try again in a moment.")
+        case "repairing": return L("Auralyx’s data is being repaired. Try again in a moment.")
         case "noProvider": return L("This profile’s plugin isn’t installed here.")
         default: return said
         }
@@ -630,12 +630,12 @@ enum Say {
     static func pictureError(_ code: Int32) -> String {
         switch code {
         case 1: return L("That picture is too large")
-        case 2: return L("nori can’t read that picture")
+        case 2: return L("Auralyx can’t read that picture")
         default: return L("The picture couldn’t be saved")
         }
     }
     static var libraryElsewhere: String { L("On another device") }
-    static var waitingForFiles: String { L("These files are on another device. Open nori there.") }
+    static var waitingForFiles: String { L("These files are on another device. Open Auralyx there.") }
     static var profileWaitsNoPlugins: String { L("Plays from a plugin, which can’t run here") }
     static func forgetServer(_ name: String) -> String { LF("Forget %@?", name) }
     static var profilesUnsaved: String { L("Could not save the profiles.") }
@@ -653,7 +653,7 @@ enum Say {
         [
             "listenbrainz": L("Address: empty for ListenBrainz; Maloja, Koito: their ListenBrainz API address."),
             "librefm": L("The password signs in once; only the session is kept. Address: empty for Libre.fm; another GNU FM server: its API address."),
-            "lastfm": L("The key and secret are from last.fm/api/account/create. Then you allow nori on Last.fm."),
+            "lastfm": L("The key and secret are from last.fm/api/account/create. Then you allow Auralyx on Last.fm."),
         ][kind] ?? ""
     }
     static var addScrobblerTitle: String { L("Add a scrobbler") }
@@ -664,7 +664,7 @@ enum Say {
     static func scrobblerCost(_ kind: String) -> String? { kind == "lastfm" ? L("Needs Last.fm Pro") : nil }
     static func scrobblerHelp(_ kind: String) -> String { kind == "lastfm" ? L("Get an API key") : L("Get your token") }
     static func scrobblerContinue(_ kind: String) -> String { LF("Continue on %@", scrobbler(kind)) }
-    static func scrobblerAllow(_ kind: String) -> String { LF("Allow nori on %@ in Safari, then come back and tap Done.", scrobbler(kind)) }
+    static func scrobblerAllow(_ kind: String) -> String { LF("Allow Auralyx on %@ in Safari, then come back and tap Done.", scrobbler(kind)) }
     /// What a field adding a scrobbling account asks.
     static func scrobblerField(_ id: String) -> String {
         ["token": L("User token"), "apiKey": L("API key"), "secret": L("Shared secret"), "user": user, "password": password, "address": L("Address (optional)")][id] ?? id
@@ -691,7 +691,7 @@ enum Say {
         case "subsonic":
             return ProviderWords(name: "OpenSubsonic", about: L("Navidrome and other servers"), note: L("Navidrome, octo-fiesta or any Subsonic server"), add: connect)
         case "local":
-            return ProviderWords(name: L("Local files"), about: L("Songs copied to nori"), note: L("Copy songs to nori in Finder or iTunes: they show up here."), add: L("Add"))
+            return ProviderWords(name: L("Local files"), about: L("Songs copied to Auralyx"), note: L("Copy songs to Auralyx in Finder or iTunes: they show up here."), add: L("Add"))
         case "group":
             return ProviderWords(name: L("Group"), about: "", note: "", add: newGroup)
         default:
@@ -700,7 +700,7 @@ enum Say {
         }
     }
     // The first run: the welcome, then the questions once its first profile is in (nori-settings setup.rs).
-    static var welcomeTitle: String { L("Welcome to nori") }
+    static var welcomeTitle: String { L("Welcome to Auralyx") }
     static var welcomeWhere: String { L("Where's your music?") }
     static var setupBack: String { L("Back") }
     static var setupSkip: String { L("Skip") }
@@ -767,7 +767,7 @@ enum Say {
         case NORI_CERT_FILE: return L("The file can’t be read.")
         case NORI_CERT_WRITE_FILE: return L("The client certificate could not be saved.")
         case NORI_CERT_PASSWORD: return L("The password doesn’t open this certificate.")
-        case NORI_CERT_UNSUPPORTED: return L("This certificate is encrypted in a way nori doesn’t read.")
+        case NORI_CERT_UNSUPPORTED: return L("This certificate is encrypted in a way Auralyx doesn’t read.")
         default: return L("This isn’t a .p12 certificate with its key.")
         }
     }
@@ -917,8 +917,8 @@ enum Say {
 
     // About, from Android's strings.xml.
     static var licences: String { L("Licenses") }
-    static var supportTitle: String { L("Support nori") }
-    static var supportLine: String { L("nori is and always will be free.") }
+    static var supportTitle: String { L("Support Auralyx") }
+    static var supportLine: String { L("Auralyx is and always will be free.") }
     static var supportAmount: String { L("Amount") }
     static var supportOther: String { L("Other") }
     static var supportEveryMonth: String { L("Every month") }
@@ -956,7 +956,7 @@ enum Say {
         }
     }
     static var supportFailed: String { L("The support service didn't answer") }
-    static var freeSoftware: String { L("nori is free software") }
+    static var freeSoftware: String { L("Auralyx is free software") }
     static var rustCore: String { L("Rust core") }
     static var fontsAndData: String { L("Fonts and data") }
     static var noLicenceText: String { L("No license text to reproduce.") }
@@ -1121,7 +1121,7 @@ enum Say {
         case NORI_JAM_OWN: return ownJam
         case NORI_JAM_INVALID_INVITE: return notAnInvite
         case NORI_JAM_NO_SYNC_SERVER: return L("To start a Jam, turn on “Use a sync server”.")
-        case NORI_JAM_BROWSER_LAN: return L("Open this Jam in the nori app")
+        case NORI_JAM_BROWSER_LAN: return L("Open this Jam in the Auralyx app")
         case NORI_JAM_LOCAL: return L("Couldn’t connect to the Jam")
         default: return failure(code, detail, during: L("Couldn’t join the Jam"))
         }
@@ -1130,7 +1130,7 @@ enum Say {
     static var jamLeft: String { L("You left the Jam") }
     /// What repairing the app's damaged data did (`nori_ios_repair`), said until the user closes it.
     static func repaired(saved: Bool, lost: [String]) -> String {
-        let done = saved ? L("nori found its data damaged and repaired it.") : L("nori can't save its data on this device; changes last until it closes.")
+        let done = saved ? L("Auralyx found its data damaged and repaired it.") : L("Auralyx can't save its data on this device; changes last until it closes.")
         if lost.isEmpty { return done }
         let words = lost.map { (data: String) -> String in
             switch data {
@@ -1175,7 +1175,7 @@ enum Say {
     static var shareLastsChoices: [String] { [L("A day"), L("A week"), L("A month"), L("A year")] }
     static var shareDownloads: String { L("Allow downloads") }
     static var shareLink: String { L("Share link") }
-    static var openInNori: String { L("Open in nori") }
+    static var openInNori: String { L("Open in Auralyx") }
     /// A nori link opened to what this library does not hold; `sharedInBrowser` when its public link
     /// opened in Safari instead.
     static func sharedElsewhere(_ name: String) -> String { LF("“%@” isn’t in this library", name) }
