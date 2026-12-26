@@ -7,6 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
 	<key>CFBundleLocalizations</key>
 	<array><string>en</string><string>es</string><string>pl</string><string>zh-Hans</string><string>zh-Hant</string></array>
+	<!-- User-visible product name; preserve the existing nori URL scheme for compatibility. -->
 	<key>CFBundleDisplayName</key><string>Auralyx</string>
 	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
