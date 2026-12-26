@@ -59,7 +59,7 @@ struct Root: View {
             if url.isFileURL { PluginFiles.open(url) } else { nori.opened(link: url.absoluteString) }
         }
         // The rings, the Downloads card and the queue follow the downloads while the app is in front.
-        .task(id: "\(nori.changes.downloads) \(nori.changes.opened) \(phase == .active)") {
+        .task(id: "\(Auralyx.changes.downloads) \(Auralyx.changes.opened) \(phase == .active)") {
             if phase == .active, nori.stage == .open { await Downloads.shared.follow() }
         }
         .onChange(of: nori.changes.profile) { Downloads.shared.forget() }
@@ -344,7 +344,7 @@ struct Shell: View {
         .onChange(of: nori.wantedSection) { _, kind in
             guard let kind else { return }
             nori.wantedSection = nil
-            UserDefaults.standard.set(Int(kind), forKey: "nori.library.section")
+            UserDefaults.standard.set(Int(kind), forKey: "Auralyx.library.section")
             place.paths[.library] = []
             if tab != .library { select(.library) }
         }
