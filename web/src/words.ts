@@ -74,7 +74,7 @@ function playbackFailed(error: unknown): string {
 function jamFailed(error: unknown, joining: boolean): string {
   const e = failure(error);
   switch (e.kind) {
-    case "browserLan": return t("Open this Jam in the nori app");
+    case "browserLan": return t("Open this Jam in the Auralyx app");
     case "invalidInvite": return t("Not a Jam invite");
     case "noSyncServer": return t("To start a Jam, turn on “Use a sync server”.");
     case "remoteOff": return t("Turn on remote control and Jams in Settings.");
@@ -100,12 +100,12 @@ function lostWords(data: string): string {
 
 /** What repairing the damaged databases did as they opened (the core's `Repair`). */
 function repaired(repair: { lost: string[]; saved: boolean }): string {
-  const done = repair.saved ? t("nori found its data damaged and repaired it.") : t("nori can’t save its data in this browser; changes last until the page closes.");
+  const done = repair.saved ? t("Auralyx found its data damaged and repaired it.") : t("Auralyx can’t save its data in this browser; changes last until the page closes.");
   return repair.lost.length ? tf("%1$s Some of it was lost: %2$s.", done, repair.lost.map(lostWords).join(", ")) : done;
 }
 
 export const W = localized({
-  appName: "nori",
+  appName: "Auralyx",
   server: "Server",
   user: "User",
   password: "Password",
@@ -116,7 +116,7 @@ export const W = localized({
   /** Why the profile in use did not open: its data unreadable, or what was said. */
   unopened: (error: unknown) => {
     const e = failure(error);
-    if (e.kind === "repairing") return t("nori’s data is being repaired. Try again in a moment.");
+    if (e.kind === "repairing") return t("Auralyx’s data is being repaired. Try again in a moment.");
     if (e.kind === "noProvider") return t("This profile’s plugin isn’t installed here.");
     return serverProblem(error) ?? e.detail ?? "";
   },
@@ -126,14 +126,14 @@ export const W = localized({
   playbackFailed,
   signOut: "Sign out",
   // The first run: the welcome, where the music is, then the questions once it signs in (the core's `setup`).
-  welcomeTitle: "Welcome to nori",
+  welcomeTitle: "Welcome to Auralyx",
   welcomeWhere: "Where's your music?",
   subsonic: "OpenSubsonic",
   subsonicAbout: "Navidrome and other servers",
   local: "Local files",
   libraryElsewhere: "On another device",
   loadPairedLibrary: "Load the player to browse music on your other device.",
-  waitingForFiles: "These files are on another device. Open nori there.",
+  waitingForFiles: "These files are on another device. Open Auralyx there.",
   /** Under a profile no one signs in to (the desktop's `no_user`). */
   noUser: (kind: string) => (kind === "local" ? t("On this computer") : t("API key")),
   localAbout: "Music in a folder on this computer",
@@ -143,7 +143,7 @@ export const W = localized({
   chooseFolder: "Choose folder",
   readingFolder: "Reading the folder…",
   /** A local profile's folder this visit hasn't been allowed to read yet: what its row asks. */
-  folderAgain: (name: string) => (name ? tf("Allow nori to read %1$s again", name) : t("Choose your music folder again")),
+  folderAgain: (name: string) => (name ? tf("Allow Auralyx to read %1$s again", name) : t("Choose your music folder again")),
   continueOn: "Continue",
   setupSkip: "Skip",
   setupStart: "Start listening",
@@ -500,7 +500,7 @@ export const W = localized({
   save: "Save",
   connecting: "Connecting…",
   removeProfileTitle: (name: string) => tf("Remove %1$s?", name),
-  removeProfileLine: "What nori keeps for it on this device goes with it.",
+  removeProfileLine: "What Auralyx keeps for it on this device goes with it.",
   profilesUnsaved: "Could not save the profiles.",
   removeProfileEverywhere: "It’s removed from all your devices.",
   /** A plugin's profile, synced to a browser, which runs no plugins. */
@@ -524,7 +524,7 @@ export const W = localized({
   pictureError: (error: unknown) => {
     switch (failure(error).failureKind) {
       case "TooLarge": return t("That picture is too large");
-      case "Unreadable": return t("nori can't read that picture");
+      case "Unreadable": return t("Auralyx can't read that picture");
       default: return t("The picture couldn't be saved");
     }
   },
@@ -547,11 +547,11 @@ export const W = localized({
   scrobblerHelp: (kind: string) => (kind === "lastfm" ? t("Get an API key") : t("Get your token")),
   scrobblerContinue: (kind: string) => tf("Continue on %1$s", W.scrobbler(kind)),
   openInBrowser: "Open in browser",
-  openInNori: "Open in nori",
+  openInNori: "Open in Auralyx",
   signInBrowserFailed: "Couldn’t open the browser. Copy the link to open it yourself.",
   copyLinkFailed: "Couldn’t copy the link",
   linkCopied: "Link copied",
-  scrobblerAllow: (kind: string) => tf("Allow nori on %1$s, then come back and tap Done.", W.scrobbler(kind)),
+  scrobblerAllow: (kind: string) => tf("Allow Auralyx on %1$s, then come back and tap Done.", W.scrobbler(kind)),
   scrobblerPasswordNote: "The password signs in once; only the session is kept.",
   scrobblerAddressNote: (kind: string) =>
     kind === "librefm" ? t("Empty for Libre.fm. Another GNU FM server: its API address.") : t("Empty for ListenBrainz. Maloja, Koito: their ListenBrainz API address."),
@@ -569,8 +569,8 @@ export const W = localized({
   pluginsNoneFound: "No plugins found",
   pluginsUpdates: "Updates",
   pluginsAsking: "Asking the repo…",
-  pluginRepoUnreachable: "Couldn’t reach nori’s plugins",
-  pluginRepoOfficial: "nori",
+  pluginRepoUnreachable: "Couldn’t reach Auralyx’s plugins",
+  pluginRepoOfficial: "Auralyx",
   pluginFit: {
     Unknown: "Not checked for a browser yet",
   },
@@ -609,7 +609,7 @@ export const W = localized({
   allowAnyHostTitle: (name: string) => tf("Let %1$s reach any website?", name),
   anyHostReach: "It can send what it sees to any site, not only those it names.",
   allow: "Allow",
-  /** What a plugin is: its extension points and whether it changes nori's values. */
+  /** What a plugin is: its extension points and whether it changes Auralyx's values. */
   pluginKinds(points: string[], overrides: boolean) {
     const kinds: Record<string, string> = {
       provider: "Music source",
@@ -655,7 +655,7 @@ export const W = localized({
     Bluetooth: "Needs Bluetooth",
     Usb: "Needs a USB device",
     DeviceControl: "Needs to control your headphones",
-    Wake: "Needs to start while nori is closed",
+    Wake: "Needs to start while Auralyx is closed",
     LocalApps: "Needs apps on this computer",
     SignIn: "Needs a sign-in page browsers don't allow",
     OtherSites: "Needs sites that block web pages",
@@ -674,10 +674,10 @@ export const W = localized({
     About: ["About", "Version, licenses"],
   } as Record<string, [string, string]>,
   // About, as Android's: what this is and what it is built out of; a click on the first row copies it all.
-  aboutTitle: (version: string) => tf("nori %1$s", version),
+  aboutTitle: (version: string) => tf("Auralyx %1$s", version),
   aboutBuild: (browser: string) => `${t("Web")} · ${browser}`,
   copyIt: "Copy",
-  crashClosed: "nori closed unexpectedly",
+  crashClosed: "Auralyx closed unexpectedly",
   crashReport: "Report",
   underTheHood: "Under the hood",
   playback: "Playback",
@@ -691,7 +691,7 @@ export const W = localized({
   aboutReport: (title: string, build: string, lines: [string, string][], source: string) =>
     [`${title} (${build})`, ...lines.map(([what, line]) => `${what}: ${line}`), ...(source ? [`${t("Source")}: ${source.trimEnd()}`] : [])].join("\n"),
   openSource: "Open source",
-  freeSoftware: "nori is free software",
+  freeSoftware: "Auralyx is free software",
   licenceLine: "AGPL-3.0 license · Copyright (c) 2026 norifm",
   licences: "Licenses",
   licencesDetail: "The libraries, fonts and data this app is made of, and their terms",
@@ -790,8 +790,8 @@ export const W = localized({
   } as Record<string, string>,
   // The equalizer.
   equalizer: "Equalizer",
-  supportTitle: "Support nori",
-  supportLine: "nori is and always will be free.",
+  supportTitle: "Support Auralyx",
+  supportLine: "Auralyx is and always will be free.",
   supportAmount: "Amount",
   supportOther: "Other",
   supportEveryMonth: "Every month",
@@ -956,18 +956,18 @@ export const W = localized({
   jamEnded: "This Jam has ended",
   jamInvite: "Invite",
   jamInviteTitle: "Invite to your Jam",
-  jamInviteHint: "Scan with nori or open the link",
+  jamInviteHint: "Scan with Auralyx or open the link",
   copyLink: "Copy link",
   share: "Share",
   shareLasts: "Link works for",
   shareLastsChoice: { Day: "A day", Week: "A week", Month: "A month", Year: "A year" } as Record<string, string>,
   shareDownloads: "Allow downloads",
   shareFailed: "Couldn’t make the link",
-  /** A nori link opened to what the library open here does not hold. */
+  /** A Auralyx link opened to what the library open here does not hold. */
   sharedElsewhere: (name: string) => tf("“%1$s” isn’t in this library", name),
   playInBrowser: "Play in the browser",
-  /** Where to get nori, around the site's name, which is a link. */
-  getNori: () => t("No nori yet? Get it at %1$s.").split("%1$s"),
+  /** Where to get Auralyx, around the site's name, which is a link. */
+  getNori: () => t("No Auralyx yet? Get it at %1$s.").split("%1$s"),
   jamRemoteSongs: "Allow remote songs",
   jamRemoteSongsLine: "Guests can request songs from external providers",
   jamAutoAccept: "Auto-accept song requests",
@@ -1017,7 +1017,7 @@ export const W = localized({
   offline: "The server cannot be reached.",
   waitingForServer: "Waiting for the server…",
   restarted: "The player stopped and started again where it was.",
-  elsewhere: "nori is open in another tab",
+  elsewhere: "Auralyx is open in another tab",
   useHere: "Use here",
   openInNavidrome: "Open in Navidrome",
   openAlbumInNavidrome: "Open album in Navidrome",
@@ -1056,7 +1056,7 @@ export const W = localized({
   syncSectionServer: "Sync server",
   syncOn: "Use a sync server",
   syncServer: "Sync server address",
-  syncServerNori: "nori’s server",
+  syncServerNori: "Auralyx’s server",
   syncServerNoriDetail: "End-to-end encrypted",
   syncServerMine: "Your own server",
   syncServerFixed: "Unpair to use another server",
@@ -1083,7 +1083,7 @@ export const W = localized({
   syncRefused: {
     Limit: "The sync server is busy.",
     DailyWall: "The sync server reached its daily limit.",
-    Version: "Update nori to use this sync server.",
+    Version: "Update Auralyx to use this sync server.",
     WrongSecret: "Couldn’t save the encrypted copy.",
     Unavailable: "The sync server is down.",
     Invalid: "Sync failed. Restart nori.",
@@ -1095,8 +1095,8 @@ export const W = localized({
       case "NewDevice": return tf("New device paired: %1$s", e.name ?? "");
       case "DeviceLeft": return tf("%1$s stopped syncing with this device.", e.name ?? "");
       case "Unpaired": return tf("%1$s unpaired this device.", e.name ?? "");
-      case "UpdateThis": return t("Update nori to keep syncing.");
-      case "UpdateOther": return tf("Update nori on %1$s to keep syncing.", e.name ?? "");
+      case "UpdateThis": return t("Update Auralyx to keep syncing.");
+      case "UpdateOther": return tf("Update Auralyx on %1$s to keep syncing.", e.name ?? "");
       case "Refused": return W.syncRefused[e.refused ?? ""] ?? "";
       case "Conflict": return tf("“%1$s” was changed on %2$s and %3$s. Kept %3$s’s.", e.profile ?? "", e.other ?? "", e.kept ?? "");
       case "RemovedWhileChanged": return tf("“%1$s” was removed on %2$s while %3$s changed it.", e.profile ?? "", e.removed ?? "", e.changed ?? "");
@@ -1125,9 +1125,9 @@ export const W = localized({
   /** Why pairing stopped or refused a code, by the core's `PairingRefused`; `showing`: on the device whose code ran out; `server`: the server's refusal, or the sync server a typed code found nobody on. */
   pairingRefused: (reason: string, showing: boolean, server?: string) => {
     switch (reason) {
-      case "NotACode": return t("This isn’t a nori pairing code.");
-      case "Newer": return t("Update nori to pair.");
-      case "Older": return t("Update nori on the other device.");
+      case "NotACode": return t("This isn’t a Auralyx pairing code.");
+      case "Newer": return t("Update Auralyx to pair.");
+      case "Older": return t("Update Auralyx on the other device.");
       case "Expired": return showing ? t("This code expired.") : t("This code expired. Make a new one.");
       case "AlreadyPaired": return t("Already paired.");
       case "Gone": return t("This code no longer works.");
