@@ -30,7 +30,7 @@ pub enum Action {
     Curve,
     /// Answers the sync note: the side a conflict or a removal set aside.
     UseOther,
-    /// Opens the report of the crash nori was started again after.
+    /// Opens the report of the crash Auralyx was started again after.
     ReportCrash,
     Noise,
     Shuffle,
@@ -200,7 +200,7 @@ pub const BINDINGS: &[Binding] = &[
     b!(Global, "R", Action::Refresh, "Ask the server again", [(Char('R'), S), (Char('R'), N)]),
     b!(Global, "O", Action::UseOther, "Sync just kept one device’s change: take the other, or restore the profile removed", [(Char('O'), S), (Char('O'), N)]),
     b!(Global, "E", Action::Curve, "AutoEQ for the headphones just connected: apply it, or undo it", [(Char('E'), S), (Char('E'), N)]),
-    b!(Global, "B", Action::ReportCrash, "Report the crash nori just started again after, on GitHub", [(Char('B'), S), (Char('B'), N)]),
+    b!(Global, "B", Action::ReportCrash, "Report the crash Auralyx just started again after, on GitHub", [(Char('B'), S), (Char('B'), N)]),
     b!(Global, "m", Action::Menu, "The menu of what is selected, or of the song playing in the player", [(Char('m'), N)]),
     b!(Global, "M", Action::Mouse, "Mouse on or off (off: the terminal selects text)", [(Char('M'), S), (Char('M'), N)]),
     b!(Global, "I", Action::Images, "Covers on or off", [(Char('I'), S), (Char('I'), N)]),
