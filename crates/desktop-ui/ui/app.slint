@@ -1,4 +1,4 @@
-// nori's desktop window, laid out as Android's look has it on a wide screen: the page under a top pill and a
+// Auralyx's desktop window, laid out as Android's look has it on a wide screen: the page under a top pill and a
 // player pill, a panel on the right (queue, lyrics) and a full-window Now Playing. Draws and forwards input only.
 
 import { ListView, Switch, ComboBox, Palette } from "std-widgets.slint";
@@ -36,7 +36,7 @@ export enum PageLayout { album, artist, list }
 // artist, the rest; a bare glyph beside the title; the song's format at the start of the line under the head
 // (its `title`, not pressed), or a bare glyph on that line. A menu lists its lines in this order.
 export enum SongPlace { main, names, rest, title, note, glyphs }
-// The glyph a tile draws in place of an icon or letter: nori's own provider's server, or a profile's face.
+// The glyph a tile draws in place of an icon or letter: Auralyx's own provider's server, or a profile's face.
 export enum MarkGlyph { none, server, files, group, plus, sing, surprise, talking, look-up, satisfied, think, computer, phone, terminal, guest, tv, log-out }
 
 // A profile row on the profiles page: on its own, a group's folder open or shut, or a member under its group.
@@ -147,7 +147,7 @@ export struct Card {
     owner: string,
     readonly: bool,
     writable: bool,
-    // A playlist of nori's own, kept on this device, its songs from any source.
+    // A playlist of Auralyx's own, kept on this device, its songs from any source.
     mixed: bool,
     // On a shelf's newer answer: how many places it moved (it slides there from the old one), or that it
     // is new (it fades in).
@@ -769,7 +769,7 @@ export global Type {
     out property <string> title: "Literata";
 }
 
-// How things move (app.rs fills it). Reduced motion (nori's Motion setting): every flourish is a direct
+// How things move (app.rs fills it). Reduced motion (Auralyx's Motion setting): every flourish is a direct
 // change. The rest is the core's `stage`: an item a newer answer moves slides in `move` on `Curves.move`, a
 // new one fades in in `fade-in`; a change of page shifts `page-shift` and cross-fades in `page` on
 // `Curves.page`.
@@ -2254,7 +2254,7 @@ component PluginTile inherits Rectangle {
     in property <length> side: 44px;
     in property <image> icon;
     in property <string> letter;
-    // nori's own provider has no plugin behind it, so the server glyph stands for one; a profile may show a face.
+    // Auralyx's own provider has no plugin behind it, so the server glyph stands for one; a profile may show a face.
     in property <MarkGlyph> glyph;
     // A profile's mark is a circle.
     in property <bool> round;
@@ -5915,7 +5915,7 @@ component LibraryWaitNote inherits EmptyNote {
     callback devices;
     icon: root.host ? Icons.community : Icons.computer;
     title: root.host ? L10n.t("Waiting for the host to let you in") : L10n.t("On another device");
-    line: root.host ? "" : L10n.t("These files are on another device. Open nori there.");
+    line: root.host ? "" : L10n.t("These files are on another device. Open Auralyx there.");
     if !root.host: HorizontalLayout {
         alignment: center;
         TextButton {
@@ -6082,7 +6082,7 @@ component Field inherits Rectangle {
 
 // The glyphs of where the sound goes, as Android draws them.
 global Glyphs {
-    // A nori device by its kind (`DeviceRow::kind`).
+    // A Auralyx device by its kind (`DeviceRow::kind`).
     public pure function device(kind: int) -> Glyph {
         return kind == 1 ? Icons.smartphone-device : kind == 2 ? Icons.terminal : kind == 3 ? Icons.user : kind == 4 ? Icons.tv : Icons.computer;
     }
@@ -7206,7 +7206,7 @@ component JamHeader inherits VerticalLayout {
                     }
                 }
                 Text {
-                    text: L10n.t("Scan with nori or open the link");
+                    text: L10n.t("Scan with Auralyx or open the link");
                     color: Theme.dim;
                     font-size: 12px;
                     wrap: word-wrap;
@@ -10262,7 +10262,7 @@ component OnboardLine inherits HorizontalLayout {
     }
 }
 
-// Where the equalizer runs, what the playing device holds, and saving nori's curve to it.
+// Where the equalizer runs, what the playing device holds, and saving Auralyx's curve to it.
 component OnboardPlate inherits EqPlate {
     property <bool> expanded: OnboardEq.on-device;
     property <bool> confirming;
@@ -10275,7 +10275,7 @@ component OnboardPlate inherits EqPlate {
             height: places-row.preferred-height;
             places-row := HorizontalLayout {
                 spacing: 6px;
-                for place[i] in [L10n.t("In nori"), OnboardEq.on-device-label]: SectionTab {
+                for place[i] in [L10n.t("In Auralyx"), OnboardEq.on-device-label]: SectionTab {
                     shared-line: true;
                     text: place;
                     lit: OnboardEq.on-device == (i == 1);
@@ -10371,7 +10371,7 @@ component EqualizerPage inherits Flickable {
     in property <float> ceiling;
     in property <string> ceiling-label;
     in property <string> bypass;
-    // The playing device has the equalizer: nori's editor and its cards make room.
+    // The playing device has the equalizer: Auralyx's editor and its cards make room.
     in property <bool> on-device;
     in property <[float]> ranges;
     callback set(string, string);
@@ -10837,7 +10837,7 @@ component EqualizerPage inherits Flickable {
         // AutoEQ's measured curves, as Android's headphone presets: search the list, pick one, and it is the curve.
         output-title := Caption { text: L10n.t("Output"); }
         EqPlate {
-            // nori's own pre-amp, which goes with its editor.
+            // Auralyx's own pre-amp, which goes with its editor.
             Rectangle {
                 visible: !root.on-device;
                 height: root.on-device ? 0px : own-preamp.preferred-height;
@@ -11244,7 +11244,7 @@ component NextSeal inherits Rectangle {
 // the page under a veil of its paper, the seal pressed down in the middle as a stamp is,
 // "Thank you" under it; then the seal carried to its empty place in the book (SupportSlot, brought into view
 // first) and pressed there, so the book's own takes over at rest. A click ends it at once; `done` says whether
-// the seal was carried. Under nori's Motion setting it is the thanks alone, still.
+// the seal was carried. Under Auralyx's Motion setting it is the thanks alone, still.
 component SupportThanks inherits Rectangle {
     in property <int> season;
     in property <float> tilt;
@@ -11367,7 +11367,7 @@ component SupportThanks inherits Rectangle {
     }
 }
 
-// Supporting nori, as Android's page: the stamp book, a seal per payment in the accent of the season it was
+// Supporting Auralyx, as Android's page: the stamp book, a seal per payment in the accent of the season it was
 // paid in, five to a row filling the column, scrolling with faded edges above what to give, which always
 // stands whole at the foot: the amount (the offered ones as chips, then Other, typed), every month, the
 // currency, and Give, which opens Stripe's checkout page in the browser. While that page is open a quiet
@@ -11440,7 +11440,7 @@ component SupportPage inherits Rectangle {
             padding-bottom: 16px;
             spacing: 2px;
             Text {
-                text: L10n.t("nori is and always will be free.");
+                text: L10n.t("Auralyx is and always will be free.");
                 color: Theme.dim;
                 font-size: 13px;
             }
@@ -12451,7 +12451,7 @@ export component AppWindow inherits Window {
     in property <length> pill-hint-w;
     in property <length> pill-hint-h;
     in property <bool> pill-hint-above;
-    // nori draws the window's caption buttons, at its top right (`CaptionBar`).
+    // Auralyx draws the window's caption buttons, at its top right (`CaptionBar`).
     in property <bool> caption-buttons;
     init => {
         Chrome.window-width = self.width;
@@ -12459,7 +12459,7 @@ export component AppWindow inherits Window {
     }
     in property <bool> downloads;
     public function show-profiles() { profiles-pop.show(); }
-    title: "nori";
+    title: "Auralyx";
     icon: @image-url("assets/logo.png");
     preferred-width: 1280px;
     preferred-height: 820px;
@@ -12678,7 +12678,7 @@ export component AppWindow inherits Window {
     callback downloads-stop-all();
     callback downloads-retry-all();
     // The share sheet: what it shares, how long its link works (`share-lasts`, `share-last` the one picked,
-    // under `share-caption`), whether whoever opens it may download and whether it opens in nori;
+    // under `share-caption`), whether whoever opens it may download and whether it opens in Auralyx;
     // `share-busy` while the link is made.
     in-out property <bool> share-open;
     in property <string> share-title;
@@ -18143,7 +18143,7 @@ export component AppWindow inherits Window {
                 visible: root.panel-in > 0;
                 background: Theme.ground;
                 clip: true;
-                // Its tabs, level with the top pill's, or under the caption buttons where nori draws them; and
+                // Its tabs, level with the top pill's, or under the caption buttons where Auralyx draws them; and
                 // where what they show starts.
                 // Covering the window, its tabs go under the top pill and what it shows runs on under the player pill.
                 property <length> tabs-y: root.panel-covers ? Chrome.top-room : root.caption-buttons ? Chrome.top-room - 8px : 18px;
@@ -19941,7 +19941,7 @@ export component AppWindow inherits Window {
                 HorizontalLayout {
                     padding: 8px;
                     ToggleLine {
-                        title: L10n.t("Open in nori");
+                        title: L10n.t("Open in Auralyx");
                         on: root.share-in-nori;
                         toggled(on) => { root.share-in-nori = on; }
                     }
@@ -20811,7 +20811,7 @@ export component AppWindow inherits Window {
                     }
                 }
                 if root.scrobbler-page != "": Wrapped {
-                    text: L10n.f("Allow nori on {value} in your browser, then press Done.", root.scrobbler-kinds[root.scrobbler-adding].name);
+                    text: L10n.f("Allow Auralyx on {value} in your browser, then press Done.", root.scrobbler-kinds[root.scrobbler-adding].name);
                     color: Theme.dim;
                     font-size: 12px;
                 }
@@ -22083,7 +22083,7 @@ export component PlayerBar inherits Window {
     callback hint(/* label */ string, /* x */ length, /* y */ length, /* width */ length, /* height */ length);
     property <string> hint-label: PillHint.label;
     changed hint-label => { root.hint(PillHint.label, PillHint.x, PillHint.y, PillHint.w, PillHint.h); }
-    title: "nori player";
+    title: "Auralyx player";
     out property <length> seek-width: controls.seek-width;
     no-frame: true;
     preferred-width: 900px;
@@ -22214,7 +22214,7 @@ export component TopBar inherits Window {
     changed hint-label => { root.hint(PillHint.label, PillHint.x, PillHint.y, PillHint.w, PillHint.h); }
     in property <bool> show-work;
     in property <WorkCard> work;
-    title: "nori";
+    title: "Auralyx";
     no-frame: true;
     preferred-width: 900px;
     preferred-height: 48px;
@@ -22331,7 +22331,7 @@ export component CaptionBar inherits Window {
     callback hint(/* label */ string, /* x */ length, /* y */ length, /* width */ length, /* height */ length);
     property <string> hint-label: PillHint.label;
     changed hint-label => { root.hint(PillHint.label, PillHint.x, PillHint.y, PillHint.w, PillHint.h); }
-    title: "nori";
+    title: "Auralyx";
     no-frame: true;
     preferred-width: 128px;
     preferred-height: 60px;
