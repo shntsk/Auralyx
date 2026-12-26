@@ -7,7 +7,7 @@ fn main() {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
         println!("cargo:rustc-link-arg-bins=-Wl,-no_exported_symbols");
     }
-    let about = nori_windows_res::About { binary: "nori-desktop", description: "nori", version: env!("CARGO_PKG_VERSION") };
+    let about = nori_windows_res::About { binary: "nori-desktop", description: "Auralyx", version: env!("CARGO_PKG_VERSION") };
     nori_windows_res::embed(&about, std::path::Path::new("../../docs/brand/nori.ico"));
 }
 
