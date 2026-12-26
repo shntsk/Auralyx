@@ -363,7 +363,7 @@
     <string name="settings_backup_no_password">Set a password for the backup.</string>
     <string name="settings_backup_wrong_password">The password could not unlock the backup. The backup header may be damaged.</string>
     <string name="settings_backup_not_backup">That isn\'t a Auralyx backup.</string>
-    <string name="settings_backup_newer">Made by a newer nori: update to restore it.</string>
+    <string name="settings_backup_newer">Made by a newer Auralyx: update to restore it.</string>
     <string name="settings_backup_damaged">The backup is damaged.</string>
     <string name="settings_backup_database_read">Could not read the settings for the backup.</string>
     <string name="settings_backup_database_write">Could not save the restored settings.</string>
