@@ -554,7 +554,7 @@ fn page_view(f: &mut Frame, area: Rect, app: &mut App, t: &Theme) {
             return empty(f, body, t, tr("Waiting for the host to let you in"));
         }
         let body = heading(f, inner, title, tr("On another device"), t);
-        return empty(f, body, t, tr("These files are on another device. Open nori there."));
+        return empty(f, body, t, tr("These files are on another device. Open Auralyx there."));
     }
     match app.view {
         View::Home => home(f, inner, app, t, focused),
@@ -2994,7 +2994,7 @@ fn welcome(f: &mut Frame, area: Rect, app: &mut App, t: &Theme) {
     let refused: Vec<String> = flow.refused.iter().map(|id| words(&WelcomeSource::Offered { plugin: id.clone() }).0).collect();
     let rows = (lines.len() as u16).min(area.height.saturating_sub(14));
     let col = centred(area, 64, 12 + rows);
-    text(f, row_of(col, 0), if signing { crate::i18n_gen::tr("Sign in") } else { crate::i18n_gen::tr("Welcome to nori") }, bold().fg(t.ink));
+    text(f, row_of(col, 0), if signing { crate::i18n_gen::tr("Sign in") } else { crate::i18n_gen::tr("Welcome to Auralyx") }, bold().fg(t.ink));
     if !signing {
         text(f, row_of(col, 2), &crate::i18n_gen::tr("Where's your music?").to_uppercase(), t.dim());
     }
@@ -3059,7 +3059,7 @@ fn provider_choice(f: &mut Frame, area: Rect, app: &mut App, t: &Theme) {
     let lines = provider_rows(app);
     let rows = (lines.len() as u16).min(area.height.saturating_sub(10));
     let r = centred(area, 64, 9 + rows + servers);
-    let title = format!(" nori · {} ", crate::text::provider_choose());
+    let title = format!(" Auralyx · {} ", crate::text::provider_choose());
     let inner = popup(f, r, Span::styled(title, bold().fg(t.ink)), t);
     let bottom = inner.y + inner.height;
     let mut y = inner.y + 1;
