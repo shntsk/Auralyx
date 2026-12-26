@@ -335,7 +335,7 @@ pub fn profile_waits(name: &str, wait: nori_core::providers::ProfileWait) -> Str
     use nori_core::providers::ProfileWait as W;
     match wait {
         W::Install => tr("This profile plays from {name}, a plugin that isn’t installed.").replace("{name}", name),
-        W::Update => tr("This profile plays from {name}, a plugin being updated for this version of nori.").replace("{name}", name),
+        W::Update => tr("This profile plays from {name}, a plugin being updated for this version of Auralyx.").replace("{name}", name),
         W::UpdateByUser => tr("This profile plays from {name}, a plugin with an update for this version of Auralyx in Settings › Plugins.").replace("{name}", name),
         W::TurnOn => tr("This profile plays from {name}, a plugin that’s off.").replace("{name}", name),
         W::PluginsOn => tr("This profile plays from {name}, a plugin, and plugins are off.").replace("{name}", name),
@@ -1997,7 +1997,7 @@ pub fn code_words(service: &str) -> crate::CodeWords {
     crate::CodeWords {
         with_code: tr("Sign in with a code").into(),
         window_instead: tr("Sign in in a window instead").into(),
-        how: tr("Open the page in a browser where you’re signed in to {service}, check the code, and allow nori.").replace("{service}", service).into(),
+        how: tr("Open the page in a browser where you’re signed in to {service}, check the code, and allow Auralyx.").replace("{service}", service).into(),
         asking: tr("Getting a code…").into(),
         copy: tr("Copy code").into(),
         waiting: tr("Waiting for you to allow it…").into(),
@@ -2414,7 +2414,7 @@ pub fn unpair_note_auth_key() -> &'static str {
 }
 
 pub fn unpair_failed() -> &'static str {
-    tr("Couldn’t unpair. Check your connection and update nori.")
+    tr("Couldn’t unpair. Check your connection and update Auralyx.")
 }
 
 pub fn devices_section() -> &'static str {
@@ -2639,7 +2639,7 @@ pub fn refused(r: nori_core::sync::Refusal) -> String {
         R::Version => tr("Update Auralyx to use this sync server."),
         R::WrongSecret => tr("Couldn’t save the encrypted copy."),
         R::Unavailable => tr("The sync server is down."),
-        R::Invalid => tr("Sync failed. Restart nori."),
+        R::Invalid => tr("Sync failed. Restart Auralyx."),
         R::AuthKey => tr("Check the sync server’s auth key."),
     }
     .into()
@@ -2876,7 +2876,7 @@ mod tests {
             (S::Refused { refused: R::Limit, retry_ms: in_min(1) }, "The sync server is busy. Trying again at 14:01."),
             (S::Refused { refused: R::DailyWall, retry_ms: in_min(11 * 60 + 12) }, "The sync server reached its daily limit. Trying again at 01:12."),
             (S::Stopped { refused: R::Version }, "Update Auralyx to use this sync server."),
-            (S::Stopped { refused: R::Invalid }, "Sync failed. Restart nori."),
+            (S::Stopped { refused: R::Invalid }, "Sync failed. Restart Auralyx."),
             (S::Resting, "Paused in the background"),
         ] {
             assert_eq!(sync_state(state, CET), words, "{state:?}");
