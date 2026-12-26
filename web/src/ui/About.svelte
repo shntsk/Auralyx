@@ -29,7 +29,7 @@
   }
 </script>
 
-<div class="group-label">nori</div>
+<div class="group-label">Auralyx</div>
 <div class="group" id="about">
   <button class="group-row" data-row="version" title={build} onclick={() => void copy()}
     ><span class="words"><span>{title}</span><span class="sub">{W.creditGroups.web}</span></span><span class="value">{W.copyIt}</span></button
