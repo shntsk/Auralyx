@@ -571,11 +571,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>d</string>
       <key>one</key>
-      <string>o nori deixará de abrir em %d dia</string>
+      <string>o Auralyx deixará de abrir em %d dia</string>
       <key>many</key>
-      <string>o nori deixará de abrir em %d dias</string>
+      <string>o Auralyx deixará de abrir em %d dias</string>
       <key>other</key>
-      <string>o nori deixará de abrir em %d dias</string>
+      <string>o Auralyx deixará de abrir em %d dias</string>
     </dict>
   </dict>
   <key>sleep_minutes</key>
