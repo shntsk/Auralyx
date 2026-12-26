@@ -1,4 +1,4 @@
-//! Links opened with nori on macOS (the `nori` scheme its bundle registers). The system starts the app
+//! Links opened with Auralyx on macOS (the `Auralyx` scheme its bundle registers). The system starts the app
 //! or finds it running, and sends it the link as an Apple event, where Windows and Linux start a second
 //! launch with the link as its argument.
 
@@ -59,7 +59,7 @@ impl Links {
     }
 }
 
-/// Calls `taken` with each link the system opens with nori, on the main thread, from now on: call it
+/// Calls `taken` with each link the system opens with Auralyx, on the main thread, from now on: call it
 /// before the event loop runs, so the link of a launch by one is not missed.
 pub fn take(taken: impl Fn(String) + 'static) {
     let links = Links::new(Box::new(taken));
