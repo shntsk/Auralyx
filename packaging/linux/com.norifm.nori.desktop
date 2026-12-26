@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=nori
+Name=Auralyx
 GenericName=Music Player
-Comment=Music player for Navidrome, Subsonic, and local files
+Comment=Auralyx music player for Navidrome, Subsonic, and local files
 Exec=nori-desktop %u
 Icon=com.norifm.nori
 Terminal=false
