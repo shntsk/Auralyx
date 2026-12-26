@@ -85,7 +85,7 @@
     <string name="error_http_unavailable">O servidor está temporariamente indisponível (HTTP %1$d).</string>
     <string name="error_no_route">A rede não conseguiu acessar o servidor.</string>
     <string name="error_storage">Não foi possível acessar o banco de dados local.</string>
-    <string name="error_repairing">Os dados do nori estão sendo reparados. Tente novamente em instantes.</string>
+    <string name="error_repairing">Os dados do Auralyx estão sendo reparados. Tente novamente em instantes.</string>
     <string name="error_no_provider">O plugin deste perfil não está instalado aqui.</string>
     <string name="error_local_scan">Não foi possível verificar a pasta local de músicas.</string>
     <string name="error_request_failed">Não foi possível concluir a solicitação.</string>
@@ -100,7 +100,7 @@
     <string name="error_playlist_changed">Esta playlist foi alterada. Abra-a novamente e tente de novo.</string>
     <string name="error_library_unconfirmed">O dispositivo que contém os arquivos não confirmou a alteração.</string>
     <string name="error_no_filters">essa predefinição não tinha filtros</string>
-    <string name="car_root">nori</string>
+    <string name="car_root">Auralyx</string>
     <string name="car_recently_played">Reproduzidos recentemente</string>
     <string name="car_recently_added">Adicionados recentemente</string>
     <string name="car_most_played">Mais reproduzidos</string>
@@ -132,14 +132,14 @@
     <string name="car_repeat_off">Repetição desativada</string>
     <string name="car_repeat_all">Repetir tudo</string>
     <string name="car_repeat_one">Repetir uma</string>
-    <string name="car_signed_out">Entre no seu servidor pelo nori no celular</string>
-    <string name="car_open_nori">Abrir o nori</string>
+    <string name="car_signed_out">Entre no seu servidor pelo Auralyx no celular</string>
+    <string name="car_open_nori">Abrir o Auralyx</string>
     <string name="car_unreachable">Não foi possível acessar seu servidor</string>
     <string name="updated_channel">Atualizações do aplicativo</string>
     <string name="updated_title">Atualizado para %1$s</string>
     <string name="updated_text">Toque para abrir</string>
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">Este celular</string>
-    <string name="permission_run_command">executar comandos de plugins do nori</string>
+    <string name="permission_run_command">executar comandos de plugins do Auralyx</string>
     <string name="permission_run_command_about">Permite que o aplicativo execute comandos oferecidos pelos seus plugins do nori.</string>
 </resources>
