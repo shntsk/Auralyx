@@ -1,4 +1,4 @@
-# Keep the Nix executable and derivation names stable; desktop integration uses Auralyx's App ID.
+# Linux desktop registration follows Auralyx's App ID, while the derivation keeps its executable name.
 {
   lib,
   stdenv,

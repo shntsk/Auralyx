@@ -45,6 +45,7 @@ use nori_desktop_ui::*;
 
 /// The app's id on Linux: its .desktop file's name (packaging/linux/com.norifm.nori.desktop), its
 /// window's class and Wayland app id, and its media controls' `DesktopEntry` and MPRIS bus name.
+// Desktop integration identity; the executable and Rust crate names remain internal.
 const APP_ID: &str = "com.auralyx.music";
 
 fn main() -> Result<(), String> {

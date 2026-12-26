@@ -687,5 +687,46 @@ class MacosWidgetPackaging(unittest.TestCase):
         self.assertIn("nori-widget", schemes)
 
 
+
+
+class AuralyxIdentity(unittest.TestCase):
+    def test_android_installed_name_and_package_id(self):
+        gradle = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
+        manifest = (ROOT / "android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+        debug = (ROOT / "android/app/src/debug/AndroidManifest.xml").read_text(encoding="utf-8")
+        self.assertIn('applicationId = "com.auralyx.music"', gradle)
+        self.assertIn('variant.applicationId.set("com.auralyx.music")', gradle)
+        self.assertIn('else "Auralyx"', gradle)
+        self.assertIn('android:label="Auralyx"', manifest)
+        self.assertIn('android:label="${debugLabel}"', debug)
+
+    def test_apple_bundle_ids_and_display_names(self):
+        import plistlib
+        app = plistlib.loads((ROOT / "iphone/App/Info.plist").read_bytes())
+        widget = plistlib.loads((ROOT / "iphone/Widgets/Info.plist").read_bytes())
+        host = plistlib.loads((ROOT / "macos/Widgets/Host/Info.plist").read_bytes())
+        project = (ROOT / "iphone/project.yml").read_text(encoding="utf-8")
+        mac_builder = (ROOT / "tools/host-release/app.py").read_text(encoding="utf-8")
+        self.assertEqual(app["CFBundleDisplayName"], "Auralyx")
+        self.assertIn("com.auralyx.music.iphone", project)
+        self.assertIn("PRODUCT_NAME: Auralyx", project)
+        self.assertIn("auralyx", app["CFBundleURLTypes"][0]["CFBundleURLSchemes"])
+        self.assertIn("nori", app["CFBundleURLTypes"][0]["CFBundleURLSchemes"])
+        self.assertEqual(widget["CFBundleName"], "AuralyxWidgets")
+        self.assertEqual(host["CFBundleIdentifier"], "com.auralyx.music.desktop.widget-host")
+        self.assertIn('"CFBundleIdentifier": "com.auralyx.music.desktop"', mac_builder)
+        self.assertIn('directory / "Auralyx.app"', mac_builder)
+
+    def test_linux_and_windows_desktop_identities(self):
+        desktop = (ROOT / "packaging/linux/com.auralyx.music.desktop").read_text(encoding="utf-8")
+        metainfo = (ROOT / "packaging/linux/com.auralyx.music.metainfo.xml").read_text(encoding="utf-8")
+        installer = (ROOT / "tools/host-release/windows.iss").read_text(encoding="utf-8")
+        self.assertIn("Name=Auralyx", desktop)
+        self.assertIn("<id>com.auralyx.music</id>", metainfo)
+        self.assertIn("AppId=com.auralyx.music.desktop", installer)
+        self.assertIn("AppName=Auralyx", installer)
+        self.assertIn("Programs\\Auralyx", installer)
+
+
 if __name__ == "__main__":
     unittest.main()

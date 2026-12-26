@@ -20,6 +20,7 @@ android {
     }
 
     defaultConfig {
+        // Auralyx is the installed app identity; this Kotlin namespace is an internal source detail.
         applicationId = "com.auralyx.music"
         minSdk = 26
         targetSdk = 36
