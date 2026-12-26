@@ -20,6 +20,7 @@ env:
   # Ubuntu's pkg-config --libs fontconfig, without watching all of /usr/lib/x86_64-linux-gnu.
   # Fresh files there invalidate yeslogic-fontconfig-sys and the entire Slint build on every runner.
   FONTCONFIG_LINKS: 'target.x86_64-unknown-linux-gnu.fontconfig.rustc-link-lib = ["fontconfig", "freetype"]'
+  AURALYX_REBRAND_VALIDATION: '1' # Re-run every platform check after the brand rename.
 jobs:
   changes:
     timeout-minutes: 5
