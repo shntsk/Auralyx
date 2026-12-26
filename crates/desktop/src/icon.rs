@@ -1,4 +1,4 @@
-//! nori's icon for the program when it does not run from its bundle (`cargo run`): the Dock's and the
+//! Auralyx's icon for the program when it does not run from its bundle (`cargo run`): the Dock's and the
 //! About panel's on macOS, the window's elsewhere (Wayland takes it from the .desktop file only).
 
 /// The icon at full size, the macOS one (rounded square on its padding).
@@ -30,7 +30,7 @@ fn straight(png: &[u8], side: u32) -> Option<Vec<u8>> {
     nori_covers::decode::Decoder::new().decode(png, side as usize, side as usize, nori_covers::Alpha::Straight).ok()
 }
 
-/// Shows the icon in the Dock and the app switcher when nori runs outside its bundle. From the bundle the
+/// Shows the icon in the Dock and the app switcher when Auralyx runs outside its bundle. From the bundle the
 /// Dock shows the bundle's own icon, which macOS styles with the system's icon look; an image set here
 /// would replace it. Main thread.
 #[cfg(target_os = "macos")]
