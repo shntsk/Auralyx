@@ -294,7 +294,7 @@ fn notice_words(screen: &str) -> String {
 #[test]
 fn the_repair_notice_stands_until_closed() {
     use nori_core::db::repair::{Repair, UserData};
-    let said = "nori found its data damaged and repaired it. Some of it was lost: play history, the queue.";
+    let said = "Auralyx found its data damaged and repaired it. Some of it was lost: play history, the queue.";
     let mut a = app();
     a.repair = Some(Repair { lost: vec![UserData::History, UserData::Queue], saved: true });
     a.session_ended();
@@ -2478,7 +2478,7 @@ fn plugin_groups_show_below_the_answer_and_keep_the_selection() {
     a.cmds.clear();
     key(&mut a, KeyCode::Down);
     assert_eq!(on(&a), "b");
-    // The same song among nori's own results is another row.
+    // The same song among Auralyx's own results is another row.
     s.answer = Answer::Server(SearchResult { songs: vec![song("b", "Drizzle", 60), song("c", "One", 60)], ..Default::default() });
     let shown = show(&mut a, &s);
     assert!(shown.find("Top result") < shown.find("Moods"), "{shown}");
@@ -3864,8 +3864,8 @@ fn no_plugins_offers_the_browser_then_repos_and_a_file() {
 
     follow(&mut a, "Repos");
     let s = draw(&mut a, 140, 40);
-    assert!(s.contains("nori's own") && s.contains("[ Add repo ]"), "{s}");
-    // nori's own repo can't be removed.
+    assert!(s.contains("Auralyx's own") && s.contains("[ Add repo ]"), "{s}");
+    // Auralyx's own repo can't be removed.
     select_row(&mut a, |r| matches!(r, Row::Repo { .. }));
     a.cmds.clear();
     key(&mut a, KeyCode::Char('d'));
@@ -4103,7 +4103,7 @@ fn the_browser_searches_narrows_and_opens_the_offer_shown() {
     let s = draw(&mut a, 140, 40);
     dump("plugins-browser", &s);
     let line = |name: &str| s.lines().find(|l| l.contains(name)).unwrap_or_else(|| panic!("{name} missing:\n{s}")).to_string();
-    assert!(line("Lyrics plus").contains("nori's own") && line("Lyrics plus").contains("Install ›"), "{s}");
+    assert!(line("Lyrics plus").contains("Auralyx's own") && line("Lyrics plus").contains("Install ›"), "{s}");
     assert!(line("Gain about").contains("Update ›"), "{s}");
     assert!(line("Radio about").contains("Installed ›") && line("Radio about").contains("friend.example"), "{s}");
     assert!(s.contains("gone.example · Repository index missing. Check the address."), "one quiet line:\n{s}");
@@ -4170,7 +4170,7 @@ fn the_browser_searches_narrows_and_opens_the_offer_shown() {
     key(&mut a, KeyCode::Enter);
     let s = draw(&mut a, 140, 40);
     dump("plugins-add-repo", &s);
-    assert!(s.contains("This repo isn't nori's") && s.contains("user/repo or https://…/index.json"), "the warning and what to type:\n{s}");
+    assert!(s.contains("This repo isn't Auralyx's") && s.contains("user/repo or https://…/index.json"), "the warning and what to type:\n{s}");
     key(&mut a, KeyCode::Enter);
     assert!(a.cmds.is_empty(), "nothing typed, nothing looked for");
     chars(&mut a, " someone/plugins");
@@ -4270,7 +4270,7 @@ fn words_wrap_to_the_width() {
 fn a_refused_plugin_says_why() {
     let mut a = app();
     a.handle(Msg::Installed(Err(nori_plugins::Refusal::Needs(vec!["timers".into()]))));
-    assert!(matches!(&a.note, Some((t, true, _)) if t == "This plugin requires features unavailable in this version of nori (timers)."), "{:?}", a.note);
+    assert!(matches!(&a.note, Some((t, true, _)) if t == "This plugin requires features unavailable in this version of Auralyx (timers)."), "{:?}", a.note);
 }
 
 /// A plugin `name` that `repo` offers at 2.0.0 and 1.0.0, installed here at `installed`.
@@ -4378,7 +4378,7 @@ fn a_plugin_says_what_it_is_before_it_is_installed() {
     dump("plugins-preview", &s);
     assert!(s.contains(&format!("Install Test {}?", preview.card.version)) && s.contains("enter install · esc cancel"), "{s}");
     let Some(Overlay::Confirm { lines, .. }) = &a.overlay else { panic!("no sheet") };
-    assert_eq!(lines, &["It's a playback helper, a music source, a sound effect, a mixer, a lyrics source, a scrobbler, a notification control. It changes playback values.", "Connects to allowed.example and devices on your network. Connects to your server. Asks to connect to any website. Talks to Discord on this computer: sees your Discord name and sets your activity. Changes playback.speed. Sees what plays and the queue. Controls playback and the queue. Searches your library. Uses your server's API as you. Wakes at each lyric line while music plays. Starts nori while it is closed (on a phone). Lets other apps run: ping. Keeps up to 1 MB of cache. Downloads 1 MB of files.", "Unsigned", "It turns on once installed."]);
+    assert_eq!(lines, &["It's a playback helper, a music source, a sound effect, a mixer, a lyrics source, a scrobbler, a notification control. It changes playback values.", "Connects to allowed.example and devices on your network. Connects to your server. Asks to connect to any website. Talks to Discord on this computer: sees your Discord name and sets your activity. Changes playback.speed. Sees what plays and the queue. Controls playback and the queue. Searches your library. Uses your server's API as you. Wakes at each lyric line while music plays. Starts Auralyx while it is closed (on a phone). Lets other apps run: ping. Keeps up to 1 MB of cache. Downloads 1 MB of files.", "Unsigned", "It turns on once installed."]);
     key(&mut a, KeyCode::Enter);
     assert!(matches!(&a.overlay, Some(Overlay::Confirm { title, .. }) if title.contains("any website")), "its * asks before it installs");
     key(&mut a, KeyCode::Enter);
@@ -4410,7 +4410,7 @@ fn a_tall_sheet_scrolls_and_enter_confirms_at_once() {
     assert_eq!(a.cmds.pop(), Some(Cmd::Plugin(PluginCmd::Uninstall("dev.example.a".into()))));
 }
 
-/// A plugin's action comes after nori's own in a song's menu, and runs on that song.
+/// A plugin's action comes after Auralyx's own in a song's menu, and runs on that song.
 #[test]
 fn a_plugins_action_ends_a_songs_menu() {
     use crate::menu::{MenuAct, MenuLine};
@@ -4427,7 +4427,7 @@ fn a_plugins_action_ends_a_songs_menu() {
     dump("menu-plugin", &s);
     let Some(Overlay::Menu { lines, sel, .. }) = &mut a.overlay else { panic!("no menu") };
     let at = lines.iter().position(|l| matches!(l, MenuLine::Act(MenuAct::Plugin(e, _)) if e.label == "Count letters")).unwrap_or_else(|| panic!("{s}"));
-    assert_eq!(lines[at - 1], MenuLine::More, "after nori's own");
+    assert_eq!(lines[at - 1], MenuLine::More, "after Auralyx's own");
     assert_eq!(lines[at + 1], MenuLine::Heading("Record".into()), "before the page's");
     assert!(s.contains(" Count letters"), "{s}");
     sel.at = at;
@@ -5134,14 +5134,14 @@ fn every_plugin_off_leads_a_provider_to_the_switch() {
     assert_eq!(a.settings.alone, crate::settings_view::Alone::Plugins, "the plugins' page, not the offer's");
 }
 
-/// A form is titled with its provider, not nori.
+/// A form is titled with its provider, not Auralyx.
 #[test]
 fn a_form_is_titled_with_its_provider() {
     let mut a = app();
     a.view = View::Login;
     a.provider_chosen(nori_core::settings::ServerKind::Subsonic);
     let s = draw(&mut a, 100, 40);
-    assert!(s.contains(" OpenSubsonic ") && !s.contains("nori ·"), "{s}");
+    assert!(s.contains(" OpenSubsonic ") && !s.contains("Auralyx ·"), "{s}");
 }
 
 /// What a repo offers shows after the kinds, quieter, and only what would add one that isn't on.
@@ -5504,7 +5504,7 @@ fn a_new_group_is_made_by_its_name() {
 
 /// A profile's m lists its server, then its scrobbling accounts: picking one switches it, another line
 /// removes an account, and adding picks a kind, asks each field it asks in turn, then signs in, Last.fm
-/// after its page allowed nori.
+/// after its page allowed Auralyx.
 #[test]
 fn a_profiles_scrobbling_accounts_are_switched_removed_and_added() {
     use crate::app::ScrobblerChange;
@@ -5558,7 +5558,7 @@ fn a_profiles_scrobbling_accounts_are_switched_removed_and_added() {
     assert_eq!(change(&mut a), ScrobblerChange::SignIn(Box::new(form)));
     assert!(a.overlay.is_none());
 
-    // Last.fm asks its key and secret, then for the page allowing nori, and signs in with its token on Done.
+    // Last.fm asks its key and secret, then for the page allowing Auralyx, and signs in with its token on Done.
     add(&mut a, 2);
     for typed in ["key", "secret"] {
         chars(&mut a, typed);
@@ -5668,7 +5668,7 @@ fn a_plugin_safe_mode_stopped_restarts() {
     let mut a = plugins_app(vec![paused], vec![official()], Shelf::Unasked);
     let s = draw(&mut a, 140, 300);
     let line = s.lines().find(|l| l.contains("Gain")).unwrap_or_else(|| panic!("Gain missing:\n{s}")).to_string();
-    assert!(line.contains("Off until nori starts again") && line.contains("Off ›"), "{s}");
+    assert!(line.contains("Off until Auralyx starts again") && line.contains("Off ›"), "{s}");
     select_row(&mut a, |r| matches!(r, Row::Plugin { .. }));
     key(&mut a, KeyCode::Right);
     assert_eq!(a.cmds.pop(), Some(Cmd::Plugin(PluginCmd::Turn("dev.example.gain".into(), true))));
@@ -6913,14 +6913,14 @@ fn your_devices_lists_the_group_or_says_this_computer_is_alone() {
         let mut a = syncing_app(StoredPrefs { theme: mode, servers: vec![profile("a", "Home")], active_server_id: "a".into(), ..StoredPrefs::default() }, crate::pairing::SyncShown { name: "Desk".into(), ..Default::default() });
         let s = your_devices(&mut a);
         dump(&format!("your-devices-alone-{name}"), &s);
-        for words in ["Your devices", "Share profiles and control playback", "Pair a device", "[ Pair ]", "SYNC SERVER", "Use a sync server", "nori’s server", "Your own server", "End-to-end encrypted", "Keep an encrypted copy"] {
+        for words in ["Your devices", "Share profiles and control playback", "Pair a device", "[ Pair ]", "SYNC SERVER", "Use a sync server", "Auralyx’s server", "Your own server", "End-to-end encrypted", "Keep an encrypted copy"] {
             assert!(s.contains(words), "{words}:\n{s}");
         }
         assert!(!s.contains("Unpair this device") && !s.contains("Sync server address"), "nothing of a group, nor of a server of one's own:\n{s}");
         a.sync_shown(grouped());
         let s = draw(&mut a, 100, 40);
         dump(&format!("your-devices-{name}"), &s);
-        for words in ["Desk", "This computer · Connected", "Pixel 8", "Online", "iPod", "Seen 3 hours ago", "Unpair this device", "nori’s server", "Unpair to use another server", "Keep an encrypted copy", "Only your devices can read it"] {
+        for words in ["Desk", "This computer · Connected", "Pixel 8", "Online", "iPod", "Seen 3 hours ago", "Unpair this device", "Auralyx’s server", "Unpair to use another server", "Keep an encrypted copy", "Only your devices can read it"] {
             assert!(said(&s).contains(words), "{words}:\n{s}");
         }
     }
@@ -6948,7 +6948,7 @@ fn your_devices_lists_the_group_or_says_this_computer_is_alone() {
     select_row(&mut a, |r| matches!(r, Row::Toggle { switch: Switch::KeepCopy, .. }));
     key(&mut a, KeyCode::Enter);
     assert_eq!(a.cmds.last(), Some(&Cmd::Sync(SyncCmd::KeepCopy(false))));
-    // The server is picked before any pairing: the user's own asks for its address, nori's needs none.
+    // The server is picked before any pairing: the user's own asks for its address, Auralyx's needs none.
     a.sync_shown(crate::pairing::SyncShown::default());
     select_row(&mut a, |r| matches!(r, Row::Choice { target: Target::SyncServerPick, .. }));
     key(&mut a, KeyCode::Right);
@@ -6965,7 +6965,7 @@ fn your_devices_lists_the_group_or_says_this_computer_is_alone() {
     key(&mut a, KeyCode::Left);
     assert_eq!(a.cmds.last(), Some(&Cmd::Sync(SyncCmd::Server(String::new()))));
     a.sync_shown(grouped());
-    assert!(!draw(&mut a, 100, 40).contains("Auth key"), "nori's own server has none");
+    assert!(!draw(&mut a, 100, 40).contains("Auth key"), "Auralyx's own server has none");
 
     // On a server of the user's own, its auth key: the one held, to edit.
     let held = "34567-89ABC-DEFGH-JKMNP-QRSTH";
@@ -6986,7 +6986,7 @@ fn your_devices_lists_the_group_or_says_this_computer_is_alone() {
     let off = StoredPrefs { sync: false, servers: vec![profile("a", "Home")], active_server_id: "a".into(), ..StoredPrefs::default() };
     let mut a = syncing_app(off, crate::pairing::SyncShown::default());
     let s = your_devices(&mut a);
-    assert!(!s.contains("nori’s server") && !s.contains("Keep an encrypted copy"), "no server while sync is off:\n{s}");
+    assert!(!s.contains("Auralyx’s server") && !s.contains("Keep an encrypted copy"), "no server while sync is off:\n{s}");
     select_row(&mut a, |r| matches!(r, Row::Action { title, .. } if title == crate::text::pair_a_device()));
     key(&mut a, KeyCode::Enter);
     assert!(a.overlay.is_none(), "nothing pairs with the sync server off");
@@ -7101,7 +7101,7 @@ fn the_pair_sheet_shows_this_computers_code() {
 }
 
 /// A computer in no group may join by its owner's sync server alone: from its code, the address and then the
-/// auth key are asked for, and the sheet comes back to wait; nori's own server has no key to ask for.
+/// auth key are asked for, and the sheet comes back to wait; Auralyx's own server has no key to ask for.
 #[test]
 fn the_pair_sheet_asks_for_the_users_own_sync_server() {
     let mut a = pair_open(crate::pairing::SyncShown { pairing: code_view(), ..Default::default() }, Vec::new());
@@ -7231,7 +7231,7 @@ fn the_library_opens_when_the_holder_returns() {
     a.go(View::All);
     let s = draw(&mut a, 96, 25);
     dump("library-wait", &s);
-    assert!(s.contains("These files are on another device. Open nori there."), "{s}");
+    assert!(s.contains("These files are on another device. Open Auralyx there."), "{s}");
     let loads = |a: &App| a.cmds.iter().filter(|c| matches!(c, Cmd::Load(Req::Library { .. }))).count();
     assert_eq!(loads(&a), 0);
     a.library_waits_changed(None);
@@ -7305,7 +7305,7 @@ fn the_profiles_offer_merges_and_sync_each_one() {
     assert!(a.overlay.is_none(), "one that doesn't sync asks nothing");
     assert_eq!(a.cmds.last(), Some(&Cmd::Sync(SyncCmd::Profile { id: "b".into(), on: false, elsewhere: false })));
 
-    for (id, note) in [("a", "It’s removed from all your devices."), ("b", "What nori keeps for it on this computer goes with it.")] {
+    for (id, note) in [("a", "It’s removed from all your devices."), ("b", "What Auralyx keeps for it on this computer goes with it.")] {
         select_row(&mut a, |r| matches!(r, Row::Server { id: i, .. } if i == id));
         key(&mut a, KeyCode::Char('d'));
         let Some(Overlay::Confirm { lines, cmd, .. }) = &a.overlay else { panic!("asked first") };
@@ -7360,7 +7360,7 @@ fn the_update_asks_to_pair() {
         let mut a = open(mode);
         let s = draw(&mut a, 90, 34);
         dump(&format!("sync-upgrade-{name}"), &s);
-        for words in ["Pair your devices", "Your devices now need to be paired once", "nori’s server", "Your own server", "End-to-end encrypted", "Keep an encrypted copy", "Only your devices can read it", "› Pair a device ‹", "Later"] {
+        for words in ["Pair your devices", "Your devices now need to be paired once", "Auralyx’s server", "Your own server", "End-to-end encrypted", "Keep an encrypted copy", "Only your devices can read it", "› Pair a device ‹", "Later"] {
             assert!(said(&s).contains(words), "{words}:\n{s}");
         }
         assert!(!s.contains("Use a sync server") && !s.contains(crate::text::setup_start()), "{s}");
@@ -7408,7 +7408,7 @@ fn the_first_run_ends_offering_to_pair() {
         assert_eq!(a.setup.as_ref().map(|s| s.step()), Some(SetupStep::Pair));
         let s = draw(&mut a, 90, 30);
         dump(&format!("setup-pair-{name}"), &s);
-        for words in ["Pair a device", "Use a sync server", "nori’s server", "Your own server", "End-to-end encrypted", "Keep an encrypted copy", crate::text::setup_start(), "‹ Back"] {
+        for words in ["Pair a device", "Use a sync server", "Auralyx’s server", "Your own server", "End-to-end encrypted", "Keep an encrypted copy", crate::text::setup_start(), "‹ Back"] {
             assert!(s.contains(words), "{words}:\n{s}");
         }
     }
@@ -7533,7 +7533,7 @@ fn a_crash_is_offered_for_a_report_once() {
     let mut a = app();
     a.offer_crash("Rust panic at crates/x.rs:1:1".into());
     let screen = draw(&mut a, 120, 30);
-    assert!(screen.contains("nori closed unexpectedly (B: report it)"), "{screen}");
+    assert!(screen.contains("Auralyx closed unexpectedly (B: report it)"), "{screen}");
     key(&mut a, KeyCode::Char('B'));
     key(&mut a, KeyCode::Char('B'));
     let reports: Vec<&Cmd> = a.cmds.iter().filter(|c| matches!(c, Cmd::ReportCrash(_))).collect();
@@ -7567,7 +7567,7 @@ fn downloads_stop_and_retry_from_the_queue() {
 }
 
 /// The share sheet sets how long its link works, whether it lets people download and whether it opens in
-/// nori, which starts as the sheet was last left; the link made shows.
+/// Auralyx, which starts as the sheet was last left; the link made shows.
 #[test]
 fn a_share_link_is_made_as_the_sheet_sets_it() {
     use nori_core::share::{ShareKind, ShareLasts};
@@ -7578,7 +7578,7 @@ fn a_share_link_is_made_as_the_sheet_sets_it() {
     a.overlay = sheet(true);
     key(&mut a, KeyCode::Left);
     key(&mut a, KeyCode::Char(' '));
-    assert!(draw(&mut a, 80, 24).contains("[x] Open in nori"));
+    assert!(draw(&mut a, 80, 24).contains("[x] Open in Auralyx"));
     key(&mut a, KeyCode::Enter);
     assert!(
         matches!(a.cmds.last(), Some(Cmd::Share { kind: ShareKind::Album, id, name, lasts: ShareLasts::Month, downloads: true, in_nori: true, .. }) if id == "al1" && name == "Blue"),
@@ -7589,12 +7589,12 @@ fn a_share_link_is_made_as_the_sheet_sets_it() {
     assert!(matches!(&a.overlay, Some(Overlay::ShareLink { link }) if link == "https://app.norifm.com/share#t=a&i=al1&n=Blue"));
     a.overlay = sheet(true);
     key(&mut a, KeyCode::Char('n'));
-    assert!(draw(&mut a, 80, 24).contains("[ ] Open in nori"));
+    assert!(draw(&mut a, 80, 24).contains("[ ] Open in Auralyx"));
     key(&mut a, KeyCode::Enter);
     assert!(matches!(a.cmds.last(), Some(Cmd::Share { in_nori: false, downloads: false, .. })), "{:?}", a.cmds.last());
 }
 
-/// A nori link pasted, or typed where links are taken, opens what it names: its album or playlist where
+/// A Auralyx link pasted, or typed where links are taken, opens what it names: its album or playlist where
 /// the library has it, else its public link in the browser, else it says the library has none.
 #[test]
 fn a_nori_link_opens_what_it_names() {
@@ -7707,7 +7707,7 @@ fn equalizer_onboard_lines_and_a_save_that_asks_first() {
     };
     a.handle(Msg::OnboardEq(view(OnboardSave::Idle, false)));
     let s = draw(&mut a, 120, 40);
-    assert!(s.contains("In nori · U: more") && s.contains("Test DAC is also applying its own EQ, so you hear both."), "{s}");
+    assert!(s.contains("In Auralyx · U: more") && s.contains("Test DAC is also applying its own EQ, so you hear both."), "{s}");
     a.handle(Msg::OnboardEq(view(OnboardSave::Preview { fit: OnboardFit { curve: curve.clone(), rms_db: 0.27 } }, true)));
     let s = draw(&mut a, 120, 40);
     assert!(s.contains("On Test DAC · U: more") && s.contains("Not saved yet · RMS error 0.27 dB") && s.contains("Active slot Bank 1 · Pre-amp -5 dB"), "{s}");
