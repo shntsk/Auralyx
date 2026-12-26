@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/nori-wordmark-dark.svg">
-    <img src="docs/brand/nori-wordmark-light.svg" alt="nori" width="260">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/auralyx-wordmark-dark.svg">
+    <img src="docs/brand/auralyx-wordmark-light.svg" alt="Auralyx" width="260">
   </picture>
 </p>
 
 <p align="center">
-  nori plays music from your files, a Navidrome or Subsonic server, and plugins such as
+  Auralyx plays music from your files, a Navidrome or Subsonic server, and plugins such as
   YouTube Music and SoundCloud. Use it on Android, Android TV, iPhone, Windows, macOS, Linux,
   the web or the terminal.
 </p>
@@ -25,12 +25,11 @@
 ## What it does
 
 [Open a folder of music](https://norifm.com/docs/start/local-files/) or
-[connect your server](https://norifm.com/docs/start/connect-a-server/). You don't need a nori
-account. nori is free and has no analytics.
+[connect your server](https://norifm.com/docs/start/connect-a-server/). You don't need an Auralyx account. Auralyx is free and has no analytics.
 
 - Play an album gaplessly or let AutoMix match the beats between songs.
 - Save equalizer settings for each output, or start with an AutoEQ preset for your headphones.
-- Follow along with lyrics from your server or online sources, word by word. Nori listens to the song for the times a source leaves out.
+- Follow along with lyrics from your server or online sources, word by word. Auralyx listens to the song for the times a source leaves out.
 - Download music for offline listening. On Android, compatible tracks can play through the phone's
   audio chip while the CPU sleeps.
 - Control playback from another device or invite friends to a jam with a link or QR code.
@@ -45,7 +44,7 @@ For other builds, see the [latest release](https://github.com/norifm/nori/releas
 | Platform | Requires | File |
 |---|---|---|
 | Android phones and Android TV | Android 8.0 or later | `nori-music-<version>-arm64-v8a.apk` |
-| Windows | x86-64 | `nori-desktop-<version>-windows-x86_64-setup.exe` installs nori for your account and adds it to Start. Choose the desktop ZIP for a portable copy or the CLI ZIP for the terminal. |
+| Windows | x86-64 | `nori-desktop-<version>-windows-x86_64-setup.exe` installs Auralyx for your account and adds it to Start. Choose the desktop ZIP for a portable copy or the CLI ZIP for the terminal. |
 | macOS and Linux | x86-64 or ARM64 | `.dmg`, `.deb`, AppImage, Flatpak or an archive |
 | iPhone | iOS 18.0 or later (AltStore / SideStore) | `nori-iphone-<version>.ipa` |
 | Web (Docker) | Docker, modern browser | `ghcr.io/norifm/nori-web:latest` |
@@ -113,6 +112,6 @@ See [Building](docs/developers/building.md) for the iPhone build and the details
 
 ## License
 
-nori is AGPL-3.0-or-later. You may use, change and sell nori. Whoever ships it, or serves it over a
+Auralyx is AGPL-3.0-or-later. You may use, change and sell Auralyx. Whoever ships it, or serves it over a
 network, must publish their source under the same license. See [LICENSE](LICENSE). Third-party licenses
 are in [NOTICE](NOTICE) and in the app, under **Settings › About › Licenses**.
