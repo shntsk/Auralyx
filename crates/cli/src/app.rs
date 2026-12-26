@@ -63,7 +63,7 @@ pub enum View {
     Stats,
     Equalizer,
     Settings,
-    /// Supporting nori, from the end of Settings.
+    /// Supporting Auralyx, from the end of Settings.
     Support,
     /// Full-window login form.
     Login,
@@ -131,7 +131,7 @@ pub enum Cmd {
     /// Asks whether the plugin the install sheet showed may connect to any website, then installs it
     /// (the app asks; the runner never sees it).
     AskAnyHost(Box<nori_plugins::PluginPreview>),
-    /// Opens a page outside nori in the browser.
+    /// Opens a page outside Auralyx in the browser.
     OpenLink(String),
     OpenSignInLink(String),
     CopyM3u(String),
@@ -227,7 +227,7 @@ pub enum Cmd {
     DeleteSoundProfile(String),
     /// Opens a new bug report about this crash of the run before, in the browser.
     ReportCrash(String),
-    /// Checks for a newer nori now (`Session::update_check`).
+    /// Checks for a newer Auralyx now (`Session::update_check`).
     CheckUpdate,
     /// Starts paying what is chosen on Stripe's checkout page, in the browser.
     SupportGive(Box<nori_core::support::SupportChoice>),
@@ -248,7 +248,7 @@ pub enum Cmd {
     DownloadRetryFailed,
     /// A link made as the share sheet set it (`Client::share`).
     Share { kind: nori_core::share::ShareKind, source: Option<String>, id: String, name: String, lasts: nori_core::share::ShareLasts, downloads: bool, in_nori: bool },
-    /// Finds where this nori link to a song, album or playlist leads (`Client::shared_at`).
+    /// Finds where this Auralyx link to a song, album or playlist leads (`Client::shared_at`).
     OpenShared(String),
     Mouse(bool),
     Images(bool),
@@ -365,7 +365,7 @@ pub enum SyncCmd {
     KeepApart(nori_core::sync::MergeOffer),
     /// Sync this profile on or off for profile `id`; off with `elsewhere`, the other devices remove it too.
     Profile { id: String, on: bool, elsewhere: bool },
-    /// The sync server's address, as typed: one that is none is asked again. Blank for nori's.
+    /// The sync server's address, as typed: one that is none is asked again. Blank for Auralyx's.
     Server(String),
     /// Asks for the address of the user's own sync server, which counts once it is in.
     AskServer,
@@ -1894,7 +1894,7 @@ impl Setup {
 /// A line of the first screen.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ProviderLine {
-    /// A kind a profile can be of: nori's own or a plugin's that is on.
+    /// A kind a profile can be of: Auralyx's own or a plugin's that is on.
     Kind(ServerKind),
     /// A plugin a repo offers that isn't on: quiet.
     Offered { id: String, name: String },
@@ -2434,7 +2434,7 @@ pub enum Overlay {
     JamSettings,
     /// An invite link pasted to join someone's jam, the jam nearby picked (`at`), and why joining failed.
     Join { text: String, at: usize, error: Option<String>, busy: bool },
-    /// A plugin repo's address typed under the warning that it isn't nori's, while it is looked for
+    /// A plugin repo's address typed under the warning that it isn't Auralyx's, while it is looked for
     /// (`busy`), and why it wasn't added.
     AddRepo { text: String, problem: Option<nori_plugins::RepoProblem>, busy: bool },
     /// The login form's proxy, as its popup has it.
@@ -2590,7 +2590,7 @@ pub enum Target {
     SupportCurrency,
     /// What to do with the monthly payment: its card and receipts, stopping it or keeping it going.
     SupportMonthly,
-    /// nori's sync server or the user's own ([`crate::settings_view::OWN`]).
+    /// Auralyx's sync server or the user's own ([`crate::settings_view::OWN`]).
     SyncServerPick,
     /// The address of the user's own sync server, as set now (empty for none).
     SyncServer(String),
@@ -3750,7 +3750,7 @@ impl App {
         self.dirty = true;
     }
 
-    /// What a nori link names is shown: its album or playlist where the open profile's library has it,
+    /// What a Auralyx link names is shown: its album or playlist where the open profile's library has it,
     /// else the public link it carries, in the browser.
     fn shared_opened(&mut self, at: nori_core::share::SharedAt) {
         use nori_core::share::{ShareKind, SharedAt};
@@ -4124,7 +4124,7 @@ impl App {
                         sel: Sel::default(),
                         target: Target::MoveDownloads(parent),
                     }),
-                    Err(_) => self.say(tr("Choose a folder nori can write to"), true),
+                    Err(_) => self.say(tr("Choose a folder Auralyx can write to"), true),
                 }
             }
             Msg::DownloadLocationSet(result) => {
@@ -4132,7 +4132,7 @@ impl App {
                 if result.is_err() {
                     let said = match work {
                         Some(DownloadLocationWork::Applying { move_existing: true }) => tr("Could not move all downloads. Check the storage and free space."),
-                        _ => tr("Choose a folder nori can write to"),
+                        _ => tr("Choose a folder Auralyx can write to"),
                     };
                     self.say(said, true);
                 }
@@ -4180,7 +4180,7 @@ impl App {
             },
             // The runner opens the profile again as the identity chosen, and keeps a scrobbling account.
             Msg::IdentityChosen(Ok(())) | Msg::ScrobblerSignedIn { .. } => {}
-            // Signing in waits for the page allowing nori, then Done.
+            // Signing in waits for the page allowing Auralyx, then Done.
             Msg::ScrobblerApproval { profile, form, approval } => match approval {
                 Ok(a) => {
                     let kind = form.kind;
@@ -4793,7 +4793,7 @@ impl App {
                 }
             }
         } else if nori_core::remote::is_invite(&text) {
-            // An invite pasted anywhere offers to join its jam, a pairing code to pair; a nori link to a
+            // An invite pasted anywhere offers to join its jam, a pairing code to pair; a Auralyx link to a
             // song, album or playlist opens it.
             self.overlay = Some(Overlay::Join { text, at: 0, error: None, busy: false });
         } else if nori_core::share::is_share_link(&text) && self.overlay.is_none() {
@@ -5153,7 +5153,7 @@ impl App {
         }
         let named = groups.iter().map(|g| crate::text::profile_label(g, &self.settings.own.kinds)).collect::<Vec<_>>().join(", ");
         let title = crate::text::remove_asked(&named);
-        let lines = vec![tr("What nori keeps for it on this computer goes with it.").into()];
+        let lines = vec![tr("What Auralyx keeps for it on this computer goes with it.").into()];
         let emptied = groups.into_iter().map(|g| g.id).collect();
         Some(Overlay::Confirm { other: None, scroll: 0, link: None, title, lines, yes: tr("Remove").into(), cmd: Box::new(Cmd::PlaceProfile { id, to, emptied }) })
     }
@@ -5913,7 +5913,7 @@ impl App {
                     let link = text.trim().to_string();
                     self.cmds.push(Cmd::JoinJam(link));
                 }
-                // The field takes any link nori opens: one to a song, album or playlist opens it.
+                // The field takes any link Auralyx opens: one to a song, album or playlist opens it.
                 KeyCode::Enter if nori_core::share::is_share_link(text) => {
                     let link = text.trim().to_string();
                     self.overlay = None;
@@ -6033,7 +6033,7 @@ impl App {
                     let (target, typed) = (target.clone(), text.clone());
                     self.overlay = None;
                     match target {
-                        // A repo that isn't nori's is added only once the user says they trust it.
+                        // A repo that isn't Auralyx's is added only once the user says they trust it.
                         // Each field of an account being added asks the next, the last signs in.
                         Target::ScrobblerField { profile, form, step } if step + 1 < nori_core::scrobblers::scrobbler_fields(form.kind).len() => {
                             let field = nori_core::scrobblers::scrobbler_fields(form.kind)[step].field;
@@ -6084,7 +6084,7 @@ impl App {
                             let key = self.settings.own.sync.auth_key.clone();
                             self.overlay = Some(Overlay::Input { title: crate::text::auth_key().into(), text: key, secret: false, target: Target::OwnServerKey(typed) });
                         }
-                        // No address: nori's own server, which has no key.
+                        // No address: Auralyx's own server, which has no key.
                         Target::OwnServer => {
                             self.cmds.push(Cmd::Sync(SyncCmd::Server(typed)));
                             self.pair_open();
@@ -8827,7 +8827,7 @@ pub const FLASH: Duration = Duration::from_millis(230);
 
 /// The share sheet's item and choices: what it shares (its kind, source and id), named `title` over
 /// `line`; `lasts` the place of the choice in [`nori_core::share::ShareLasts::ALL`]; `in_nori` for a link
-/// that opens in nori; `busy` while the link is made.
+/// that opens in Auralyx; `busy` while the link is made.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ShareDraft {
     pub kind: nori_core::share::ShareKind,
