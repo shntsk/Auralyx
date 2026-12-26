@@ -15,7 +15,7 @@ struct Plugin: Identifiable {
     var line: String { (kinds + [version]).joined(separator: " · ") }
 
     /// Why it is off though it was on, while it is.
-    var stopping: String? { stopped.map { $0 == "Crashed" ? L("Off: nori stopped while it ran") : L("Off until nori starts again") } }
+    var stopping: String? { stopped.map { $0 == "Crashed" ? L("Off: Auralyx stopped while it ran") : L("Off until Auralyx starts again") } }
 
     /// What it adds, in words.
     var kinds: [String] {
@@ -245,7 +245,7 @@ struct PluginReposPage: View {
     static func name(_ repo: [String: Any]) -> String { repo["name"] as? String ?? (repo["official"] as? Bool == true ? "nori" : repo["url"] as? String ?? "") }
 
     /// Why a repo could not be read or added.
-    static func problem(_ why: String?) -> String { why == "NotFound" ? L("Not found") : why == "NotARepo" ? L("Not a nori repo") : L("No connection") }
+    static func problem(_ why: String?) -> String { why == "NotFound" ? L("Not found") : why == "NotARepo" ? L("Not a Auralyx repo") : L("No connection") }
 
     private func count(_ url: String) -> String {
         guard let offers else { return L("Asking the repos…") }
@@ -273,7 +273,7 @@ private struct AddRepoSheet: View {
     var body: some View {
         SheetPage(title: L("Add repo")) {
             VStack(alignment: .leading, spacing: 14) {
-                Text(L("This repo isn’t nori’s. Its plugins can do what their pages say. Add it only if you trust it.")).type(13).foregroundStyle(look.soft).padding(.horizontal, Space.gutter)
+                Text(L("This repo isn’t Auralyx’s. Its plugins can do what their pages say. Add it only if you trust it.")).type(13).foregroundStyle(look.soft).padding(.horizontal, Space.gutter)
                 Group { GroupField(title: L("Repo address"), text: $typed, hint: L("user/repo or https://…/index.json"), detail: looking ? L("Looking…") : "", wrong: problem, keyboard: .URL, done: add) }
                 Pill(title: Say.add, wide: true, action: add).disabled(typed.trimmingCharacters(in: .whitespaces).isEmpty || looking).padding(.horizontal, Space.gutter)
             }
