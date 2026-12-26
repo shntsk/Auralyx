@@ -399,7 +399,7 @@
     <string name="provider_sign_in_page">Entrar em %1$s</string>
     <string name="provider_paste_instead">Colar cookies</string>
     <string name="provider_code_button">Entrar com um código</string>
-    <string name="provider_code_how">Abra a página em um navegador no qual você esteja conectado a %1$s, confira o código e autorize o nori.</string>
+    <string name="provider_code_how">Abra a página em um navegador no qual você esteja conectado a %1$s, confira o código e autorize o Auralyx.</string>
     <string name="provider_code_asking">Obtendo um código…</string>
     <string name="sign_in_open_browser">Abrir no navegador</string>
     <string name="sign_in_browser_failed">Não foi possível abrir o navegador. Copie o link para abri-lo manualmente.</string>
@@ -431,8 +431,8 @@
     <string name="provider_refused">%1$s não aceitou esses cookies. Entre novamente em uma janela privada e copie-os de novo.</string>
     <string name="provider_unreachable">Não foi possível acessar %1$s. Nada foi alterado.</string>
     <string name="profile_waits_install">Este perfil reproduz de %1$s, um plugin que não está instalado.</string>
-    <string name="profile_waits_update">Este perfil reproduz de %1$s, um plugin que está sendo atualizado para esta versão do nori.</string>
-    <string name="profile_waits_update_by_user">Este perfil reproduz de %1$s, um plugin com uma atualização para esta versão do nori.</string>
+    <string name="profile_waits_update">Este perfil reproduz de %1$s, um plugin que está sendo atualizado para esta versão do Auralyx.</string>
+    <string name="profile_waits_update_by_user">Este perfil reproduz de %1$s, um plugin com uma atualização para esta versão do Auralyx.</string>
     <string name="profile_waits_turn_on">Este perfil reproduz de %1$s, um plugin que está desativado.</string>
     <string name="profile_waits_plugins_on">Este perfil reproduz de %1$s, um plugin, mas os plugins estão desativados.</string>
     <string name="profile_waits_no_plugins">Este perfil reproduz de %1$s, um plugin que não pode ser executado aqui.</string>
@@ -1151,7 +1151,7 @@
     <string name="plugins_repo_url">Endereço do repositório</string>
     <string name="plugins_repo_hint">usuário/repositório ou https://…/index.json</string>
     <string name="plugins_repo_looking">Consultando…</string>
-    <string name="plugins_repo_warning">Este repositório não pertence ao nori. Seus plugins podem fazer o que suas páginas descrevem. Adicione-o somente se confiar nele.</string>
+    <string name="plugins_repo_warning">Este repositório não pertence ao Auralyx. Seus plugins podem fazer o que suas páginas descrevem. Adicione-o somente se confiar nele.</string>
     <string name="plugins_may">O que pode fazer</string>
     <string name="plugins_not_set">Não definido</string>
     <string name="plugins_may_reach">Acessar %1$s</string>
@@ -1210,8 +1210,8 @@
     <string name="plugins_keep_version">Manter esta versão</string>
     <string name="plugins_source">Fonte</string>
     <string name="plugins_from_file">Instalado de um arquivo</string>
-    <string name="plugins_refused_unreadable">Este arquivo não é um plugin do nori.</string>
-    <string name="plugins_refused_api">Este plugin foi feito para outra versão do nori.</string>
+    <string name="plugins_refused_unreadable">Este arquivo não é um plugin do Auralyx.</string>
+    <string name="plugins_refused_api">Este plugin foi feito para outra versão do Auralyx.</string>
     <string name="plugins_refused_needs">Este plugin precisa de algo que esta versão do Auralyx não tem: %1$s.</string>
     <string name="plugins_refused_id">O ID deste plugin é inválido.</string>
     <string name="plugins_refused_key">Este plugin altera uma configuração que o Auralyx não possui: %1$s.</string>
@@ -1235,7 +1235,7 @@
     <string name="sync_remove_title">Desparear %1$s?</string>
     <string name="sync_remove_note">Ele armazena seus logins. Se for perdido, altere suas senhas.</string>
     <string name="sync_remove_note_auth_key">Ele armazena seus logins. Se for perdido, altere a chave de autenticação e depois suas senhas.</string>
-    <string name="sync_remove_failed">Não foi possível desfazer o pareamento. Verifique sua conexão e atualize o nori.</string>
+    <string name="sync_remove_failed">Não foi possível desfazer o pareamento. Verifique sua conexão e atualize o Auralyx.</string>
     <string name="sync_reset_confirm">Desparear</string>
     <string name="sync_online">Online</string>
     <string name="sync_seen_now">Visto agora mesmo</string>
@@ -1265,7 +1265,7 @@
     <string name="sync_refused_version">Atualize o Auralyx para usar este servidor de sincronização.</string>
     <string name="sync_refused_secret">Não foi possível salvar a cópia criptografada.</string>
     <string name="sync_refused_unavailable">O servidor de sincronização está fora do ar.</string>
-    <string name="sync_refused_invalid">Falha na sincronização. Reinicie o nori.</string>
+    <string name="sync_refused_invalid">Falha na sincronização. Reinicie o Auralyx.</string>
     <string name="sync_refused_auth_key">Verifique a chave de autenticação do servidor de sincronização.</string>
     <string name="sync_new_device">Novo dispositivo pareado: %1$s</string>
     <string name="sync_device_left">%1$s parou de sincronizar com este dispositivo.</string>
@@ -1311,7 +1311,7 @@
         <item quantity="other">%1$s deixará de sincronizar com seus outros %2$d dispositivos.</item>
     </plurals>
     <string name="sync_pair_action">Parear</string>
-    <string name="sync_refused_not_a_code">Este não é um código de pareamento do nori.</string>
+    <string name="sync_refused_not_a_code">Este não é um código de pareamento do Auralyx.</string>
     <string name="sync_refused_newer">Atualize o Auralyx para parear.</string>
     <string name="sync_refused_older">Atualize o Auralyx no outro dispositivo.</string>
     <string name="sync_refused_expired">Este código expirou. Gere um novo.</string>
