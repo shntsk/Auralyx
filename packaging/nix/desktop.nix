@@ -1,4 +1,4 @@
-# Auralyx is the visible product name; keep Nix and package identifiers stable for upgrades.
+# Keep the Nix executable and derivation names stable; desktop integration uses Auralyx's App ID.
 {
   lib,
   stdenv,
