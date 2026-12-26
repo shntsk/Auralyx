@@ -40,7 +40,7 @@ macro_rules! debug {
         if $crate::term::debugging() {
             // Not `eprintln!`, which panics when the log's disk is full.
             use std::io::Write;
-            let _ = writeln!(std::io::stderr(), "nori debug {:?}: {}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() % 100_000), format!($($t)*));
+            let _ = writeln!(std::io::stderr(), "Auralyx debug {:?}: {}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() % 100_000), format!($($t)*));
         }
     };
 }
