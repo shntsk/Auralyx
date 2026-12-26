@@ -37,7 +37,7 @@ impl MenuBar {
             "nori",
             true,
             &[
-                &PredefinedMenuItem::about(Some(tr("About nori")), Some(AboutMetadata {
+                &PredefinedMenuItem::about(Some(tr("About Auralyx")), Some(AboutMetadata {
                     name: Some("nori".into()),
                     version: Some(env!("CARGO_PKG_VERSION").into()),
                     icon: crate::icon::rgba().and_then(|px| muda::Icon::from_rgba(px, crate::icon::SIDE, crate::icon::SIDE).ok()),
