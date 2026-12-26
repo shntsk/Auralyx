@@ -299,7 +299,7 @@ private struct JamInvite: View {
             VStack(spacing: 0) { Knocks() }.padding(.leading, Space.gutter).padding(.trailing, 8)
             VStack(spacing: 0) {
                 QRCode(text: jam.link)
-                Text(L("Scan with nori or open the link")).type(15).foregroundStyle(look.soft).multilineTextAlignment(.center).padding(.top, 16)
+                Text(L("Scan with Auralyx or open the link")).type(15).foregroundStyle(look.soft).multilineTextAlignment(.center).padding(.top, 16)
                 if let address = jam.homeOnly { HomeOnly(address: address).multilineTextAlignment(.center).padding(.top, 8) }
                 Text(jam.link).type(13).foregroundStyle(look.soft).lineLimit(1).truncationMode(.middle).padding(.horizontal, 14).padding(.vertical, 10).frame(maxWidth: .infinity)
                     .background(look[.field], in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous)).padding(.top, 14)
