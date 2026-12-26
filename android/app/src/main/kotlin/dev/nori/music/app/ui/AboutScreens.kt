@@ -43,7 +43,7 @@ internal fun AboutContent(
             Build.SUPPORTED_ABIS.firstOrNull(), Build.VERSION.RELEASE, Build.VERSION.SDK_INT,
         )
     }
-    section("nori") {
+    section("Auralyx") {
         InfoRow(facts.title, facts.build, end = say.copyIt) { clipboard.setText(AnnotatedString(facts.report)) }
         InfoRow(say.reportProblem, say.reportProblemDetail, divider = false) {
             report(facts.report) { uri ->
