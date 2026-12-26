@@ -194,7 +194,7 @@ enum Edit {
 
 type Answer = Result<Value, &'static str>;
 const STALE: &str = "The selection changed. Refresh and try again.";
-const READ: &str = "Could not read the library. Check the connection in nori.";
+const READ: &str = "Could not read the library. Check the connection in Auralyx.";
 
 impl Server {
     fn listen(self) -> io::Result<Bridge> {
@@ -210,7 +210,7 @@ impl Server {
         }
         let path = dir.join(format!("{}-{}.sock", std::process::id(), self.id));
         let link = path.with_extension("link");
-        // A crash leaves them, and nori started again in its place has the same process id.
+        // A crash leaves them, and Auralyx started again in its place has the same process id.
         for left in [&path, &link] {
             let _ = std::fs::remove_file(left);
         }
@@ -261,7 +261,7 @@ impl Server {
         }
         let result = match serde_json::from_slice(&bytes) {
             Ok(request) if bytes.len() <= 16_384 => self.run(request),
-            _ => Err("Invalid nori request."),
+            _ => Err("Invalid Auralyx request."),
         };
         let reply = match result {
             Ok(data) => json!({"data":data}),
