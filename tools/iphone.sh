@@ -2,7 +2,7 @@
 # Builds the iPhone app (iphone/, docs/developers/iphone.md) with Xcode and XcodeGen.
 #
 #   tools/iphone.sh sim           # Auralyx.app for a simulator; prints its path
-#   tools/iphone.sh ipa           # build/iphone/nori-iphone-<version>.ipa, which AltStore signs again
+#   tools/iphone.sh ipa           # build/iphone/Auralyx-iphone-<version>.ipa, which AltStore signs again
 #   tools/iphone.sh source        # build/iphone/altstore.json, the AltStore source for that .ipa
 #   tools/iphone.sh lib sim|ios   # the Rust library alone
 #   tools/iphone.sh swift sim|ios # the app alone, over the library built last

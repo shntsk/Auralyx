@@ -386,7 +386,7 @@ jobs:
       - uses: ./.github/actions/cargo-cache-save
         with:
           complete: true
-  # A debug APK (android-dev); publish it as nori-android-debug-apk after emulator checks.
+  # A debug APK (android-dev); publish it as Auralyx-android-debug-apk after emulator checks.
   # nightly.yml and release.yml build the shipping core (dist).
   android:
     needs: changes
