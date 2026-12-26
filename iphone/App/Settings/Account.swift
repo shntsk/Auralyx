@@ -301,7 +301,7 @@ struct CodeSheet: View {
         let words = AccountWords(kind: Profile.all().first { $0.id == ask.profile }?.kind ?? ""), renew = expired || !failure.isEmpty
         SheetPage(title: words.signIn) {
             VStack(spacing: 12) {
-                Text(LF("Open the page in a browser where you’re signed in to %1$@, check the code, and allow nori.", words.name)).type(15).multilineTextAlignment(.center)
+                Text(LF("Open the page in a browser where you’re signed in to %1$@, check the code, and allow Auralyx.", words.name)).type(15).multilineTextAlignment(.center)
                 if let code {
                     Text(code.code).type(28, .semibold, most: 40).tracking(4).textSelection(.enabled).foregroundStyle(renew ? look.soft : look.text)
                 } else if failure.isEmpty {
