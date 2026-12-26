@@ -212,7 +212,7 @@ const CHECK_UPDATE: &str = "check-update";
 const YOUR_DEVICES: &str = "your-devices";
 const PAIR_DEVICE: &str = "sync-pair";
 const RESET_PAIRING: &str = "sync-reset";
-/// nori's sync server and the user's own, one of them picked.
+/// Auralyx's sync server and the user's own, one of them picked.
 const SERVER_NORI: &str = "sync-server-nori";
 const SERVER_OWN: &str = "sync-server-own";
 /// The fields of the user's own server: what is typed goes by these names once it is done, and with
@@ -287,7 +287,7 @@ pub enum Act {
     /// Asks before Reset pairing.
     ResetPairing,
     RemoveDevice(String),
-    /// Picks the user's own sync server, or nori's.
+    /// Picks the user's own sync server, or Auralyx's.
     SyncServer { own: bool },
     /// Installs the plugins synced profiles need.
     InstallNeeded,
@@ -412,7 +412,7 @@ struct Row {
     /// A plugin row's icon and the letter drawn without one, or a profile row's circle.
     icon: slint::Image,
     letter: String,
-    /// The glyph the tile holds instead: nori's own provider's server, or a profile's face.
+    /// The glyph the tile holds instead: Auralyx's own provider's server, or a profile's face.
     glyph: MarkGlyph,
     /// A profile row's account picture.
     picture: slint::Image,
@@ -469,7 +469,7 @@ pub fn tab_name(tab: Tab) -> &'static str {
     let page = match tab {
         Tab::Page(page) => page,
         Tab::Plugins => return tr("Plugins"),
-        Tab::Support => return tr("Support nori"),
+        Tab::Support => return tr("Support Auralyx"),
     };
     match page {
         SettingsPage::Servers => tr("Profiles"),
@@ -573,7 +573,7 @@ fn setting_words(name: &str, s: &SettingsState) -> (String, String) {
         "lyricsPreferWords" => (tr("Prefer word-by-word lyrics"), ""),
         "tasteModel" => (tr("Keep listening history"), ""),
         "thirdPartyLookups" => (tr("Look things up online"), ""),
-        "updateImports" => (tr("Sync imported playlists"), tr("Once a day, while nori is open")),
+        "updateImports" => (tr("Sync imported playlists"), tr("Once a day, while Auralyx is open")),
         "localApi" => (tr("Local API"), tr("Let local apps read your library and history and control playback")),
         "remoteControl" => (tr("Remote control and Jams"), ""),
         "castDevices" => (tr("Cast to speakers and TVs"), ""),
@@ -1058,7 +1058,7 @@ fn sync_rows(p: &StoredPrefs, s: &SyncFacts) -> Vec<Row> {
     rows
 }
 
-/// nori's sync server or the user's own, whose address and auth key open under it, and the encrypted copy
+/// Auralyx's sync server or the user's own, whose address and auth key open under it, and the encrypted copy
 /// kept there. Once other devices meet on a server, it alone is shown.
 fn server_rows(s: &SyncFacts) -> Vec<Row> {
     let d = &s.server;
@@ -1181,7 +1181,7 @@ fn groups(p: &StoredPrefs, f: &Facts, kinds: &Kinds, plugged: &Plugged, page: Se
     if page == SettingsPage::Sound {
         let mut devices = vec![(tr("The system's own").to_string(), String::new())];
         devices.extend(f.devices.iter().map(|d| (d.clone(), d.clone())));
-        let device = Row { kind: CHOICE, name: DEVICE.into(), title: tr("Play through").into(), detail: tr("Takes effect the next time nori starts").into(), options: devices, enabled: true, ..Default::default() };
+        let device = Row { kind: CHOICE, name: DEVICE.into(), title: tr("Play through").into(), detail: tr("Takes effect the next time Auralyx starts").into(), options: devices, enabled: true, ..Default::default() };
         let eq_output = Row { kind: LINK, name: "eq-output".into(), title: [tr("Balance"), tr("Mono"), tr("Limiter")].join(" · "), enabled: true, ..Default::default() };
         let output = section_title(SectionId::Output);
         let at = groups.iter().position(|(t, _)| t == output).unwrap_or_else(|| {
@@ -1198,18 +1198,18 @@ fn groups(p: &StoredPrefs, f: &Facts, kinds: &Kinds, plugged: &Plugged, page: Se
     groups
 }
 
-/// About, as Android's: the version (pressed, it copies the report), the core's updates, what nori is built
+/// About, as Android's: the version (pressed, it copies the report), the core's updates, what Auralyx is built
 /// with, and its license with the licenses page.
 fn about(updates: Vec<(String, Vec<Row>)>) -> Vec<(String, Vec<Row>)> {
     let f = words::about_facts(env!("CARGO_PKG_VERSION"), cfg!(debug_assertions), std::env::consts::OS, std::env::consts::ARCH);
     let fact = |title: &str, detail: &str, end: &str, name: &str| Row { kind: FACT, name: name.into(), title: title.into(), detail: detail.into(), button: end.into(), enabled: true, ..Default::default() };
-    let nori = vec![fact(&f.title, &f.build, tr("Copy"), COPY_REPORT)];
+    let Auralyx = vec![fact(&f.title, &f.build, tr("Copy"), COPY_REPORT)];
     let hood = f.parts.iter().map(|(what, line)| fact(what, line, "", "")).collect();
     let open = vec![
-        fact(tr("nori is free software"), words::licence_line(), "AGPL-3.0", ""),
+        fact(tr("Auralyx is free software"), words::licence_line(), "AGPL-3.0", ""),
         Row { kind: PAGE, name: LICENCES.into(), title: tr("Licenses").into(), detail: tr("The libraries, fonts and data this app is made of, and their terms").into(), enabled: true, ..Default::default() },
     ];
-    let mut groups = vec![("nori".to_string(), nori)];
+    let mut groups = vec![("nori".to_string(), Auralyx)];
     groups.extend(updates);
     groups.extend([(tr("Under the hood").to_string(), hood), (tr("Open source").to_string(), open)]);
     groups
@@ -1233,7 +1233,7 @@ pub enum CreditGroup {
     Data,
 }
 
-/// Everything the desktop is built from that is not nori's, grouped (`nori_core::credits`).
+/// Everything the desktop is built from that is not Auralyx's, grouped (`nori_core::credits`).
 fn credits() -> Vec<(CreditGroup, Vec<nori_core::credits::Credit>)> {
     use nori_core::credits::{client_credits, core_credits, data_credits, CreditClient::Desktop};
     vec![(CreditGroup::Core, core_credits(Desktop)), (CreditGroup::Desktop, client_credits(Desktop)), (CreditGroup::Data, data_credits(Desktop))]
@@ -1606,7 +1606,7 @@ impl Plugged {
         }
     }
 
-    /// What a plugin's kind says of itself; nori's own kinds are worded by the client.
+    /// What a plugin's kind says of itself; Auralyx's own kinds are worded by the client.
     pub fn about_of(&self, kind: &ServerKind) -> Option<&str> {
         let ServerKind::Plugin { id } = kind else { return None };
         self.cards.iter().find(|c| c.id == *id)?.about.as_deref()
@@ -1735,7 +1735,7 @@ pub enum PluginAct {
     Chip,
     /// The category the browser shows: its chip.
     Category,
-    /// Asks for a repo's address, under the warning that it isn't nori's.
+    /// Asks for a repo's address, under the warning that it isn't Auralyx's.
     AddRepo,
     RemoveRepo(String),
     /// Asks for a new name for the repo at this address.
@@ -1926,7 +1926,7 @@ pub fn first_run(prefs: &StoredPrefs) -> bool {
     prefs.servers.is_empty()
 }
 
-/// Every source the first run's welcome offers, on an equal footing: nori's own and the plugins' kinds, and
+/// Every source the first run's welcome offers, on an equal footing: Auralyx's own and the plugins' kinds, and
 /// the provider plugins a repo offers that aren't on, in the core's order.
 pub fn welcome_sources(p: &Plugged, kinds: &Kinds) -> Vec<WelcomeSource> {
     let active = kinds.providers().into_iter().map(|i| i.kind).collect();
@@ -1988,7 +1988,7 @@ pub fn provider_top() -> PluginTop {
     PluginTop { title: tr("Choose a provider").into(), tools: tools(&[(TOOL_PLUS, tr("Get plugins"), PluginAct::Sheet)]), ..Default::default() }
 }
 
-/// nori's own and the plugins' providers in ink, then, quieter, those a repo offers that aren't on.
+/// Auralyx's own and the plugins' providers in ink, then, quieter, those a repo offers that aren't on.
 fn provider_choices(p: &Plugged, kinds: &Kinds) -> Vec<Row> {
     let active = kinds.providers().into_iter().map(|i| {
         let name = crate::words::provider_of(kinds, &i.kind).name;
@@ -2026,7 +2026,7 @@ fn plugin_line(p: &Plugged, id: &str, name: &str, about: Option<&str>, line: Str
 }
 
 /// A profile's mark, as its icon says: the letter of who signs in (of `label` without a user), its plugin's
-/// tile (the server glyph for nori's own provider), or a face.
+/// tile (the server glyph for Auralyx's own provider), or a face.
 pub fn profile_mark(p: &Plugged, sv: &SavedServer, label: &str) -> Mark {
     let glyph = match sv.icon {
         // The letter until its picture is decoded.
@@ -2869,14 +2869,14 @@ mod tests {
         let titles = |rows: &[(i32, String, String, bool, bool)]| rows.iter().filter(|r| r.0 != SPACE).map(|r| r.1.clone()).collect::<Vec<_>>();
         let row = |rows: &[(i32, String, String, bool, bool)], title: &str| rows.iter().find(|r| r.1 == title).unwrap_or_else(|| panic!("{title} is drawn")).clone();
         let alone = devices_page(&on, SyncFacts { name: "Desk".into(), now_ms: NOW, ..Default::default() });
-        assert_eq!(titles(&alone), ["Pair a device", "SYNC SERVER", "Use a sync server", "nori’s server", "Your own server", "Keep an encrypted copy"]);
+        assert_eq!(titles(&alone), ["Pair a device", "SYNC SERVER", "Use a sync server", "Auralyx’s server", "Your own server", "Keep an encrypted copy"]);
         assert_eq!(alone[0], (MAIN, "Pair a device".into(), words::not_paired().into(), false, true));
-        assert!(row(&alone, "nori’s server").3 && !row(&alone, "Your own server").3 && row(&alone, "Keep an encrypted copy").3);
+        assert!(row(&alone, "Auralyx’s server").3 && !row(&alone, "Your own server").3 && row(&alone, "Keep an encrypted copy").3);
         let restored = devices_page(&on, SyncFacts { not_restored: true, ..Default::default() });
         assert_eq!(restored[0].2, "Pairing wasn’t restored.");
         let own = ServerDraft { own: true, address: "https://sync.example".into(), ..Default::default() };
         let mine = devices_page(&on, SyncFacts { server: own.clone(), ..Default::default() });
-        assert_eq!(titles(&mine)[3..], ["nori’s server", "Your own server", "Sync server address", "Auth key", "Keep an encrypted copy"]);
+        assert_eq!(titles(&mine)[3..], ["Auralyx’s server", "Your own server", "Sync server address", "Auth key", "Keep an encrypted copy"]);
         assert_eq!((row(&mine, "Sync server address").2.as_str(), row(&mine, "Your own server").3), ("https://sync.example", true));
         let group = SyncFacts {
             paired: true,
@@ -2894,8 +2894,8 @@ mod tests {
         assert_eq!(titles(&paired)[4..], ["Pair a device", "Unpair this device", "SYNC SERVER", "Use a sync server", "Your own server", "Auth key", words::server_fixed(), "Keep an encrypted copy"], "the devices meet there: no other is offered");
         assert_eq!(row(&paired, "Your own server").2, "https://sync.example");
         assert!(!row(&paired, "Keep an encrypted copy").3, "the switch says whether the group keeps one");
-        let nori = devices_page(&on, SyncFacts { server: ServerDraft { fixed: true, ..Default::default() }, ..group.clone() });
-        assert_eq!(titles(&nori)[7..], ["Use a sync server", "nori’s server", words::server_fixed(), "Keep an encrypted copy"][..]);
+        let Auralyx = devices_page(&on, SyncFacts { server: ServerDraft { fixed: true, ..Default::default() }, ..group.clone() });
+        assert_eq!(titles(&Auralyx)[7..], ["Use a sync server", "Auralyx’s server", words::server_fixed(), "Keep an encrypted copy"][..]);
         let looking = SyncFacts { server: own, state: nori_core::sync::SyncState::Stopped { refused: nori_core::sync::Refusal::AuthKey }, ..Default::default() };
         assert_eq!(row(&devices_page(&on, looking), "Use a sync server").2, "Check the sync server’s auth key.", "in no group, the switch says what the key came to");
         let off = devices_page(&StoredPrefs { sync: false, ..Default::default() }, SyncFacts { state: nori_core::sync::SyncState::Idle, ..group });
@@ -2967,7 +2967,7 @@ mod tests {
         assert!(!names(true).contains(&"Library"), "a jam guest has no library settings to show");
     }
 
-    /// About is Android's: the version that copies the report, the core's updates, what nori is built with,
+    /// About is Android's: the version that copies the report, the core's updates, what Auralyx is built with,
     /// and its license with the licenses page.
     #[test]
     fn about_holds_the_version_updates_and_licenses() {
@@ -2976,7 +2976,7 @@ mod tests {
         let titles: Vec<&str> = about.iter().map(|(t, _)| t.as_str()).collect();
         assert_eq!(titles, ["nori", "Updates", words::under_the_hood(), words::open_source()]);
         let version = &about[0].1[0];
-        assert_eq!((version.kind, version.title.as_str(), version.button.as_str()), (FACT, concat!("nori ", env!("CARGO_PKG_VERSION")), words::copy_it()));
+        assert_eq!((version.kind, version.title.as_str(), version.button.as_str()), (FACT, concat!("Auralyx ", env!("CARGO_PKG_VERSION")), words::copy_it()));
         assert!(version.detail.starts_with("Desktop "), "the client and platform under it: {}", version.detail);
         assert_eq!(Act::of(&version.name), Some(Act::CopyReport));
         assert_eq!(about[2].1.len(), 4, "playback, library, AutoMix and the interface");
@@ -3048,7 +3048,7 @@ mod tests {
         use slint::Model;
         let dir = nori_testdir::TempDir::new("desktop-music-folders");
         let store = nori_core::settings_store::Settings::new();
-        store.open(dir.join("nori.db").to_str().unwrap()).unwrap();
+        store.open(dir.join("Auralyx.db").to_str().unwrap()).unwrap();
         let profile = SavedServer { id: "s1".into(), url: "https://music.example".into(), user: "me".into(), ..Default::default() };
         store.put(StoredPrefs { servers: vec![profile], active_server_id: "s1".into(), ..store.current().unwrap() });
         let facts = Facts { folders: vec![("Music".into(), "1".into()), ("Other".into(), "2".into())], ..Facts::default() };
@@ -3257,7 +3257,7 @@ mod tests {
         assert_eq!(PluginAct::of(&rows[1].control), Some(PluginAct::RenameRepo(friend.url.clone())), "the row renames it");
         assert!(rows[1].detail.ends_with("1 plugin"), "{}", rows[1].detail);
         assert!(rows[2].detail.ends_with("Repository index missing. Check the address."), "{}", rows[2].detail);
-        assert_eq!(rows[0].control, "", "nori's own keeps its name");
+        assert_eq!(rows[0].control, "", "Auralyx's own keeps its name");
         assert_eq!(PluginAct::of(&slint::Model::row_data(&plugin_top(&p, false).tools, 0).unwrap().name), Some(PluginAct::AddRepo));
     }
 
@@ -3364,7 +3364,7 @@ mod tests {
         Plugged { cards, shelf: Shelf::Read(Offers { offers, failed: Vec::new() }), ..Default::default() }
     }
 
-    /// nori's own provider in ink, on its glyph; an offer quiet, opening its page or, installed, turning on.
+    /// Auralyx's own provider in ink, on its glyph; an offer quiet, opening its page or, installed, turning on.
     #[test]
     fn offers_are_quiet_and_say_what_choosing_does() {
         let installed = PluginCard { enabled: false, ..plugin_card("b.off", Vec::new()) };
@@ -3381,7 +3381,7 @@ mod tests {
         assert_eq!(acts, [Some(PluginAct::Choose(ServerKind::Subsonic)), Some(PluginAct::OfferPage("a.new".into())), Some(PluginAct::TurnOn("b.off".into()))]);
     }
 
-    /// The welcome offers nori's own kind and every provider a repo offers that isn't on, each named as it is.
+    /// The welcome offers Auralyx's own kind and every provider a repo offers that isn't on, each named as it is.
     #[test]
     fn the_welcome_offers_every_source() {
         let installed = PluginCard { enabled: false, ..plugin_card("b.off", Vec::new()) };
@@ -3431,7 +3431,7 @@ mod tests {
         }
     }
 
-    /// A profile's mark is who signs in, else its name; a plugin's tile, or the server glyph for nori's own
+    /// A profile's mark is who signs in, else its name; a plugin's tile, or the server glyph for Auralyx's own
     /// provider, when its icon is its provider's; else its face.
     #[test]
     fn a_profile_mark_is_its_user_its_plugin_or_its_face() {
