@@ -236,7 +236,7 @@ struct LibraryPage: View {
         }
     }
 
-    @AppStorage("nori.library.section") private var picked = Int(NORI_PAGE_LIBRARY)
+    @AppStorage("Auralyx.library.section") private var picked = Int(NORI_PAGE_LIBRARY)
     /// Each section's page, kept as soon as it is made: this is read while the view is drawn, which can be more than once.
     private final class Kept { var pages: [Int32: PageModel] = [:] }
     @State private var kept = Kept()
