@@ -149,5 +149,5 @@
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">Ten telefon</string>
     <string name="permission_run_command">uruchamianie poleceń wtyczek Auralyx</string>
-    <string name="permission_run_command_about">Pozwala aplikacji uruchamiać polecenia oferowane przez wtyczki nori.</string>
+    <string name="permission_run_command_about">Pozwala aplikacji uruchamiać polecenia oferowane przez wtyczki Auralyx.</string>
 </resources>
