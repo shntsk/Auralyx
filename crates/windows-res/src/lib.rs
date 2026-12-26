@@ -135,13 +135,13 @@ fn version_info(about: &About) -> Vec<u8> {
     let fixed: Vec<u8> = [0xFEEF04BD, 0x0001_0000, high, low, high, low, 0x3F, 0, 0x0004_0004, 1, 0, 0, 0].into_iter().flat_map(u32::to_le_bytes).collect();
     let file = format!("{}.exe", about.binary);
     let strings: Vec<Vec<u8>> = [
-        ("CompanyName", "nori"),
+        ("CompanyName", "Auralyx"),
         ("FileDescription", about.description),
         ("FileVersion", about.version),
         ("InternalName", about.binary),
         ("LegalCopyright", "GNU AGPL 3.0 or later"),
         ("OriginalFilename", &file),
-        ("ProductName", "nori"),
+        ("ProductName", "Auralyx"),
         ("ProductVersion", about.version),
     ]
     .into_iter()
@@ -198,7 +198,7 @@ mod tests {
 
     #[test]
     fn the_version_record_names_the_product_and_its_release() {
-        let about = About { binary: "nori-cli", description: "nori in the terminal", version: "1.3.1-beta.3" };
+        let about = About { binary: "nori-cli", description: "Auralyx in the terminal", version: "1.3.1-beta.3" };
         let root = read(&version_info(&about));
         assert_eq!(root.key, "VS_VERSION_INFO");
         let fixed: Vec<u32> = root.value.chunks(4).map(|c| u32::from_le_bytes(c.try_into().unwrap())).collect();
@@ -207,7 +207,7 @@ mod tests {
         assert_eq!((strings.key.as_str(), strings.children[0].key.as_str()), ("StringFileInfo", "040904B0"));
         let said: Vec<(String, String)> = strings.children[0].children.iter().map(|s| (s.key.clone(), text(&s.value))).collect();
         let of = |k: &str| said.iter().find(|(key, _)| key == k).map(|(_, v)| v.as_str());
-        assert_eq!((of("ProductName"), of("ProductVersion"), of("OriginalFilename"), of("FileDescription")), (Some("nori"), Some("1.3.1-beta.3"), Some("nori-cli.exe"), Some("nori in the terminal")));
+        assert_eq!((of("ProductName"), of("ProductVersion"), of("OriginalFilename"), of("FileDescription")), (Some("Auralyx"), Some("1.3.1-beta.3"), Some("nori-cli.exe"), Some("Auralyx in the terminal")));
         let var = &root.children[1].children[0];
         assert_eq!((var.key.as_str(), var.value.as_slice()), ("Translation", &[0x09, 0x04, 0xB0, 0x04][..]));
     }
