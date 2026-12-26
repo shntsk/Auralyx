@@ -1,4 +1,5 @@
 name: Regenerate Auralyx translations
+# Re-run generation and the complete platform checks after brand copy changes.
 
 on:
   push:
