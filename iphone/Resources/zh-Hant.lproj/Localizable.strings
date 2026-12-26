@@ -324,7 +324,7 @@
 "Couldn’t reach that address." = "無法連線到該位址。";
 "Couldn’t save the encrypted copy." = "無法儲存加密副本。";
 "Couldn’t save the sound profile." = "無法儲存音效設定檔。";
-"Couldn’t unpair. Check your connection and update nori." = "無法取消配對。請檢查網路並更新 Auralyx。";
+"Couldn’t unpair. Check your connection and update Auralyx." = "無法取消配對。請檢查網路並更新 Auralyx。";
 "Cover" = "封面";
 "Covers" = "封面";
 "Create" = "建立";
@@ -483,7 +483,7 @@
 "Go to %@" = "前往 %@";
 "Go to album" = "前往專輯";
 "Go to artist" = "前往藝人";
-"Goes back a song in nori." = "在 Auralyx 中返回上一首。";
+"Goes back a song in Auralyx." = "在 Auralyx 中返回上一首。";
 "Graphic" = "圖形";
 "Group" = "群組";
 "Grouping" = "分組";
@@ -605,7 +605,7 @@
 "Let other apps run: %1$@" = "允許其他應用程式執行：%1$@";
 "Letter" = "字母";
 "Level" = "電平";
-"Libraries shown in nori. Tap one to hide it." = "Auralyx 中顯示的音樂庫。輕觸即可隱藏。";
+"Libraries shown in Auralyx. Tap one to hide it." = "Auralyx 中顯示的音樂庫。輕觸即可隱藏。";
 "Library" = "音樂庫";
 "Library and search" = "音樂庫與搜尋";
 "Library index" = "音樂庫索引";
@@ -829,7 +829,7 @@
 "Open source" = "開源";
 "Open source libraries, fonts and data, and their terms" = "開源程式庫、字型和資料及其條款";
 "Open the developer tools: press F12, or right-click the page and choose Inspect. Then open the Network tab." = "開啟開發人員工具：按 F12，或在頁面上按右鍵並選擇「檢查」。然後開啟「網路」分頁。";
-"Open the page in a browser where you’re signed in to %1$@, check the code, and allow nori." = "在已登入 %1$@ 的瀏覽器中開啟頁面，核對代碼，然後允許 Auralyx。";
+"Open the page in a browser where you’re signed in to %1$@, check the code, and allow Auralyx." = "在已登入 %1$@ 的瀏覽器中開啟頁面，核對代碼，然後允許 Auralyx。";
 "Open this Jam in the Auralyx app" = "請在 Auralyx App 中開啟此 Jam";
 "Open, written and timed by listeners. Many songs word by word." = "開放，由聽眾撰寫和對時。許多歌曲為逐字。";
 "Optional" = "選填";
@@ -905,7 +905,7 @@
 "Plays it next" = "下一首播放";
 "Plays on the server" = "伺服器播放次數";
 "Plays only that song" = "只播放這首歌";
-"Plays or pauses the music in nori." = "播放或暫停 Auralyx 中的音樂。";
+"Plays or pauses the music in Auralyx." = "播放或暫停 Auralyx 中的音樂。";
 "Plays the list from there" = "從此處播放清單";
 "Plugin" = "外掛";
 "Plugin command" = "外掛指令";
@@ -1104,7 +1104,7 @@
 "Skip explicit songs" = "略過露骨歌曲";
 "Skipped here" = "已在此跳過";
 "Skips" = "略過次數";
-"Skips to the next song in nori." = "在 Auralyx 中跳到下一首。";
+"Skips to the next song in Auralyx." = "在 Auralyx 中跳到下一首。";
 "Sleep timer" = "睡眠定時";
 "Sleep · %lld min" = "睡眠 · %lld 分鐘";
 "Sleep · end of track" = "睡眠 · 本曲結束";
@@ -1166,7 +1166,7 @@
 "Swiss Franc" = "瑞士法郎";
 "Symphonia%1$@ decodes, Audio Unit plays · equalizer, crossfeed and limiter in the Rust core" = "Symphonia%1$@ 解碼，Audio Unit 播放 · 等化器、交叉饋送和限幅器位於 Rust 核心";
 "Sync" = "同步";
-"Sync failed. Restart nori." = "同步失敗，請重新啟動 Auralyx。";
+"Sync failed. Restart Auralyx." = "同步失敗，請重新啟動 Auralyx。";
 "Sync imported playlists" = "同步匯入的播放清單";
 "Sync server" = "同步伺服器";
 "Sync server address" = "同步伺服器地址";
@@ -1269,7 +1269,7 @@
 "Thinking" = "思考";
 "This Jam has ended" = "此 Jam 已結束";
 "This account cannot download this song." = "此帳戶無法下載這首歌。";
-"This backup was made by a newer nori. Update Auralyx to restore it." = "此備份由較新版本的 Auralyx 建立。請更新 Auralyx 後再還原。";
+"This backup was made by a newer Auralyx. Update Auralyx to restore it." = "此備份由較新版本的 Auralyx 建立。請更新 Auralyx 後再還原。";
 "This can’t be undone." = "此動作無法復原。";
 "This certificate is encrypted in a way Auralyx doesn’t read." = "此憑證的加密方式 Auralyx 無法讀取。";
 "This code expired." = "此代碼已過期。";
@@ -1287,12 +1287,12 @@
 "This playlist has rules within rules, which this editor can’t show." = "此播放清單含有巢狀規則，此編輯器無法顯示。";
 "This playlist is read-only for your account." = "此播放清單對你的帳戶唯讀。";
 "This plugin needs what this Auralyx lacks: %1$@." = "此外掛需要此 Auralyx 缺少的功能：%1$@。";
-"This plugin was made for another version of nori." = "此外掛適用於其他版本的 Auralyx。";
+"This plugin was made for another version of Auralyx." = "此外掛適用於其他版本的 Auralyx。";
 "This profile" = "此設定檔";
-"This profile plays from %1$@, a plugin being updated for this version of nori." = "此設定檔透過外掛 %1$@ 播放，該外掛正在為此版本 Auralyx 更新。";
+"This profile plays from %1$@, a plugin being updated for this version of Auralyx." = "此設定檔透過外掛 %1$@ 播放，該外掛正在為此版本 Auralyx 更新。";
 "This profile plays from %1$@, a plugin that isn’t installed." = "此設定檔透過外掛 %1$@ 播放，但該外掛未安裝。";
 "This profile plays from %1$@, a plugin that’s off." = "此設定檔透過外掛 %1$@ 播放，但該外掛已關閉。";
-"This profile plays from %1$@, a plugin with an update for this version of nori." = "此設定檔透過外掛 %1$@ 播放，該外掛有適用於此版本 Auralyx 的更新。";
+"This profile plays from %1$@, a plugin with an update for this version of Auralyx." = "此設定檔透過外掛 %1$@ 播放，該外掛有適用於此版本 Auralyx 的更新。";
 "This profile plays from %1$@, a plugin, and plugins are off." = "此設定檔透過外掛 %1$@ 播放，但外掛功能已關閉。";
 "This profile plays from %1$@, a plugin, which can’t run here." = "此設定檔透過外掛 %1$@ 播放，但該外掛無法在此執行。";
 "This profile syncs with %1$@. Sign in to that account." = "此設定檔與 %1$@ 同步。請登入該帳號。";
