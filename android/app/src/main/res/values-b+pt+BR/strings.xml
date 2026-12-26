@@ -225,7 +225,7 @@
     <string name="settings_update">Atualizar</string>
     <string name="settings_updates">Atualizações</string>
     <string name="settings_update_check_now">Verificar atualizações</string>
-    <string name="settings_hint_updates">Uma versão mais recente do nori nas versões do GitHub</string>
+    <string name="settings_hint_updates">Uma versão mais recente do Auralyx nas versões do GitHub</string>
     <string name="settings_update_auto">Verificar automaticamente</string>
     <string name="settings_update_auto_detail">No máximo uma vez por dia, pelo GitHub</string>
     <string name="settings_update_beta">Atualizações beta</string>
@@ -234,7 +234,7 @@
     <string name="settings_taste_model">Manter histórico de audição</string>
     <string name="settings_queue_offer">Continuar de outros dispositivos</string>
     <string name="settings_update_imports">Sincronizar playlists importadas</string>
-    <string name="settings_hint_update_imports">Uma vez por dia, enquanto o nori estiver aberto</string>
+    <string name="settings_hint_update_imports">Uma vez por dia, enquanto o Auralyx estiver aberto</string>
     <string name="settings_lookups">Pesquisar coisas online</string>
     <string name="settings_section_streaming">Transmitindo</string>
     <string name="settings_section_buffering">Carregando</string>
@@ -344,7 +344,7 @@
     <string name="profile_icon_think">Pensando</string>
     <string name="profile_in_use">Em uso</string>
     <string name="remove_profile_title">Remover %1$s?</string>
-    <string name="remove_profile_text">Tudo o que o nori armazena para ele neste dispositivo vai junto.</string>
+    <string name="remove_profile_text">Tudo o que o Auralyx armazena para ele neste dispositivo vai junto.</string>
     <string name="profiles_unsaved">Não foi possível salvar os perfis.</string>
     <string name="settings_music_folder_detail">Bibliotecas exibidas no nori. Toque em uma para ocultá-la.</string>
     <string name="settings_alt_bitrate">Limite de taxa de bits no segundo endereço</string>
@@ -460,7 +460,7 @@
     <string name="analysis_offer_charging">Melhor enquanto carrega</string>
     <string name="analysis_offer_yes">Analisar</string>
     <string name="analysis_offer_no">Agora não</string>
-    <string name="onboard_in_nori">No nori</string>
+    <string name="onboard_in_nori">No Auralyx</string>
     <string name="onboard_on">Em %1$s</string>
     <string name="onboard_choice_failed">Não foi possível lembrar onde executar o EQ.</string>
     <string name="onboard_reading">Lendo EQ de %1$s…</string>
@@ -469,15 +469,15 @@
     <string name="onboard_keep">Manter ambos</string>
     <string name="onboard_active">%1$s está aplicando seu próprio equalizador.</string>
     <string name="onboard_flat">%1$s está com o equalizador plano.</string>
-    <string name="onboard_read_only">O EQ do nori está desativado nesta saída. %1$s é somente leitura.</string>
+    <string name="onboard_read_only">O EQ do Auralyx está desativado nesta saída. %1$s é somente leitura.</string>
     <string name="onboard_show_bands">Mostrar bandas</string>
     <string name="onboard_hide_bands">Ocultar bandas</string>
     <string name="onboard_preamp">Pré-amplificação %1$s</string>
     <string name="onboard_slot">Faixa ativa %1$s</string>
-    <string name="onboard_copy">Copiar para o nori</string>
+    <string name="onboard_copy">Copiar para o Auralyx</string>
     <string name="onboard_copy_hint">Substitui suas bandas e desativa o EQ no nori. %1$s continua reproduzindo sua curva.</string>
-    <string name="onboard_copy_range">o nori não consegue copiar esta curva: um valor está fora do intervalo permitido.</string>
-    <string name="onboard_fit">Ajustar a curva do nori a %1$s</string>
+    <string name="onboard_copy_range">o Auralyx não consegue copiar esta curva: um valor está fora do intervalo permitido.</string>
+    <string name="onboard_fit">Ajustar a curva do Auralyx a %1$s</string>
     <string name="onboard_fit_hint">Pré-visualize o que pode ser reproduzido. O EQ atual será mantido até você salvar.</string>
     <string name="onboard_preview">Ainda não salvo · erro RMS de %1$.2f dB</string>
     <string name="onboard_save">Salvar em %1$s</string>
