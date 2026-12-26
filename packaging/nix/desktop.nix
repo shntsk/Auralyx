@@ -1,3 +1,4 @@
+# Auralyx is the visible product name; keep Nix and package identifiers stable for upgrades.
 {
   lib,
   stdenv,
