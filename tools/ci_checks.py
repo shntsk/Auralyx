@@ -68,6 +68,10 @@ def select(paths, dirs, users):
         "tools/dev-server.sh", fonts, *build_tools,
     ):
         jobs.add("web")
+    # Canonical locale catalogs also feed Android and Web; validate both when they change.
+    if touches("i18n/"):
+        jobs.update(("android", "web"))
+
     # Gradle runs the binding generator separately from nori-android.
     if "nori-android" in builds or touches(
         ".github/workflows/android-tests.yml", ".github/actions/android-toolchain/",
