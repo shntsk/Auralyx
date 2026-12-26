@@ -309,7 +309,7 @@
     <string name="settings_backup_favorites_warning">Se restauraron los ajustes, pero algunos favoritos no se pudieron guardar.</string>
     <string name="settings_backup_no_password">Pon una contraseña a la copia.</string>
     <string name="settings_backup_wrong_password">La contraseña no desbloquea la copia. Puede que su cabecera esté dañada.</string>
-    <string name="settings_backup_not_backup">No es una copia de nori.</string>
+    <string name="settings_backup_not_backup">No es una copia de Auralyx.</string>
     <string name="settings_backup_newer">Creada con un Auralyx más nuevo: actualiza para restaurarla.</string>
     <string name="settings_backup_damaged">La copia está dañada.</string>
     <string name="settings_backup_database_read">No se pudieron leer los ajustes para la copia.</string>
@@ -337,7 +337,7 @@
     <string name="remove_profile_title">¿Quitar %1$s?</string>
     <string name="remove_profile_text">Lo que Auralyx guarda para él en este dispositivo se borra también.</string>
     <string name="profiles_unsaved">No se pudieron guardar los perfiles.</string>
-    <string name="settings_music_folder_detail">Bibliotecas que se ven en nori. Toca una para ocultarla.</string>
+    <string name="settings_music_folder_detail">Bibliotecas que se ven en Auralyx. Toca una para ocultarla.</string>
     <string name="settings_alt_bitrate">Límite de bitrate en la segunda dirección</string>
     <string name="settings_alt_bitrate_none">Sin límite</string>
     <string name="settings_hint_crossfade">Una canción se funde con la siguiente</string>
@@ -465,7 +465,7 @@
     <string name="onboard_preamp">Preamplificación %1$s</string>
     <string name="onboard_slot">Ranura activa %1$s</string>
     <string name="onboard_copy">Copiar a Auralyx</string>
-    <string name="onboard_copy_hint">Sustituye tus bandas y desactiva el ecualizador de nori. %1$s mantiene su curva.</string>
+    <string name="onboard_copy_hint">Sustituye tus bandas y desactiva el ecualizador de Auralyx. %1$s mantiene su curva.</string>
     <string name="onboard_copy_range">Auralyx no puede copiar esta curva: un valor queda fuera de su rango.</string>
     <string name="onboard_fit">Adaptar la curva de Auralyx a %1$s</string>
     <string name="onboard_fit_hint">Mira cómo quedaría. Conserva su ecualizador hasta que guardes.</string>
