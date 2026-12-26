@@ -360,7 +360,7 @@
     <string name="profile_kind_local">Pliki lokalne</string>
     <string name="profile_kind_local_no_user">Na tym urządzeniu</string>
     <string name="profile_kind_local_elsewhere">Na innym urządzeniu</string>
-    <string name="profile_waiting_for_files">Te pliki są na innym urządzeniu. Otwórz tam nori.</string>
+    <string name="profile_waiting_for_files">Te pliki są na innym urządzeniu. Otwórz tam Auralyx.</string>
     <string name="profile_kind_group">Grupa</string>
     <string name="provider_choose">Wybierz dostawcę</string>
     <string name="welcome_title">Witaj w Auralyx</string>
@@ -403,7 +403,7 @@
     <string name="provider_sign_in_page">Zaloguj się do %1$s</string>
     <string name="provider_paste_instead">Wklej ciasteczka</string>
     <string name="provider_code_button">Zaloguj się kodem</string>
-    <string name="provider_code_how">Otwórz stronę w przeglądarce, w której jesteś zalogowany do %1$s, sprawdź kod i zezwól nori.</string>
+    <string name="provider_code_how">Otwórz stronę w przeglądarce, w której jesteś zalogowany do %1$s, sprawdź kod i zezwól Auralyx.</string>
     <string name="provider_code_asking">Pobieranie kodu…</string>
     <string name="sign_in_open_browser">Otwórz w przeglądarce</string>
     <string name="sign_in_browser_failed">Nie udało się otworzyć przeglądarki. Skopiuj link i otwórz go sam.</string>
@@ -436,7 +436,7 @@
     <string name="provider_unreachable">Brak połączenia z %1$s. Nic się nie zmieniło.</string>
     <string name="profile_waits_install">Brakuje wtyczki %1$s, z której korzysta ten profil.</string>
     <string name="profile_waits_update">Trwa aktualizacja wtyczki %1$s, z której korzysta ten profil.</string>
-    <string name="profile_waits_update_by_user">Ten profil korzysta z wtyczki %1$s. Dostępna jest aktualizacja dla tej wersji nori.</string>
+    <string name="profile_waits_update_by_user">Ten profil korzysta z wtyczki %1$s. Dostępna jest aktualizacja dla tej wersji Auralyx.</string>
     <string name="profile_waits_turn_on">Wtyczka %1$s, z której korzysta ten profil, jest wyłączona.</string>
     <string name="profile_waits_plugins_on">Ten profil korzysta z wtyczki %1$s. Obsługa wtyczek jest wyłączona.</string>
     <string name="profile_waits_no_plugins">Wtyczka %1$s, z której korzysta ten profil, nie działa na tym urządzeniu.</string>
@@ -1173,7 +1173,7 @@
     <string name="plugins_repo_url">Adres repozytorium</string>
     <string name="plugins_repo_hint">użytkownik/repo lub https://…/index.json</string>
     <string name="plugins_repo_looking">Szukam…</string>
-    <string name="plugins_repo_warning">To repozytorium nie należy do nori. Jego wtyczki mogą robić to, co piszą ich strony. Dodaj je tylko, jeśli mu ufasz.</string>
+    <string name="plugins_repo_warning">To repozytorium nie należy do Auralyx. Jego wtyczki mogą robić to, co piszą ich strony. Dodaj je tylko, jeśli mu ufasz.</string>
     <string name="plugins_may">Co może robić</string>
     <string name="plugins_not_set">Nie ustawiono</string>
     <string name="plugins_may_reach">Dostęp do %1$s</string>
@@ -1232,8 +1232,8 @@
     <string name="plugins_keep_version">Zachowaj tę wersję</string>
     <string name="plugins_source">Źródło</string>
     <string name="plugins_from_file">Zainstalowano z pliku</string>
-    <string name="plugins_refused_unreadable">Ten plik nie jest wtyczką nori.</string>
-    <string name="plugins_refused_api">Ta wtyczka jest dla innej wersji nori.</string>
+    <string name="plugins_refused_unreadable">Ten plik nie jest wtyczką Auralyx.</string>
+    <string name="plugins_refused_api">Ta wtyczka jest dla innej wersji Auralyx.</string>
     <string name="plugins_refused_needs">Ta wtyczka potrzebuje czegoś, czego brak w tym nori: %1$s.</string>
     <string name="plugins_refused_id">Identyfikator wtyczki jest nieprawidłowy.</string>
     <string name="plugins_refused_key">Ta wtyczka zmienia ustawienie, którego Auralyx nie ma: %1$s.</string>
@@ -1257,7 +1257,7 @@
     <string name="sync_remove_title">Odłączyć urządzenie %1$s?</string>
     <string name="sync_remove_note">Zachowa twoje loginy. Jeśli przepadło, zmień hasła.</string>
     <string name="sync_remove_note_auth_key">Zachowa twoje loginy. Jeśli przepadło, zmień klucz dostępu, a potem hasła.</string>
-    <string name="sync_remove_failed">Nie udało się odłączyć. Sprawdź połączenie i zaktualizuj nori.</string>
+    <string name="sync_remove_failed">Nie udało się odłączyć. Sprawdź połączenie i zaktualizuj Auralyx.</string>
     <string name="sync_reset_confirm">Odłącz</string>
     <string name="sync_online">Online</string>
     <string name="sync_seen_now">Widziano przed chwilą</string>
@@ -1335,7 +1335,7 @@
         <item quantity="other">%1$s przestanie synchronizować się z %2$d pozostałymi urządzeniami.</item>
     </plurals>
     <string name="sync_pair_action">Sparuj</string>
-    <string name="sync_refused_not_a_code">To nie jest kod parowania nori.</string>
+    <string name="sync_refused_not_a_code">To nie jest kod parowania Auralyx.</string>
     <string name="sync_refused_newer">Zaktualizuj Auralyx, aby sparować.</string>
     <string name="sync_refused_older">Zaktualizuj Auralyx na drugim urządzeniu.</string>
     <string name="sync_refused_expired">Kod wygasł. Utwórz nowy.</string>
