@@ -46,7 +46,7 @@ fn read_input(tx: Sender<Msg>) {
     });
 }
 
-/// Closes nori when its terminal goes and no signal ended it (`nohup`, a shell that ignores SIGHUP).
+/// Closes Auralyx when its terminal goes and no signal ended it (`nohup`, a shell that ignores SIGHUP).
 /// crossterm reads a terminal that is gone without end, so [`read_input`] would never say so and would keep
 /// a core busy. The thread sleeps in `poll` for as long as the terminal is there.
 #[cfg(unix)]
@@ -391,7 +391,7 @@ impl Runner {
         self.waiting = self.root.plugins().kinds.waits(profile.clone()).map(|_| profile.clone());
         if self.waiting.is_some() {
             // The first screen, where its plugin's line installs it or turns it on; one built for an older
-            // nori is updated now, and the profile opens once it is (`waited`).
+            // Auralyx is updated now, and the profile opens once it is (`waited`).
             self.update_plugins();
             return app.session_ended();
         }
@@ -1504,7 +1504,7 @@ impl Runner {
                     }
                 }
                 prefs_changed(app);
-                // nori's own casting may have been switched: the devices button follows it.
+                // Auralyx's own casting may have been switched: the devices button follows it.
                 if name == "castDevices" {
                     app.devices.finds = self.root.plugins().host.finds_outputs();
                 }
