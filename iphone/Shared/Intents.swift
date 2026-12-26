@@ -13,25 +13,25 @@ enum Command: String { case toggle, next, previous, favorite, others }
 
 struct ToggleIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Play or pause"
-    static let description = IntentDescription("Plays or pauses the music in nori.")
+    static let description = IntentDescription("Plays or pauses the music in Auralyx.")
     func perform() async throws -> some IntentResult { await Commands.run(.toggle); return .result() }
 }
 
 struct NextIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Next song"
-    static let description = IntentDescription("Skips to the next song in nori.")
+    static let description = IntentDescription("Skips to the next song in Auralyx.")
     func perform() async throws -> some IntentResult { await Commands.run(.next); return .result() }
 }
 
 struct PreviousIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Previous song"
-    static let description = IntentDescription("Goes back a song in nori.")
+    static let description = IntentDescription("Goes back a song in Auralyx.")
     func perform() async throws -> some IntentResult { await Commands.run(.previous); return .result() }
 }
 
 struct FavoriteIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Favorite this song"
-    static let description = IntentDescription("Adds the song playing in nori to your favorites, or removes it.")
+    static let description = IntentDescription("Adds the song playing in Auralyx to your favorites, or removes it.")
     func perform() async throws -> some IntentResult { await Commands.run(.favorite); return .result() }
 }
 
