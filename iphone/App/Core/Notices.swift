@@ -20,7 +20,7 @@ final class CrashWatch: NSObject, MXMetricManagerSubscriber {
         let ended = payload.timeStampEnd, text = "\(what)\n\(CrashWatch.frames(trace))\n\n## Ended\n\(ended.formatted(.iso8601))"
         Task { @MainActor in
             guard (try? await Ask(name: "crashFirst", fields: ["at": Int64(ended.timeIntervalSince1970 * 1000)]).answer()) as? Bool == true else { return }
-            Nori.shared.say(L("nori closed unexpectedly"), action: L("Report")) { CrashWatch.report(text) }
+            Nori.shared.say(L("Auralyx closed unexpectedly"), action: L("Report")) { CrashWatch.report(text) }
         }
     }
 
@@ -161,7 +161,7 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
     /// What the update that brought this version changed, once.
     func changelog() async {
         guard let d = (try? await Ask(name: "changelog").answer()) as? [String: Any], let notes = d["notes"] as? String, !notes.isEmpty else { return }
-        Nori.shared.question = Question(title: LF("New in nori %@", d["version"] as? String ?? ""), text: notes, yes: Say.ok, no: "") {}
+        Nori.shared.question = Question(title: LF("New in Auralyx %@", d["version"] as? String ?? ""), text: notes, yes: Say.ok, no: "") {}
     }
 
     /// About's row in words.
@@ -170,8 +170,8 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
         case .idle: return LF("Version %@", AboutRows.version)
         case .checking: return L("Checking…")
         case .latest: return LF("You have the latest version (%@)", AboutRows.version)
-        case .noFile(let v, _): return LF("nori %@ is out, but has no download for this phone", v)
-        case .available(let u): return LF("nori %@ is available", u.version)
+        case .noFile(let v, _): return LF("Auralyx %@ is out, but has no download for this phone", v)
+        case .available(let u): return LF("Auralyx %@ is available", u.version)
         case .failed(let why): return LF("Could not check: %@", why)
         }
     }
@@ -186,7 +186,7 @@ struct UpdateBanner: View {
     var body: some View {
         if Updates.shared.offers, case .available(let u) = Updates.shared.state {
             VStack(alignment: .leading, spacing: 0) {
-                Text(LF("nori %@ is available", u.version)).type(15, .semibold)
+                Text(LF("Auralyx %@ is available", u.version)).type(15, .semibold)
                 if !u.notes.isEmpty {
                     SwiftUI.Group {
                         if open { ScrollView { Text(u.notes).type(13).frame(maxWidth: .infinity, alignment: .leading) }.frame(maxHeight: 280).fixedSize(horizontal: false, vertical: true) } else { Text(u.notes).type(13).lineLimit(3) }
