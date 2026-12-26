@@ -78,7 +78,7 @@
     <string name="error_http_unavailable">El servidor no está disponible temporalmente (HTTP %1$d).</string>
     <string name="error_no_route">La red no pudo llegar al servidor.</string>
     <string name="error_storage">No se pudo acceder a la base de datos local.</string>
-    <string name="error_repairing">Se están reparando los datos de nori. Inténtalo en un momento.</string>
+    <string name="error_repairing">Se están reparando los datos de Auralyx. Inténtalo en un momento.</string>
     <string name="error_no_provider">El plugin de este perfil no está instalado aquí.</string>
     <string name="error_local_scan">No se pudo analizar la carpeta de música local.</string>
     <string name="error_request_failed">No se pudo completar la petición.</string>
@@ -133,5 +133,5 @@
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">Este teléfono</string>
     <string name="permission_run_command">ejecutar comandos de plugins de Auralyx</string>
-    <string name="permission_run_command_about">Permite a la app ejecutar los comandos que ofrecen tus plugins de nori.</string>
+    <string name="permission_run_command_about">Permite a la app ejecutar los comandos que ofrecen tus plugins de Auralyx.</string>
 </resources>
