@@ -1,8 +1,8 @@
 [Setup]
 AppId=dev.nori.desktop
-AppName=nori
+AppName=Auralyx
 AppVersion={#NoriVersion}
-AppPublisher=nori
+AppPublisher=Auralyx
 AppPublisherURL=https://github.com/norifm/nori
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -17,7 +17,7 @@ WizardStyle=modern
 Source: "{#Stage}\*"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{userprograms}\nori"; Filename: "{app}\nori-desktop.exe"; WorkingDir: "{app}"
+Name: "{userprograms}\Auralyx"; Filename: "{app}\nori-desktop.exe"; WorkingDir: "{app}"
 
 [Registry]
 ; Pairing codes and jam invitations (nori://…) open in nori, as a second launch that hands the link over.
