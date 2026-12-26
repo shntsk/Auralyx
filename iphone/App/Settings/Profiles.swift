@@ -425,7 +425,7 @@ struct UnopenedPage: View {
             }
         }
         guard let empties = p["empties"] as? String, !empties.isEmpty else { return move() }
-        Nori.shared.question = Question(title: LF("Remove %1$@?", empties), text: L("What nori keeps for it on this device goes with it."), yes: Say.remove, no: Say.cancel, destructive: true, accepted: move)
+        Nori.shared.question = Question(title: LF("Remove %1$@?", empties), text: L("What Auralyx keeps for it on this device goes with it."), yes: Say.remove, no: Say.cancel, destructive: true, accepted: move)
     }
 }
 
@@ -438,7 +438,7 @@ private struct Libraries: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if !folders.isEmpty {
-                Text(L("Libraries shown in nori. Tap one to hide it.")).type(13).foregroundStyle(look.soft)
+                Text(L("Libraries shown in Auralyx. Tap one to hide it.")).type(13).foregroundStyle(look.soft)
                 Wrap { ForEach(folders.indices, id: \.self) { i in Chip(title: folders[i]["name"] as? String ?? "", on: folders[i]["on"] as? Bool ?? false) { Setting.set("musicFolders", folders[i]["tapped"] as? String ?? ""); read() } } }
             }
         }
@@ -500,7 +500,7 @@ extension ProfileMoves {
     /// Removes a saved profile, asked first.
     static func forget(_ profile: Profile) {
         let dir = dataDirectory.path, id = profile.id, synced = SyncState.read().synced.contains(id)
-        Nori.shared.question = Question(title: LF("Remove %1$@?", profile.called), text: synced ? Say.syncRemoveEverywhere : L("What nori keeps for it on this device goes with it."), yes: Say.remove, no: Say.cancel, destructive: true) {
+        Nori.shared.question = Question(title: LF("Remove %1$@?", profile.called), text: synced ? Say.syncRemoveEverywhere : L("What Auralyx keeps for it on this device goes with it."), yes: Say.remove, no: Say.cancel, destructive: true) {
             switch nori_ios_remove_server(dir, id) {
             case 1: Nori.shared.reopen()
             case -1: Nori.shared.say(Say.profilesUnsaved)
