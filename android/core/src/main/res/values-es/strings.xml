@@ -93,7 +93,7 @@
     <string name="error_playlist_changed">Esta playlist cambió. Vuelve a abrirla e inténtalo de nuevo.</string>
     <string name="error_library_unconfirmed">El dispositivo con los archivos no confirmó el cambio.</string>
     <string name="error_no_filters">ese preset no tenía filtros</string>
-    <string name="car_root">nori</string>
+    <string name="car_root">Auralyx</string>
     <string name="car_recently_played">Escuchado recientemente</string>
     <string name="car_recently_added">Añadido recientemente</string>
     <string name="car_most_played">Lo más escuchado</string>
@@ -124,14 +124,14 @@
     <string name="car_repeat_off">Sin repetir</string>
     <string name="car_repeat_all">Repetir todo</string>
     <string name="car_repeat_one">Repetir una</string>
-    <string name="car_signed_out">Inicia sesión en tu servidor en nori en el teléfono</string>
-    <string name="car_open_nori">Abrir nori</string>
+    <string name="car_signed_out">Inicia sesión en tu servidor en Auralyx en el teléfono</string>
+    <string name="car_open_nori">Abrir Auralyx</string>
     <string name="car_unreachable">Sin conexión con tu servidor</string>
     <string name="updated_channel">Actualizaciones de la app</string>
     <string name="updated_title">Actualizado a %1$s</string>
     <string name="updated_text">Toca para abrir</string>
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">Este teléfono</string>
-    <string name="permission_run_command">ejecutar comandos de plugins de nori</string>
+    <string name="permission_run_command">ejecutar comandos de plugins de Auralyx</string>
     <string name="permission_run_command_about">Permite a la app ejecutar los comandos que ofrecen tus plugins de nori.</string>
 </resources>
