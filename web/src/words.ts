@@ -112,7 +112,7 @@ export const W = localized({
   signIn: "Sign In",
   signingIn: "Signing In",
   signInFailed: (error: unknown) => `${t("Couldn’t sign in.")} ${serverProblem(error, true) ?? t("Try again.")}`,
-  startupFailed: "Couldn’t start nori. Reload the page to try again.",
+  startupFailed: "Couldn’t start Auralyx. Reload the page to try again.",
   /** Why the profile in use did not open: its data unreadable, or what was said. */
   unopened: (error: unknown) => {
     const e = failure(error);
@@ -1042,7 +1042,7 @@ export const W = localized({
   syncRemoveNote: "It keeps your sign-ins. If it’s lost, change your passwords.",
   /** With an auth key, which a lost device could still get in with. */
   syncRemoveNoteAuthKey: "It keeps your sign-ins. If it’s lost, change the auth key, then your passwords.",
-  syncRemoveFailed: "Couldn’t unpair. Check your connection and update nori.",
+  syncRemoveFailed: "Couldn’t unpair. Check your connection and update Auralyx.",
   syncSeen: (lastMs: number, online: boolean, now: number) => {
     if (online) return t("Online");
     const m = Math.floor(Math.max(0, now - lastMs) / 60000);
@@ -1086,7 +1086,7 @@ export const W = localized({
     Version: "Update Auralyx to use this sync server.",
     WrongSecret: "Couldn’t save the encrypted copy.",
     Unavailable: "The sync server is down.",
-    Invalid: "Sync failed. Restart nori.",
+    Invalid: "Sync failed. Restart Auralyx.",
     AuthKey: "Check the sync server’s auth key.",
   } as Record<string, string>,
   /** What happened in the group, by the core's `SyncEvent`. */
