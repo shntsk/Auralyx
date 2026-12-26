@@ -162,6 +162,12 @@ class Checks(unittest.TestCase):
         self.assertCountEqual(left_out, [path for path in dirs
                                          if not {"nori-web", "nori-web-codecs", "nori-web-letters", "nori-web-rhythm"} & affected([path + "src/lib.rs"], dirs, users)])
 
+    def test_translation_catalogs_build_android_and_web(self):
+        expected = {"rust", "clippy", "desktop", "android", "web"}
+        for path in ["i18n/en.json", "i18n/es.json", "i18n/pl.json", "i18n/zh-Hans.json", "i18n/zh-Hant.json"]:
+            with self.subTest(path=path):
+                self.assertEqual(self.plan(path)[0], expected)
+
     def test_client_inputs_outside_cargo(self):
         for path in ["tools/test-avd.sh", "tools/emulator.sh"]:
             with self.subTest(path=path):
