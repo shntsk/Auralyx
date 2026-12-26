@@ -9,7 +9,7 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <application
         android:name=".NoriApp"
-        android:label="nori"
+        android:label="Auralyx"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
