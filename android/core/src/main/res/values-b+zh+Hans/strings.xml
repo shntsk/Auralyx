@@ -71,7 +71,7 @@
     <string name="error_http_unavailable">服务器暂时不可用（HTTP %1$d）。</string>
     <string name="error_no_route">网络无法连接服务器。</string>
     <string name="error_storage">无法访问本地数据库。</string>
-    <string name="error_repairing">正在修复 nori 的数据。请稍后重试。</string>
+    <string name="error_repairing">正在修复 Auralyx 的数据。请稍后重试。</string>
     <string name="error_no_provider">此档案的插件未在此安装。</string>
     <string name="error_local_scan">无法扫描本地音乐文件夹。</string>
     <string name="error_request_failed">无法完成请求。</string>
@@ -86,7 +86,7 @@
     <string name="error_playlist_changed">歌单已更改。请重新打开歌单后再试。</string>
     <string name="error_library_unconfirmed">存有文件的设备未确认此更改。</string>
     <string name="error_no_filters">该预设中没有滤波器</string>
-    <string name="car_root">nori</string>
+    <string name="car_root">Auralyx</string>
     <string name="car_recently_played">最近播放</string>
     <string name="car_recently_added">最近添加</string>
     <string name="car_most_played">最常播放</string>
@@ -116,14 +116,14 @@
     <string name="car_repeat_off">循环关闭</string>
     <string name="car_repeat_all">全部循环</string>
     <string name="car_repeat_one">单曲循环</string>
-    <string name="car_signed_out">请在手机上的 nori 中登录你的服务器</string>
-    <string name="car_open_nori">打开 nori</string>
+    <string name="car_signed_out">请在手机上的 Auralyx 中登录你的服务器</string>
+    <string name="car_open_nori">打开 Auralyx</string>
     <string name="car_unreachable">无法连接你的服务器</string>
     <string name="updated_channel">应用更新</string>
     <string name="updated_title">已更新到 %1$s</string>
     <string name="updated_text">轻点打开</string>
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">此手机</string>
-    <string name="permission_run_command">运行 nori 插件命令</string>
-    <string name="permission_run_command_about">允许应用运行你的 nori 插件提供的命令。</string>
+    <string name="permission_run_command">运行 Auralyx 插件命令</string>
+    <string name="permission_run_command_about">允许应用运行你的 Auralyx 插件提供的命令。</string>
 </resources>
