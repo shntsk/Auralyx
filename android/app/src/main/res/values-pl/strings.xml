@@ -230,7 +230,7 @@
     <string name="settings_update">Aktualizuj</string>
     <string name="settings_updates">Aktualizacje</string>
     <string name="settings_update_check_now">Sprawdź aktualizacje</string>
-    <string name="settings_hint_updates">Nowsza wersja nori z wydań na GitHubie</string>
+    <string name="settings_hint_updates">Nowsza wersja Auralyx z wydań na GitHubie</string>
     <string name="settings_update_auto">Sprawdzaj automatycznie</string>
     <string name="settings_update_auto_detail">Najwyżej raz dziennie, z GitHuba</string>
     <string name="settings_update_beta">Aktualizacje beta</string>
@@ -239,7 +239,7 @@
     <string name="settings_taste_model">Zapisuj historię słuchania</string>
     <string name="settings_queue_offer">Proponuj kolejkę z innych urządzeń</string>
     <string name="settings_update_imports">Synchronizuj zaimportowane playlisty</string>
-    <string name="settings_hint_update_imports">Raz dziennie, gdy nori jest otwarte</string>
+    <string name="settings_hint_update_imports">Raz dziennie, gdy Auralyx jest otwarte</string>
     <string name="settings_lookups">Wyszukuj informacje online</string>
     <string name="settings_section_streaming">Streaming</string>
     <string name="settings_section_buffering">Buforowanie</string>
@@ -353,7 +353,7 @@
     <string name="profile_icon_think">Myśli</string>
     <string name="profile_in_use">W użyciu</string>
     <string name="remove_profile_title">Usunąć %1$s?</string>
-    <string name="remove_profile_text">Dane, które nori dla niego trzyma na tym urządzeniu, też znikną.</string>
+    <string name="remove_profile_text">Dane, które Auralyx dla niego trzyma na tym urządzeniu, też znikną.</string>
     <string name="profiles_unsaved">Nie udało się zapisać profili.</string>
     <string name="settings_music_folder_detail">Biblioteki widoczne w nori. Dotknij, aby ukryć.</string>
     <string name="settings_alt_bitrate">Limit bitrate na drugim adresie</string>
@@ -470,7 +470,7 @@
     <string name="analysis_offer_charging">Najlepiej podczas ładowania</string>
     <string name="analysis_offer_yes">Analizuj</string>
     <string name="analysis_offer_no">Nie teraz</string>
-    <string name="onboard_in_nori">W nori</string>
+    <string name="onboard_in_nori">W Auralyx</string>
     <string name="onboard_on">Na %1$s</string>
     <string name="onboard_choice_failed">Nie udało się zapisać miejsca działania korektora.</string>
     <string name="onboard_reading">Odczytywanie korektora z %1$s…</string>
@@ -479,15 +479,15 @@
     <string name="onboard_keep">Zachowaj oba</string>
     <string name="onboard_active">%1$s stosuje swój korektor.</string>
     <string name="onboard_flat">Korektor %1$s jest płaski.</string>
-    <string name="onboard_read_only">Korektor nori jest wyłączony dla tego wyjścia. %1$s jest tylko do odczytu.</string>
+    <string name="onboard_read_only">Korektor Auralyx jest wyłączony dla tego wyjścia. %1$s jest tylko do odczytu.</string>
     <string name="onboard_show_bands">Pokaż pasma</string>
     <string name="onboard_hide_bands">Ukryj pasma</string>
     <string name="onboard_preamp">Wstępne wzmocnienie %1$s</string>
     <string name="onboard_slot">Aktywny slot %1$s</string>
-    <string name="onboard_copy">Kopiuj do nori</string>
+    <string name="onboard_copy">Kopiuj do Auralyx</string>
     <string name="onboard_copy_hint">Zastąpi pasma i wyłączy korektor w nori. %1$s nadal będzie stosować swoją krzywą.</string>
-    <string name="onboard_copy_range">nori nie może skopiować tej krzywej: wartość wykracza poza zakres.</string>
-    <string name="onboard_fit">Dopasuj krzywą nori do %1$s</string>
+    <string name="onboard_copy_range">Auralyx nie może skopiować tej krzywej: wartość wykracza poza zakres.</string>
+    <string name="onboard_fit">Dopasuj krzywą Auralyx do %1$s</string>
     <string name="onboard_fit_hint">Zobacz, co może zagrać. Zachowa swój korektor do chwili zapisu.</string>
     <string name="onboard_preview">Jeszcze nie zapisano · Błąd RMS %1$.2f dB</string>
     <string name="onboard_save">Zapisz na %1$s</string>
