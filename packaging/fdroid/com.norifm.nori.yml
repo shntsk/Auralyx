@@ -1,4 +1,4 @@
-# nori's recipe for F-Droid. The one to submit to https://gitlab.com/fdroid/fdroiddata, as
+# Auralyx's recipe for F-Droid. The one to submit to https://gitlab.com/fdroid/fdroiddata, as
 # metadata/com.norifm.nori.yml, comes from this file with a release's version and commit filled in:
 #   python3 tools/fdroid.py --recipe v1.4.0 > com.norifm.nori.yml
 # 1.4.0 is the first release with this app id. Once the recipe is merged there, F-Droid's bot
@@ -19,7 +19,7 @@ IssueTracker: https://github.com/norifm/nori/issues
 Changelog: https://github.com/norifm/nori/blob/HEAD/CHANGELOG.md
 Donate: https://support.norifm.com
 
-AutoName: nori
+AutoName: Auralyx
 
 RepoType: git
 Repo: https://github.com/norifm/nori.git
