@@ -66,10 +66,10 @@ modules:
       - cargo build --offline --locked --profile dist -p nori-desktop -p nori-cli
       - install -Dm755 target/dist/nori-desktop /app/bin/nori-desktop
       - install -Dm755 target/dist/nori-cli /app/bin/nori-cli
-      - install -Dm644 packaging/linux/com.norifm.nori.desktop /app/share/applications/com.norifm.nori.desktop
-      - install -Dm644 packaging/linux/com.norifm.nori.metainfo.xml /app/share/metainfo/com.norifm.nori.metainfo.xml
-      - install -Dm644 packaging/linux/com.norifm.nori.png /app/share/icons/hicolor/512x512/apps/com.norifm.nori.png
-      - install -Dm644 LICENSE /app/share/licenses/com.norifm.nori/LICENSE
+      - install -Dm644 packaging/linux/com.auralyx.music.desktop /app/share/applications/com.auralyx.music.desktop
+      - install -Dm644 packaging/linux/com.auralyx.music.metainfo.xml /app/share/metainfo/com.auralyx.music.metainfo.xml
+      - install -Dm644 packaging/linux/com.auralyx.music.png /app/share/icons/hicolor/512x512/apps/com.auralyx.music.png
+      - install -Dm644 LICENSE /app/share/licenses/com.auralyx.music/LICENSE
     sources:
       - type: git
         url: https://github.com/shntsk/Auralyx.git

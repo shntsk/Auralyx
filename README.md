@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/shntsk/Auralyx/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/norifm/nori?style=flat-square&label=release&color=b64d1d"></a>
+  <a href="https://github.com/shntsk/Auralyx/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/shntsk/Auralyx?style=flat-square&label=release&color=b64d1d"></a>
   <img alt="Android · Android TV · iPhone · Windows · macOS · Linux · terminal" src="https://img.shields.io/badge/Android%20%C2%B7%20Android%20TV%20%C2%B7%20iPhone%20%C2%B7%20Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20terminal-555?style=flat-square">
   <a href="LICENSE"><img alt="AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-555?style=flat-square"></a>
 </p>

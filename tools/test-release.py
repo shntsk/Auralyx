@@ -510,7 +510,7 @@ class FlatpakPackaging(unittest.TestCase):
             )
             metainfo = root / "com.auralyx.music.metainfo.xml"
             metainfo.write_text(
-                '<component>\n  <screenshots><screenshot><image>https://raw.githubusercontent.com/norifm/nori/v1.0.0/docs/screenshots/desktop-now-playing.png</image></screenshot></screenshots>\n'
+                '<component>\n  <screenshots><screenshot><image>https://raw.githubusercontent.com/shntsk/Auralyx/v1.0.0/docs/screenshots/desktop-now-playing.png</image></screenshot></screenshots>\n'
                 '  <releases>\n    <release version="1.0.0" date="2026-01-01" />\n  </releases>\n</component>\n'
             )
             manifest = root / "com.auralyx.music.yml"

@@ -3,7 +3,7 @@
 
   tools/flatpak.py --generate-sources       write packaging/flatpak/cargo-sources.json from Cargo.lock
   tools/flatpak.py --check-sources          fail if cargo-sources.json is out of sync with Cargo.lock
-  tools/flatpak.py --sync-metainfo          update <releases> in com.norifm.nori.metainfo.xml from CHANGELOG.md
+  tools/flatpak.py --sync-metainfo          update <releases> in com.auralyx.music.metainfo.xml from CHANGELOG.md
   tools/flatpak.py --check-metainfo         fail if metainfo.xml <releases> differs from CHANGELOG.md
   tools/flatpak.py --release-tag v1.2.2    set the source and screenshot tags before merging
   tools/flatpak.py --stamp v1.2.2 <commit>  point the manifest and screenshot URLs at a release tag
@@ -312,7 +312,7 @@ def stamp_release(manifest: Path, metainfo: Path, tag: str, commit: str | None =
     manifest.write_text(text, encoding="utf-8")
     meta = metainfo.read_text(encoding="utf-8")
     meta = re.sub(
-        r"(https://raw\.githubusercontent\.com/norifm/nori/)[^/]+(/docs/screenshots/)",
+        r"(https://raw\.githubusercontent\.com/shntsk/Auralyx/)[^/]+(/docs/screenshots/)",
         rf"\g<1>{tag}\g<2>",
         meta,
     )
