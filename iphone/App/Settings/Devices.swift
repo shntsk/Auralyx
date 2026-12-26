@@ -381,7 +381,7 @@ struct Scanner: View {
             Color.black.ignoresSafeArea()
             if allowed == true { CameraView(found: found).ignoresSafeArea() } else if allowed == false {
                 VStack(spacing: 14) {
-                    Text(L("nori needs the camera to scan a code. You can type or paste it instead.")).type(16).multilineTextAlignment(.center)
+                    Text(L("Auralyx needs the camera to scan a code. You can type or paste it instead.")).type(16).multilineTextAlignment(.center)
                     Pill(title: L("Open Settings")) { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) }
                 }
                 .foregroundStyle(.white).padding(32).frame(maxWidth: .infinity, maxHeight: .infinity)
