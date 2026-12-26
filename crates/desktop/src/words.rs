@@ -240,7 +240,7 @@ pub fn backup_failed(f: &nori_host::desktop::BackupFailure) -> String {
         F::Backup(E::NoPassword) => tr("Set a password for the backup").into(),
         F::Backup(E::WrongPassword) => tr("Could not unlock the backup. Check the password and file.").into(),
         F::Backup(E::NotABackup) => tr("That isn't a Auralyx backup").into(),
-        F::Backup(E::Newer) => tr("Made by a newer nori: update to restore it").into(),
+        F::Backup(E::Newer) => tr("Made by a newer Auralyx: update to restore it").into(),
         F::Backup(E::Damaged) => tr("The backup is damaged").into(),
         F::Backup(E::Database) => tr("The settings couldn't be read or saved").into(),
         F::ReadFile(_) => tr("Could not read the backup file. Check that it exists and you can open it.").into(),
