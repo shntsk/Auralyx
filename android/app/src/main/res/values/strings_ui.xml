@@ -405,7 +405,7 @@
     <string name="provider_sign_in_page">Sign in to %1$s</string>
     <string name="provider_paste_instead">Paste cookies</string>
     <string name="provider_code_button">Sign in with a code</string>
-    <string name="provider_code_how">Open the page in a browser where you’re signed in to %1$s, check the code, and allow nori.</string>
+    <string name="provider_code_how">Open the page in a browser where you’re signed in to %1$s, check the code, and allow Auralyx.</string>
     <string name="provider_code_asking">Getting a code…</string>
     <string name="sign_in_open_browser">Open in browser</string>
     <string name="sign_in_browser_failed">Couldn’t open the browser. Copy the link to open it yourself.</string>
@@ -437,8 +437,8 @@
     <string name="provider_refused">%1$s didn’t accept these cookies. Sign in again in a private window and copy them anew.</string>
     <string name="provider_unreachable">Couldn’t reach %1$s. Nothing changed.</string>
     <string name="profile_waits_install">This profile plays from %1$s, a plugin that isn’t installed.</string>
-    <string name="profile_waits_update">This profile plays from %1$s, a plugin being updated for this version of nori.</string>
-    <string name="profile_waits_update_by_user">This profile plays from %1$s, a plugin with an update for this version of nori.</string>
+    <string name="profile_waits_update">This profile plays from %1$s, a plugin being updated for this version of Auralyx.</string>
+    <string name="profile_waits_update_by_user">This profile plays from %1$s, a plugin with an update for this version of Auralyx.</string>
     <string name="profile_waits_turn_on">This profile plays from %1$s, a plugin that’s off.</string>
     <string name="profile_waits_plugins_on">This profile plays from %1$s, a plugin, and plugins are off.</string>
     <string name="profile_waits_no_plugins">This profile plays from %1$s, a plugin, which can’t run here.</string>
@@ -1250,7 +1250,7 @@
     <string name="plugins_source">Source</string>
     <string name="plugins_from_file">Installed from a file</string>
     <string name="plugins_refused_unreadable">This file isn’t a Auralyx plugin.</string>
-    <string name="plugins_refused_api">This plugin is made for another version of nori.</string>
+    <string name="plugins_refused_api">This plugin is made for another version of Auralyx.</string>
     <string name="plugins_refused_needs">This plugin needs what this Auralyx lacks: %1$s.</string>
     <string name="plugins_refused_id">This plugin’s id isn’t valid.</string>
     <string name="plugins_refused_key">This plugin changes a setting Auralyx doesn’t have: %1$s.</string>
@@ -1275,7 +1275,7 @@
     <string name="sync_remove_title">Unpair %1$s?</string>
     <string name="sync_remove_note">It keeps your sign-ins. If it’s lost, change your passwords.</string>
     <string name="sync_remove_note_auth_key">It keeps your sign-ins. If it’s lost, change the auth key, then your passwords.</string>
-    <string name="sync_remove_failed">Couldn’t unpair. Check your connection and update nori.</string>
+    <string name="sync_remove_failed">Couldn’t unpair. Check your connection and update Auralyx.</string>
     <string name="sync_reset_confirm">Unpair</string>
     <string name="sync_online">Online</string>
     <string name="sync_seen_now">Seen just now</string>
@@ -1308,7 +1308,7 @@
     <string name="sync_refused_version">Update Auralyx to use this sync server.</string>
     <string name="sync_refused_secret">Couldn’t save the encrypted copy.</string>
     <string name="sync_refused_unavailable">The sync server is down.</string>
-    <string name="sync_refused_invalid">Sync failed. Restart nori.</string>
+    <string name="sync_refused_invalid">Sync failed. Restart Auralyx.</string>
     <string name="sync_refused_auth_key">Check the sync server’s auth key.</string>
     <!-- What happened in the group, as the app's notice. -->
     <string name="sync_new_device">New device paired: %1$s</string>
