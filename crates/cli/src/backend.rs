@@ -32,7 +32,7 @@ pub use nori_core::transport::block_on;
 
 /// Everything that wakes the event loop.
 pub enum Msg {
-    /// The terminal is gone: nori closes.
+    /// The terminal is gone: Auralyx closes.
     HungUp,
     /// Sync changed the saved profiles, which the settings now keep.
     ProfilesSynced(nori_core::sync::ProfilesSynced),
@@ -98,7 +98,7 @@ pub enum Msg {
     DownloadAsk(nori_core::transfers::DownloadAsk),
     /// The share sheet's link, or None when none was made.
     Shared(Option<String>),
-    /// Where a nori link given to the app leads.
+    /// Where a Auralyx link given to the app leads.
     SharedAt(nori_core::share::SharedAt),
     /// What syncing the imported playlist did.
     Synced(nori_core::Playlist, Result<nori_core::imported::ImportUpdated, String>),
@@ -220,7 +220,7 @@ impl Msg {
             Msg::AnalysisOffer(o) => format!("analysis offer {o:?}"),
             Msg::DownloadAsk(a) => format!("download ask {a:?}"),
             Msg::Shared(link) => format!("shared: {}", link.is_some()),
-            Msg::SharedAt(at) => format!("a nori link leads {}", if matches!(at, nori_core::share::SharedAt::Here { .. }) { "here" } else { "elsewhere" }),
+            Msg::SharedAt(at) => format!("a Auralyx link leads {}", if matches!(at, nori_core::share::SharedAt::Here { .. }) { "here" } else { "elsewhere" }),
             Msg::Starred => "star marks".into(),
             Msg::Synced(..) => "playlist synced".into(),
             Msg::Imported => "imported playlists synced".into(),
@@ -675,7 +675,7 @@ fn worded(s: Said) -> Option<Msg> {
         // No computer says its network is metered.
         Said::DownloadMobile(_) => return None,
         Said::Update(found) => match found {
-            UpdateFound::Newer { version, page } => note(tr("nori {version} is out: {page}").replace("{version}", &version).replace("{page}", &page), false),
+            UpdateFound::Newer { version, page } => note(tr("Auralyx {version} is out: {page}").replace("{version}", &version).replace("{page}", &page), false),
             UpdateFound::Latest(latest) => note(crate::text::android_form(tr("You have the latest version (%1$s)"), &latest), false),
             UpdateFound::Failed(e) => note(crate::text::update_failed(&e), true),
         },
