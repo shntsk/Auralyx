@@ -31,8 +31,8 @@ pub(crate) fn message(template: &str, values: &[(&str, String)]) -> String {
 /// Why the terminal ends as it starts, without a data folder to run on.
 pub fn no_folder(e: &FolderError) -> String {
     match e {
-        FolderError::Running(Client::Terminal) => tr("nori is already running in another terminal").into(),
-        FolderError::Running(Client::Desktop) => tr("nori is already running in the desktop app").into(),
+        FolderError::Running(Client::Terminal) => tr("Auralyx is already running in another terminal").into(),
+        FolderError::Running(Client::Desktop) => tr("Auralyx is already running in the desktop app").into(),
         FolderError::Io(e) => format!("nori: {e}"),
     }
 }
@@ -205,7 +205,7 @@ pub fn cert_wrong(e: crate::app::CertWrong) -> &'static str {
         crate::app::CertWrong::Refused(CertError::ReadIdentity) => tr("Could not read the saved client certificate. Import it again."),
         crate::app::CertWrong::Refused(CertError::Password) => tr("The password doesn't open this certificate."),
         crate::app::CertWrong::Refused(CertError::NotPkcs12) => tr("This isn't a .p12 certificate with its key."),
-        crate::app::CertWrong::Refused(CertError::Unsupported) => tr("This certificate is encrypted in a way nori doesn't read."),
+        crate::app::CertWrong::Refused(CertError::Unsupported) => tr("This certificate is encrypted in a way Auralyx doesn't read."),
     }
 }
 pub fn proxy_keys() -> &'static str {
@@ -228,7 +228,7 @@ pub fn provider_sign_in(name: &str) -> String {
     tr("Sign in to {name}").replace("{name}", name)
 }
 
-/// What a row offering nori's own `kind` says under its name; a plugin's says nothing there.
+/// What a row offering Auralyx's own `kind` says under its name; a plugin's says nothing there.
 pub fn provider_about(kind: &ServerKind) -> Option<&'static str> {
     match kind {
         ServerKind::Subsonic => Some(tr("Navidrome and other servers")),
@@ -238,7 +238,7 @@ pub fn provider_about(kind: &ServerKind) -> Option<&'static str> {
 }
 #[cfg(test)]
 pub fn welcome_title() -> &'static str {
-    tr("Welcome to nori")
+    tr("Welcome to Auralyx")
 }
 pub fn welcome_keys() -> &'static str {
     tr("↑ ↓ choose · enter pick · c continue · r restore · d pair · q quit")
@@ -336,7 +336,7 @@ pub fn profile_waits(name: &str, wait: nori_core::providers::ProfileWait) -> Str
     match wait {
         W::Install => tr("This profile plays from {name}, a plugin that isn’t installed.").replace("{name}", name),
         W::Update => tr("This profile plays from {name}, a plugin being updated for this version of nori.").replace("{name}", name),
-        W::UpdateByUser => tr("This profile plays from {name}, a plugin with an update for this version of nori in Settings › Plugins.").replace("{name}", name),
+        W::UpdateByUser => tr("This profile plays from {name}, a plugin with an update for this version of Auralyx in Settings › Plugins.").replace("{name}", name),
         W::TurnOn => tr("This profile plays from {name}, a plugin that’s off.").replace("{name}", name),
         W::PluginsOn => tr("This profile plays from {name}, a plugin, and plugins are off.").replace("{name}", name),
         W::NoPlugins => tr("This profile plays from {name}, a plugin, which can’t run here.").replace("{name}", name),
@@ -365,8 +365,8 @@ pub const MUSICBRAINZ: &str = "MusicBrainz";
 /// Why safe mode keeps a plugin from running.
 pub fn plugin_stopped(stopped: nori_plugins::Stopped) -> &'static str {
     match stopped {
-        nori_plugins::Stopped::Crashed => tr("Off: nori stopped while it ran"),
-        nori_plugins::Stopped::ThisStart => tr("Off until nori starts again"),
+        nori_plugins::Stopped::Crashed => tr("Off: Auralyx stopped while it ran"),
+        nori_plugins::Stopped::ThisStart => tr("Off until Auralyx starts again"),
     }
 }
 pub fn looking() -> &'static str {
@@ -465,10 +465,10 @@ pub fn licence_line() -> &'static str {
 
 // The Support page.
 pub fn support_title() -> &'static str {
-    tr("Support nori")
+    tr("Support Auralyx")
 }
 pub fn support_line() -> &'static str {
-    tr("nori is and always will be free.")
+    tr("Auralyx is and always will be free.")
 }
 pub fn support_amount() -> &'static str {
     tr("Amount")
@@ -553,7 +553,7 @@ pub fn backup_failed(f: &nori_host::desktop::BackupFailure) -> String {
     match f {
         F::Backup(E::NoPassword) => tr("Set a password for the backup").into(),
         F::Backup(E::WrongPassword) => tr("Could not unlock the backup. Check the password and file.").into(),
-        F::Backup(E::NotABackup) => tr("That isn't a nori backup").into(),
+        F::Backup(E::NotABackup) => tr("That isn't a Auralyx backup").into(),
         F::Backup(E::Newer) => tr("Made by a newer nori: update to restore it").into(),
         F::Backup(E::Damaged) => tr("The backup is damaged").into(),
         F::Backup(E::Database) => tr("The settings couldn't be read or saved").into(),
@@ -581,7 +581,7 @@ pub fn restored(r: &nori_core::backup::Restored) -> String {
 
 pub const REPO_HINT: &str = "user/repo or https://…/index.json";
 pub fn trust_repo() -> &'static str {
-    tr("This repo isn't nori's. Its plugins can do what their pages say; add it only if you trust it.")
+    tr("This repo isn't Auralyx's. Its plugins can do what their pages say; add it only if you trust it.")
 }
 
 /// A question's keys: enter does `yes`.
@@ -605,7 +605,7 @@ pub fn remove() -> &'static str {
 pub fn picture_error(e: nori_covers::PictureError) -> &'static str {
     match e {
         nori_covers::PictureError::TooLarge => tr("That picture is too large"),
-        nori_covers::PictureError::Unreadable => tr("nori can't read that picture"),
+        nori_covers::PictureError::Unreadable => tr("Auralyx can't read that picture"),
         nori_covers::PictureError::NotKept => tr("The picture couldn't be saved"),
     }
 }
@@ -710,12 +710,12 @@ pub fn share_downloads() -> &'static str {
 }
 
 pub fn share_in_nori() -> &'static str {
-    tr("Open in nori")
+    tr("Open in Auralyx")
 }
 
 /// The share sheet's keys, and the link's once made.
 pub fn share_keys() -> &'static str {
-    tr("← → how long · d downloads · n in nori · ⏎ makes the link")
+    tr("← → how long · d downloads · n in Auralyx · ⏎ makes the link")
 }
 
 pub fn share_link_keys() -> &'static str {
@@ -726,7 +726,7 @@ pub fn share_failed() -> &'static str {
     tr("The server made no link")
 }
 
-/// A nori link opened to what this library does not hold.
+/// A Auralyx link opened to what this library does not hold.
 pub fn shared_elsewhere(name: &str) -> String {
     tr("“{name}” isn’t in this library").replace("{name}", name)
 }
@@ -760,14 +760,14 @@ pub fn info_line(name: &str, l: &nori_plugins::InfoLine) -> String {
 pub fn from_repo(url: &str, repos: &[nori_plugins::Repo]) -> String {
     match nori_plugins::repo_called(url.into(), repos.to_vec()) {
         Some(name) => tr("From {name}, which keeps it up to date.").replace("{name}", &name.to_string()),
-        None => tr("From nori's own repo, which keeps it up to date.").into(),
+        None => tr("From Auralyx's own repo, which keeps it up to date.").into(),
     }
 }
 pub fn installed_on() -> &'static str {
     tr("It turns on once installed.")
 }
 
-/// What a plugin is, from the extension points it fills and whether it overrides nori's values.
+/// What a plugin is, from the extension points it fills and whether it overrides Auralyx's values.
 pub fn plugin_is(points: &[String], overrides: bool) -> String {
     let mut is: Vec<&str> = Vec::new();
     for p in points {
@@ -796,8 +796,8 @@ pub fn plugin_is(points: &[String], overrides: bool) -> String {
     said
 }
 
-/// What a plugin may reach and do: the hosts it sends to, nori's values it changes, the session, what
-/// wakes it or nori for it, and the room it takes.
+/// What a plugin may reach and do: the hosts it sends to, Auralyx's values it changes, the session, what
+/// wakes it or Auralyx for it, and the room it takes.
 pub fn plugin_reach(c: &nori_plugins::PluginCard) -> String {
     plugin_may(c).join(" ")
 }
@@ -850,7 +850,7 @@ pub fn plugin_may(c: &nori_plugins::PluginCard) -> Vec<String> {
         said.push(tr("Wakes at each lyric line while music plays.").into());
     }
     if c.wakes.contains(&WakeEvent::BluetoothConnected) || c.wakes.contains(&WakeEvent::Boot) {
-        said.push(tr("Starts nori while it is closed (on a phone).").into());
+        said.push(tr("Starts Auralyx while it is closed (on a phone).").into());
     }
     if !c.commands.is_empty() {
         said.push(tr("Lets other apps run: {value}.").replace("{value}", &(c.commands.join(", ")).to_string()));
@@ -864,9 +864,9 @@ pub fn plugin_may(c: &nori_plugins::PluginCard) -> Vec<String> {
     said
 }
 
-/// A repo as the core calls it; nori's own by name.
+/// A repo as the core calls it; Auralyx's own by name.
 pub fn repo_name(r: &nori_plugins::Repo) -> String {
-    r.name.clone().unwrap_or_else(|| tr("nori's own").into())
+    r.name.clone().unwrap_or_else(|| tr("Auralyx's own").into())
 }
 
 /// Why a repo couldn't be read or added.
@@ -880,7 +880,7 @@ pub fn repo_problem(p: nori_plugins::RepoProblem) -> &'static str {
         P::RateLimited => tr("The repository is busy. Try again later."),
         P::Server => tr("The repository server returned an error. Try again later."),
         P::Http => tr("The repository refused the request."),
-        P::NotARepo => tr("Invalid nori repository index. Check the address."),
+        P::NotARepo => tr("Invalid Auralyx repository index. Check the address."),
     }
 }
 
@@ -894,8 +894,8 @@ pub fn plugin_refused(r: &nori_plugins::Refusal) -> String {
     use nori_plugins::Refusal;
     match r {
         Refusal::Unreadable(_) => tr("Could not read the plugin package. Get a fresh copy and try again.").into(),
-        Refusal::Api(v) => tr("This plugin requires API version {v}. Check for a compatible version of nori or the plugin.").replace("{v}", &v.to_string()),
-        Refusal::Needs(what) => tr("This plugin requires features unavailable in this version of nori ({value}).").replace("{value}", &what.join(", ")),
+        Refusal::Api(v) => tr("This plugin requires API version {v}. Check for a compatible version of Auralyx or the plugin.").replace("{v}", &v.to_string()),
+        Refusal::Needs(what) => tr("This plugin requires features unavailable in this version of Auralyx ({value}).").replace("{value}", &what.join(", ")),
         Refusal::Id => tr("The plugin ID is invalid.").into(),
         Refusal::UnknownKey(key) => tr("The plugin uses an unknown setting ({key}).").replace("{key}", &key.to_string()),
         Refusal::Signature => tr("Could not verify the plugin's signature.").into(),
@@ -910,7 +910,7 @@ pub fn unsigned() -> &'static str {
 /// What repairing the app's damaged data did, said from the start until the user closes it.
 pub fn repaired(repair: &nori_core::db::repair::Repair) -> String {
     use nori_core::db::repair::UserData;
-    let done = tr(if repair.saved { "nori found its data damaged and repaired it." } else { "nori can't save its data on this device; changes last until it closes." });
+    let done = tr(if repair.saved { "Auralyx found its data damaged and repaired it." } else { "Auralyx can't save its data on this device; changes last until it closes." });
     if repair.lost.is_empty() {
         return done.into();
     }
@@ -935,12 +935,12 @@ pub fn repaired(repair: &nori_core::db::repair::Repair) -> String {
     tr("{done} Some of it was lost: {lost}.").replace("{done}", done).replace("{lost}", &lost.join(", "))
 }
 
-/// Why plugins are off at this start: the `names` of those nori stopped in, or none for a start that
+/// Why plugins are off at this start: the `names` of those Auralyx stopped in, or none for a start that
 /// didn't finish.
 pub fn plugins_safe(safe: &nori_plugins::SafeStart, names: &[String]) -> String {
     match safe {
-        nori_plugins::SafeStart::Crashed { .. } => tr("nori stopped while {value} was running. It's off now.").replace("{value}", &names.join(", ")),
-        nori_plugins::SafeStart::AllOff => tr("nori didn't finish starting last time. Plugins are off until it starts again.").into(),
+        nori_plugins::SafeStart::Crashed { .. } => tr("Auralyx stopped while {value} was running. It's off now.").replace("{value}", &names.join(", ")),
+        nori_plugins::SafeStart::AllOff => tr("Auralyx didn't finish starting last time. Plugins are off until it starts again.").into(),
     }
 }
 
@@ -1072,20 +1072,20 @@ pub fn scrobbler_field(profile: String, form: Box<nori_core::scrobblers::Scrobbl
     crate::app::Overlay::Input { title, text: String::new(), secret, target: crate::app::Target::ScrobblerField { profile, form, step } }
 }
 
-/// The page to allow nori on for a `kind` account, then Done runs `cmd`, which signs in.
+/// The page to allow Auralyx on for a `kind` account, then Done runs `cmd`, which signs in.
 pub fn scrobbler_allow(kind: nori_core::settings::ScrobblerKind, page: &str, cmd: Box<crate::app::Cmd>) -> crate::app::Overlay {
-    let lines = vec![tr("Allow nori on {value} in your browser, then press enter.").replace("{value}", scrobbler(kind))];
+    let lines = vec![tr("Allow Auralyx on {value} in your browser, then press enter.").replace("{value}", scrobbler(kind))];
     crate::app::Overlay::Confirm { scroll: 0, title: tr("Sign in on {value}").replace("{value}", scrobbler(kind)), lines, yes: tr("Done").into(), cmd, link: Some(page.into()), other: None }
 }
 
-/// Why a scrobbling service gave no page to allow nori on.
+/// Why a scrobbling service gave no page to allow Auralyx on.
 pub fn scrobbler_refused(e: &NetError) -> &'static str {
     match e {
         NetError::Transport { kind: FailureKind::Timeout, .. } => tr("The scrobbling service did not answer in time. Try again."),
         NetError::Transport { .. } => tr("Could not reach the scrobbling service. Check your connection."),
         NetError::Api { code: 4, .. } | NetError::Http { status: 401 | 403 } => tr("The service refused the sign-in. Check your token or account credentials."),
         NetError::Api { code: 10 | 13, .. } => tr("Check your Last.fm API key and shared secret."),
-        NetError::Api { code: 14, .. } => tr("Allow nori on Last.fm before finishing sign-in."),
+        NetError::Api { code: 14, .. } => tr("Allow Auralyx on Last.fm before finishing sign-in."),
         NetError::Api { code: 15, .. } => tr("Your Last.fm approval expired. Start sign-in again."),
         NetError::Api { code: 29, .. } | NetError::Http { status: 429 } => tr("Too many sign-in attempts. Try again later."),
         NetError::Parse { .. } => tr("The service sent an unexpected sign-in response. Check the service address."),
@@ -2017,7 +2017,7 @@ pub fn create_playlist() -> &'static str {
     tr("Create playlist")
 }
 
-/// A playlist made: "Created nori discover".
+/// A playlist made: "Created Auralyx discover".
 pub fn created(name: &str) -> String {
     tr("Created {name}").replace("{name}", name)
 }
@@ -2519,7 +2519,7 @@ pub fn jam_failed(e: &nori_core::remote::JamError, hosting: bool) -> String {
     let help = match e {
         JamError::NoSyncServer => return tr("To start a Jam, turn on “Use a sync server”.").into(),
         JamError::InvalidInvite => return tr("Not a Jam invite").into(),
-        JamError::BrowserLan => tr("Use the nori app on the host’s local network.").into(),
+        JamError::BrowserLan => tr("Use the Auralyx app on the host’s local network.").into(),
         JamError::Local { reason } => tr("{value}. Check your local network and try again.").replace("{value}", reason.trim_end_matches('.')),
         JamError::Request { error } => match error {
             NetError::Transport { kind: FailureKind::Timeout, .. } => tr("The request timed out. Check the connection and try again.").into(),
@@ -2581,9 +2581,9 @@ pub fn jam_left() -> &'static str {
     tr("You left the Jam")
 }
 
-/// The offer to report the crash nori was started again after, with the key that opens the report.
+/// The offer to report the crash Auralyx was started again after, with the key that opens the report.
 pub fn crash_offer() -> &'static str {
-    tr("nori closed unexpectedly (B: report it)")
+    tr("Auralyx closed unexpectedly (B: report it)")
 }
 
 /// What to say about a device's AutoEQ curve, with the key that answers it.
@@ -2810,7 +2810,7 @@ pub fn sync_address() -> &'static str {
 }
 
 pub fn server_nori() -> &'static str {
-    tr("nori’s server")
+    tr("Auralyx’s server")
 }
 
 pub fn server_nori_detail() -> &'static str {
@@ -3017,9 +3017,9 @@ fn named_count(template: &str, name: &str, n: u32) -> String {
 pub fn pairing_refused(reason: &nori_core::sync::PairingRefused, showing: bool) -> String {
     use nori_core::sync::PairingRefused as R;
     match reason {
-        R::NotACode => tr("This isn’t a nori pairing code.").into(),
-        R::Newer => tr("Update nori to pair.").into(),
-        R::Older => tr("Update nori on the other device.").into(),
+        R::NotACode => tr("This isn’t a Auralyx pairing code.").into(),
+        R::Newer => tr("Update Auralyx to pair.").into(),
+        R::Older => tr("Update Auralyx on the other device.").into(),
         R::Expired if showing => tr("This code expired.").into(),
         R::Expired => tr("This code expired. Make a new one.").into(),
         R::AlreadyPaired => tr("Already paired.").into(),
@@ -3045,7 +3045,7 @@ pub fn sync_refused(r: nori_core::sync::Refusal) -> String {
     match r {
         R::Limit => tr("The sync server is busy."),
         R::DailyWall => tr("The sync server reached its daily limit."),
-        R::Version => tr("Update nori to use this sync server."),
+        R::Version => tr("Update Auralyx to use this sync server."),
         R::WrongSecret => tr("Couldn’t save the encrypted copy."),
         R::Unavailable => tr("The sync server is down."),
         R::Invalid => tr("Sync failed. Restart nori."),
@@ -3098,8 +3098,8 @@ pub fn sync_event(e: &nori_core::sync::SyncEvent) -> String {
         E::NewDevice { name } => tr("New device paired: %1$s").replace("%1$s", name),
         E::DeviceLeft { name } => tr("%1$s stopped syncing with this computer.").replace("%1$s", name),
         E::Unpaired { name } => tr("%1$s unpaired this computer.").replace("%1$s", name),
-        E::UpdateThis => tr("Update nori to keep syncing.").into(),
-        E::UpdateOther { name } => tr("Update nori on %1$s to keep syncing.").replace("%1$s", name),
+        E::UpdateThis => tr("Update Auralyx to keep syncing.").into(),
+        E::UpdateOther { name } => tr("Update Auralyx on %1$s to keep syncing.").replace("%1$s", name),
         E::Refused { reason } => sync_refused(*reason),
         E::Conflict { profile, kept, other, .. } => format!("{} (O: {})", tr("“%1$s” was changed on %2$s and %3$s. Kept %3$s’s.").replace("%3$s", kept).replace("%2$s", other).replace("%1$s", profile), tr("Use the other").to_lowercase()),
         E::RemovedWhileChanged { profile, removed, changed, .. } => format!("{} (O: {})", tr("“%1$s” was removed on %2$s while %3$s changed it.").replace("%3$s", changed).replace("%2$s", removed).replace("%1$s", profile), tr("Restore").to_lowercase()),
@@ -3206,7 +3206,7 @@ mod tests {
             (S::Offline { retry_ms: in_min(5) }, "Offline"),
             (S::Refused { refused: R::Limit, retry_ms: in_min(1) }, "The sync server is busy. Trying again at 14:01."),
             (S::Refused { refused: R::DailyWall, retry_ms: in_min(11 * 60 + 12) }, "The sync server reached its daily limit. Trying again at 01:12."),
-            (S::Stopped { refused: R::Version }, "Update nori to use this sync server."),
+            (S::Stopped { refused: R::Version }, "Update Auralyx to use this sync server."),
             (S::Resting, "Paused in the background"),
         ] {
             assert_eq!(sync_state(state, CET), words, "{state:?}");
