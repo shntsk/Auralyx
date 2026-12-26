@@ -318,7 +318,7 @@ fn print_songs(songs: &[Song]) {
 
 pub fn main(argv: Vec<String>) {
     let (a, root, _held) = args(argv);
-    let db = a.data.join("nori.db").to_string_lossy().into_owned();
+    let db = a.data.join("Auralyx.db").to_string_lossy().into_owned();
     let core = Core::new(db.clone(), "cli".into(), root.app.clone()).unwrap_or_else(|e| panic!("the database: {e}"));
     let http = Http::new();
     let kinds = root.plugins().kinds.clone();
