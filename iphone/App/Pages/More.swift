@@ -567,8 +567,8 @@ struct AboutRows: View {
 
     var body: some View {
         let build = "\(AboutRows.model) · iOS \(UIDevice.current.systemVersion)"
-        if first { Group(title: "nori") {
-            GroupRow("nori \(AboutRows.version)", detail: build, value: L("Copy")) { UIPasteboard.general.string = AboutRows.header + "\n" + AboutRows.hood.map { "\($0.name): \($0.words)" }.joined(separator: "\n"); Haptics.tap() }
+        if first { Group(title: "Auralyx") {
+            GroupRow("Auralyx \(AboutRows.version)", detail: build, value: L("Copy")) { UIPasteboard.general.string = AboutRows.header + "\n" + AboutRows.hood.map { "\($0.name): \($0.words)" }.joined(separator: "\n"); Haptics.tap() }
             if let ends = SignatureNotice.expiry() { GroupRow(L("Signed until"), value: ends.formatted(date: .abbreviated, time: .shortened)) }
             GroupRow(L("Report a problem"), detail: L("Shares the app's log of the last day, what is playing and the settings you changed, to attach to an issue")) {
                 Task {
@@ -608,7 +608,7 @@ struct AboutRows: View {
     }
     static var platform: String { "iOS \(UIDevice.current.systemVersion), Apple \(model)" }
     /// What a report starts with, and Copy takes.
-    static var header: String { "nori \(version)\n\(platform)\n\(TimeZone.current.identifier), \(Say.lang)" }
+    static var header: String { "Auralyx \(version)\n\(platform)\n\(TimeZone.current.identifier), \(Say.lang)" }
 
     /// The iPhone's model as Apple names it to apps, "iPhone17,2".
     private static let model: String = {
