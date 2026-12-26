@@ -45,10 +45,10 @@
     <string name="add">Add</string>
     <string name="copy_it">Copy</string>
     <string name="report_problem">Report a problem</string>
-    <string name="crash_closed">nori closed unexpectedly</string>
+    <string name="crash_closed">Auralyx closed unexpectedly</string>
     <string name="crash_report">Report</string>
-    <string name="support_title">Support nori</string>
-    <string name="support_line">nori is and always will be free.</string>
+    <string name="support_title">Support Auralyx</string>
+    <string name="support_line">Auralyx is and always will be free.</string>
     <string name="support_amount">Amount</string>
     <string name="support_other">Other</string>
     <string name="support_every_month">Every month</string>
@@ -361,11 +361,11 @@
     <string name="profile_kind_local">Local files</string>
     <string name="profile_kind_local_no_user">On this device</string>
     <string name="profile_kind_local_elsewhere">On another device</string>
-    <string name="profile_waiting_for_files">These files are on another device. Open nori there.</string>
+    <string name="profile_waiting_for_files">These files are on another device. Open Auralyx there.</string>
     <string name="profile_kind_group">Group</string>
     <string name="provider_choose">Choose a provider</string>
     <!-- The first run: the welcome, where the music is, then the questions once it connects (nori-settings setup.rs). -->
-    <string name="welcome_title">Welcome to nori</string>
+    <string name="welcome_title">Welcome to Auralyx</string>
     <string name="welcome_where">Where\'s your music?</string>
     <string name="welcome_sign_in">Sign in</string>
     <string name="welcome_connect">Connect</string>
@@ -497,7 +497,7 @@
     <string name="cert_read_identity">Could not read the saved client certificate. Import it again.</string>
     <string name="cert_password">The password doesn’t open this certificate.</string>
     <string name="cert_not_pkcs12">This isn’t a .p12 certificate with its key.</string>
-    <string name="cert_unsupported">This certificate is encrypted in a way nori doesn’t read.</string>
+    <string name="cert_unsupported">This certificate is encrypted in a way Auralyx doesn’t read.</string>
     <string name="scrobbling">Scrobbling</string>
     <string name="new_group">New group</string>
     <string name="new_group_about">Several profiles as one library</string>
@@ -512,7 +512,7 @@
     <string name="remove_picture">Remove picture</string>
     <string name="profile_icon_own">Your picture</string>
     <string name="picture_too_large">That picture is too large</string>
-    <string name="picture_unreadable">nori can\'t read that picture</string>
+    <string name="picture_unreadable">Auralyx can\'t read that picture</string>
     <string name="picture_not_kept">The picture couldn\'t be saved</string>
     <string name="group_empty">No profiles yet</string>
     <string name="scrobbling_hint">Plays go to each one that’s on, whatever this profile plays from</string>
@@ -531,7 +531,7 @@
     <string name="lastfm_help">Get an API key</string>
     <string name="listenbrainz_help">Get your token</string>
     <string name="scrobbler_continue">Continue on %1$s</string>
-    <string name="scrobbler_allow">Allow nori on %1$s, then come back and tap Done.</string>
+    <string name="scrobbler_allow">Allow Auralyx on %1$s, then come back and tap Done.</string>
     <string name="lastfm_api_key">API key</string>
     <string name="lastfm_secret">Shared secret</string>
     <string name="scrobbler_password_hint">Signs in once; only the session is kept</string>
@@ -545,7 +545,7 @@
     <string name="automix">AutoMix</string>
     <string name="interface_title">Interface</string>
     <string name="open_source">Open source</string>
-    <string name="free_software">nori is free software</string>
+    <string name="free_software">Auralyx is free software</string>
     <string name="licence_line">AGPL-3.0 license \u0020· \u0020Copyright (c) 2026 norifm</string>
     <string name="licences">Licenses</string>
     <string name="licences_detail">The libraries, fonts and data this app is made of, and their terms</string>
@@ -554,9 +554,9 @@
     <string name="no_licence_text">No license text to reproduce.</string>
     <string name="licence_unreadable">The license text could not be read.</string>
 
-    <!-- Said once after nori repaired its damaged data at start (crates/db repair.rs). -->
-    <string name="repair_done">nori found its data damaged and repaired it.</string>
-    <string name="repair_unsaved">nori can\'t save its data on this device; changes last until it closes.</string>
+    <!-- Said once after Auralyx repaired its damaged data at start (crates/db repair.rs). -->
+    <string name="repair_done">Auralyx found its data damaged and repaired it.</string>
+    <string name="repair_unsaved">Auralyx can\'t save its data on this device; changes last until it closes.</string>
     <string name="repair_lost">%1$s Some of it was lost: %2$s.</string>
     <string name="repair_lost_settings">settings</string>
     <string name="repair_lost_sound_profiles">sound profiles</string>
@@ -659,7 +659,7 @@
     <string name="sleep_end_of_track">Sleep · end of track</string>
     <string name="sleep_minutes">Sleep · %1$d min</string>
     <string name="seek_minutes_played">%1$d min</string>
-    <string name="widget_idle">nori</string>
+    <string name="widget_idle">Auralyx</string>
     <!-- The home-screen widgets: their names and lines in the widget picker. -->
     <string name="widget_player">Player</string>
     <string name="widget_player_about">What’s playing, with its controls. Resize it for a bigger cover.</string>
@@ -721,7 +721,7 @@
     <string name="share_year">A year</string>
     <string name="share_downloads">Allow downloads</string>
     <string name="share_link_button">Share link</string>
-    <string name="share_in_nori">Open in nori</string>
+    <string name="share_in_nori">Open in Auralyx</string>
     <string name="shared_elsewhere">“%1$s” isn’t in this library</string>
     <string name="shared_in_browser">“%1$s” isn’t in this library. Opened in the browser.</string>
 
@@ -847,7 +847,7 @@
     </plurals>
 
     <!-- About: what this build is made of. -->
-    <string name="about_title">nori %1$s</string>
+    <string name="about_title">Auralyx %1$s</string>
     <string name="about_build">%1$s %2$s \u0020· \u0020%3$s \u0020· \u0020Android %4$s (API %5$d)</string>
     <string name="about_debug">debug</string>
     <string name="about_release">release</string>
@@ -987,18 +987,18 @@
     <string name="update_version">Version %1$s</string>
     <string name="update_checking">Checking…</string>
     <string name="update_latest">You have the latest version (%1$s)</string>
-    <string name="update_available">nori %1$s is available (%2$s)</string>
-    <string name="update_available_elsewhere">nori %1$s is available. This build does not update itself: install the release from its page.</string>
-    <string name="update_no_apk">nori %1$s is out, but has no download for this phone</string>
+    <string name="update_available">Auralyx %1$s is available (%2$s)</string>
+    <string name="update_available_elsewhere">Auralyx %1$s is available. This build does not update itself: install the release from its page.</string>
+    <string name="update_no_apk">Auralyx %1$s is out, but has no download for this phone</string>
     <string name="update_check_failed">Could not check: %1$s</string>
     <string name="update_downloading">Downloading %1$s of %2$s</string>
     <string name="update_installing">Installing…</string>
-    <string name="update_needs_permission">Allow nori to install apps, then come back to finish</string>
+    <string name="update_needs_permission">Allow Auralyx to install apps, then come back to finish</string>
     <string name="update_failed_download">The download stopped: %1$s</string>
     <string name="update_failed_size">The download came to %1$s, not %2$s</string>
-    <string name="update_failed_not_nori">The downloaded file is not a newer nori</string>
+    <string name="update_failed_not_nori">The downloaded file is not a newer Auralyx</string>
     <string name="update_failed_install">Android did not install the update</string>
-    <string name="update_failed_signature">This copy of nori is signed differently from the release, so Android cannot update it in place. Install the release from its page after uninstalling this one.</string>
+    <string name="update_failed_signature">This copy of Auralyx is signed differently from the release, so Android cannot update it in place. Install the release from its page after uninstalling this one.</string>
     <string name="update_failed_storage">There is not enough space on the phone for the update</string>
     <string name="update_failed_incompatible">The update does not run on this phone</string>
     <string name="update_failed_blocked">Android blocked the update</string>
@@ -1009,10 +1009,10 @@
     <string name="update_allow">Allow</string>
     <string name="update_cancel">Cancel</string>
     <string name="update_later">Later</string>
-    <string name="update_banner_title">nori %1$s is available</string>
+    <string name="update_banner_title">Auralyx %1$s is available</string>
     <string name="update_whats_new">What\'s new</string>
     <!-- The first time the app is opened after it updated itself: the release's notes. -->
-    <string name="update_changelog_title">New in nori %1$s</string>
+    <string name="update_changelog_title">New in Auralyx %1$s</string>
     <string name="update_changelog_done">OK</string>
     <!-- The devices sheet: where the music plays, and the account's other devices. -->
     <string name="devices_title">Playing on</string>
@@ -1026,7 +1026,7 @@
     <string name="devices_output">Audio output</string>
     <string name="devices_nearby">Nearby</string>
     <string name="devices_idle">Idle</string>
-    <!-- Under a device a plugin casts to: nori's audio streams there, or the device plays the songs itself. -->
+    <!-- Under a device a plugin casts to: Auralyx's audio streams there, or the device plays the songs itself. -->
     <string name="devices_casting">Casting</string>
     <string name="devices_via">Through %1$s</string>
     <string name="devices_cast_target">Playing there</string>
@@ -1049,7 +1049,7 @@
     <string name="jam_no_one">No one yet</string>
     <string name="jam_invite_button">Invite</string>
     <string name="jam_invite_title">Invite to your Jam</string>
-    <string name="jam_invite">Scan with nori or open the link</string>
+    <string name="jam_invite">Scan with Auralyx or open the link</string>
     <string name="jam_home_only">Works only on your home network (%1$s)</string>
     <string name="jam_copy_link">Copy link</string>
     <string name="jam_link_copied">Link copied</string>
@@ -1074,7 +1074,7 @@
     <string name="jam_failed">Could not start the Jam.</string>
     <string name="jam_no_sync_server">To start a Jam, turn on “Use a sync server”.</string>
     <string name="jam_invalid_invite">That’s not a Jam invite.</string>
-    <string name="jam_native_required">Open this Jam in the nori app</string>
+    <string name="jam_native_required">Open this Jam in the Auralyx app</string>
     <string name="plugin_menu_unavailable">The plugin is unavailable.</string>
     <string name="plugin_menu_failed">The plugin could not complete the action.</string>
     <string name="jam_join_failed">Couldn’t join the Jam</string>
@@ -1182,15 +1182,15 @@
     <string name="plugins_update">Update</string>
     <string name="plugins_up_to_date">Installed</string>
     <string name="plugins_repos">Repos</string>
-    <string name="plugins_repo_official">nori</string>
+    <string name="plugins_repo_official">Auralyx</string>
     <string name="plugins_repo_unreachable">No connection</string>
     <string name="plugins_repo_not_found">Not found</string>
-    <string name="plugins_repo_not_a_repo">Not a nori repo</string>
+    <string name="plugins_repo_not_a_repo">Not a Auralyx repo</string>
     <string name="plugins_add_repo">Add repo</string>
     <string name="plugins_repo_url">Repo address</string>
     <string name="plugins_repo_hint">user/repo or https://…/index.json</string>
     <string name="plugins_repo_looking">Looking…</string>
-    <string name="plugins_repo_warning">This repo isn’t nori’s. Its plugins can do what their pages say. Add it only if you trust it.</string>
+    <string name="plugins_repo_warning">This repo isn’t Auralyx’s. Its plugins can do what their pages say. Add it only if you trust it.</string>
     <string name="plugins_may">What it may do</string>
     <string name="plugins_not_set">Not set</string>
     <string name="plugins_may_reach">Reach %1$s</string>
@@ -1227,8 +1227,8 @@
     <string name="plugins_may_subsonic">Use your server\'s API as you</string>
     <string name="plugins_may_schedule">Wake now and then, never while music plays with the screen off</string>
     <string name="plugins_may_lyric_wakes">Wake the phone at each lyric line while music plays</string>
-    <string name="plugins_may_start_at_boot">Start nori when the phone starts</string>
-    <string name="plugins_may_start_on_bluetooth">Start nori when a Bluetooth device connects</string>
+    <string name="plugins_may_start_at_boot">Start Auralyx when the phone starts</string>
+    <string name="plugins_may_start_on_bluetooth">Start Auralyx when a Bluetooth device connects</string>
     <string name="plugins_may_commands">Let other apps run: %1$s</string>
     <string name="plugins_may_cache">Keep up to %1$s of cache</string>
     <string name="plugins_may_download">Download %1$s of files, on Wi-Fi</string>
@@ -1249,19 +1249,19 @@
     <string name="plugins_keep_version">Keep this version</string>
     <string name="plugins_source">Source</string>
     <string name="plugins_from_file">Installed from a file</string>
-    <string name="plugins_refused_unreadable">This file isn’t a nori plugin.</string>
+    <string name="plugins_refused_unreadable">This file isn’t a Auralyx plugin.</string>
     <string name="plugins_refused_api">This plugin is made for another version of nori.</string>
-    <string name="plugins_refused_needs">This plugin needs what this nori lacks: %1$s.</string>
+    <string name="plugins_refused_needs">This plugin needs what this Auralyx lacks: %1$s.</string>
     <string name="plugins_refused_id">This plugin’s id isn’t valid.</string>
-    <string name="plugins_refused_key">This plugin changes a setting nori doesn’t have: %1$s.</string>
+    <string name="plugins_refused_key">This plugin changes a setting Auralyx doesn’t have: %1$s.</string>
     <string name="plugins_refused_other">Couldn’t install it. Nothing changed.</string>
     <string name="plugins_refused_signature">Its signature doesn’t match its author’s key. Nothing changed.</string>
     <string name="plugins_refused_other_key">This version isn’t signed by the author it was installed from. Remove the plugin to install it.</string>
     <string name="plugins_unsigned">Unsigned</string>
-    <string name="plugins_safe_crashed">nori stopped while %1$s was running. It’s off now.</string>
-    <string name="plugins_safe_all_off">nori didn’t finish starting last time. Plugins are off until it starts again.</string>
-    <string name="plugins_stopped_crashed">Off: nori stopped while it ran</string>
-    <string name="plugins_stopped_this_start">Off until nori starts again</string>
+    <string name="plugins_safe_crashed">Auralyx stopped while %1$s was running. It’s off now.</string>
+    <string name="plugins_safe_all_off">Auralyx didn’t finish starting last time. Plugins are off until it starts again.</string>
+    <string name="plugins_stopped_crashed">Off: Auralyx stopped while it ran</string>
+    <string name="plugins_stopped_this_start">Off until Auralyx starts again</string>
     <string name="plugins_restart">Restart</string>
     <!-- Your devices and pairing (Settings > Library > Other devices > Your devices). -->
     <string name="sync_this_device">This device</string>
@@ -1282,7 +1282,7 @@
     <string name="sync_seen">Seen %1$s</string>
     <string name="sync_section_devices">Devices</string>
     <string name="sync_section_server">Sync server</string>
-    <string name="sync_server_nori">nori’s server</string>
+    <string name="sync_server_nori">Auralyx’s server</string>
     <string name="sync_server_nori_detail">End-to-end encrypted</string>
     <string name="sync_server_mine">Your own server</string>
     <string name="sync_server_fixed">Unpair to use another server</string>
@@ -1305,7 +1305,7 @@
     <string name="sync_retry">%1$s Trying again at %2$s.</string>
     <string name="sync_refused_limit">The sync server is busy.</string>
     <string name="sync_refused_daily">The sync server reached its daily limit.</string>
-    <string name="sync_refused_version">Update nori to use this sync server.</string>
+    <string name="sync_refused_version">Update Auralyx to use this sync server.</string>
     <string name="sync_refused_secret">Couldn’t save the encrypted copy.</string>
     <string name="sync_refused_unavailable">The sync server is down.</string>
     <string name="sync_refused_invalid">Sync failed. Restart nori.</string>
@@ -1314,8 +1314,8 @@
     <string name="sync_new_device">New device paired: %1$s</string>
     <string name="sync_device_left">%1$s stopped syncing with this device.</string>
     <string name="sync_unpaired">%1$s unpaired this device.</string>
-    <string name="sync_update_this">Update nori to keep syncing.</string>
-    <string name="sync_update_other">Update nori on %1$s to keep syncing.</string>
+    <string name="sync_update_this">Update Auralyx to keep syncing.</string>
+    <string name="sync_update_other">Update Auralyx on %1$s to keep syncing.</string>
     <string name="sync_conflict">“%1$s” was changed on %2$s and %3$s. Kept %3$s’s.</string>
     <string name="sync_removed_while_changed">“%1$s” was removed on %2$s while %3$s changed it.</string>
     <string name="sync_certificate_dropped">“%1$s” moved to another server. Choose its certificate again.</string>
@@ -1355,9 +1355,9 @@
     </plurals>
     <string name="sync_pair_action">Pair</string>
     <!-- Why pairing stopped. -->
-    <string name="sync_refused_not_a_code">This isn’t a nori pairing code.</string>
-    <string name="sync_refused_newer">Update nori to pair.</string>
-    <string name="sync_refused_older">Update nori on the other device.</string>
+    <string name="sync_refused_not_a_code">This isn’t a Auralyx pairing code.</string>
+    <string name="sync_refused_newer">Update Auralyx to pair.</string>
+    <string name="sync_refused_older">Update Auralyx on the other device.</string>
     <string name="sync_refused_expired">This code expired. Make a new one.</string>
     <string name="sync_refused_already">Already paired.</string>
     <string name="sync_refused_gone">This code no longer works.</string>
