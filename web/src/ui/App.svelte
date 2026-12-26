@@ -35,7 +35,7 @@
   import Shell from "./Shell.svelte";
   import Icon from "./Icon.svelte";
   import Welcome, { sourceWords } from "./Welcome.svelte";
-  import wordmark from "../../../docs/brand/nori-wordmark.svg?raw";
+  import wordmark from "../../../docs/brand/auralyx-wordmark.svg?raw";
 
   let entry = $state<"pair" | "jam" | "source">("pair");
   let phase = $state<"starting" | "login" | "elsewhere" | "in" | "inviteError" | "shared">("starting");
