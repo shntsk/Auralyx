@@ -92,7 +92,7 @@
     <string name="error_http_unavailable">Serwer jest chwilowo niedostępny (HTTP %1$d).</string>
     <string name="error_no_route">Sieć nie może dotrzeć do serwera.</string>
     <string name="error_storage">Brak dostępu do lokalnej bazy danych.</string>
-    <string name="error_repairing">Dane nori są naprawiane. Spróbuj za chwilę.</string>
+    <string name="error_repairing">Dane Auralyx są naprawiane. Spróbuj za chwilę.</string>
     <string name="error_no_provider">Wtyczka tego profilu nie jest tu zainstalowana.</string>
     <string name="error_local_scan">Nie udało się przeskanować lokalnego folderu z muzyką.</string>
     <string name="error_request_failed">Nie udało się wykonać żądania.</string>
@@ -107,7 +107,7 @@
     <string name="error_playlist_changed">Playlista się zmieniła. Otwórz ją ponownie i spróbuj jeszcze raz.</string>
     <string name="error_library_unconfirmed">Urządzenie z plikami nie potwierdziło zmiany.</string>
     <string name="error_no_filters">ten preset nie miał filtrów</string>
-    <string name="car_root">nori</string>
+    <string name="car_root">Auralyx</string>
     <string name="car_recently_played">Ostatnio grane</string>
     <string name="car_recently_added">Ostatnio dodane</string>
     <string name="car_most_played">Najczęściej grane</string>
@@ -140,14 +140,14 @@
     <string name="car_repeat_off">Bez powtarzania</string>
     <string name="car_repeat_all">Powtarzaj wszystko</string>
     <string name="car_repeat_one">Powtarzaj utwór</string>
-    <string name="car_signed_out">Zaloguj się do serwera w nori na telefonie</string>
-    <string name="car_open_nori">Otwórz nori</string>
+    <string name="car_signed_out">Zaloguj się do serwera w Auralyx na telefonie</string>
+    <string name="car_open_nori">Otwórz Auralyx</string>
     <string name="car_unreachable">Brak połączenia z serwerem</string>
     <string name="updated_channel">Aktualizacje aplikacji</string>
     <string name="updated_title">Zaktualizowano do %1$s</string>
     <string name="updated_text">Dotknij, by otworzyć</string>
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">Ten telefon</string>
-    <string name="permission_run_command">uruchamianie poleceń wtyczek nori</string>
+    <string name="permission_run_command">uruchamianie poleceń wtyczek Auralyx</string>
     <string name="permission_run_command_about">Pozwala aplikacji uruchamiać polecenia oferowane przez wtyczki nori.</string>
 </resources>
