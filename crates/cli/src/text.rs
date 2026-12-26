@@ -335,7 +335,7 @@ pub fn profile_waits(name: &str, wait: nori_core::providers::ProfileWait) -> Str
     use nori_core::providers::ProfileWait as W;
     match wait {
         W::Install => tr("This profile plays from {name}, a plugin that isn’t installed.").replace("{name}", name),
-        W::Update => tr("This profile plays from {name}, a plugin being updated for this version of nori.").replace("{name}", name),
+        W::Update => tr("This profile plays from {name}, a plugin being updated for this version of Auralyx.").replace("{name}", name),
         W::UpdateByUser => tr("This profile plays from {name}, a plugin with an update for this version of Auralyx in Settings › Plugins.").replace("{name}", name),
         W::TurnOn => tr("This profile plays from {name}, a plugin that’s off.").replace("{name}", name),
         W::PluginsOn => tr("This profile plays from {name}, a plugin, and plugins are off.").replace("{name}", name),
@@ -2790,7 +2790,7 @@ pub fn unpair_note_auth_key() -> &'static str {
 }
 
 pub fn unpair_failed() -> &'static str {
-    tr("Couldn’t unpair. Check your connection and update nori.")
+    tr("Couldn’t unpair. Check your connection and update Auralyx.")
 }
 
 pub fn devices_section() -> &'static str {
@@ -3048,7 +3048,7 @@ pub fn sync_refused(r: nori_core::sync::Refusal) -> String {
         R::Version => tr("Update Auralyx to use this sync server."),
         R::WrongSecret => tr("Couldn’t save the encrypted copy."),
         R::Unavailable => tr("The sync server is down."),
-        R::Invalid => tr("Sync failed. Restart nori."),
+        R::Invalid => tr("Sync failed. Restart Auralyx."),
         R::AuthKey => tr("Check the sync server’s auth key."),
     }
     .into()
