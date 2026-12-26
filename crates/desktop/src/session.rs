@@ -117,7 +117,7 @@ pub enum Msg {
     PlaylistUnchanged(PlaylistChange),
     /// A note with a button, answered with [`nori_host::session::Handle::curve_answer`].
     Ask { text: String, action: String },
-    /// A newer nori is out: a note whose button opens its release `page`.
+    /// A newer Auralyx is out: a note whose button opens its release `page`.
     Update { version: String, page: String },
     /// Downloaded songs to offer an analysis: asked in a dialog, answered with
     /// [`nori_host::session::Handle::analyse_downloads`].
@@ -194,7 +194,7 @@ pub enum Msg {
     IdentityChosen(Result<(), String>),
     /// The share sheet's link, to copy; None when none was made.
     Shared(Option<String>),
-    /// Where a nori link nori was opened with leads (`Client::shared_at`).
+    /// Where a Auralyx link Auralyx was opened with leads (`Client::shared_at`).
     SharedAt(nori_core::share::SharedAt),
     Choices(u64, Result<Picker, nori_core::transport::NetError>),
     /// A queue another device or app left on the server, worth offering here, or none.
@@ -238,7 +238,7 @@ pub enum Msg {
     Restored(Result<Box<nori_core::backup::Restored>, nori_host::desktop::BackupFailure>),
     /// A later launch named this server on its command line.
     ServerGiven(nori_host::GivenServer),
-    /// nori was opened with this pairing code, jam invitation or link to a song, album or playlist: a
+    /// Auralyx was opened with this pairing code, jam invitation or link to a song, album or playlist: a
     /// link clicked outside it.
     LinkGiven(String),
     /// Sync changed the saved profiles, which the settings now keep.
