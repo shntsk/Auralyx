@@ -97,7 +97,7 @@
     <string name="error_http_unavailable">The server is temporarily unavailable (HTTP %1$d).</string>
     <string name="error_no_route">The network could not reach the server.</string>
     <string name="error_storage">Could not access the local database.</string>
-    <string name="error_repairing">nori’s data is being repaired. Try again in a moment.</string>
+    <string name="error_repairing">Auralyx’s data is being repaired. Try again in a moment.</string>
     <string name="error_no_provider">This profile’s plugin isn’t installed here.</string>
     <string name="error_local_scan">Could not scan the local music folder.</string>
     <string name="error_request_failed">The request could not be completed.</string>
@@ -114,7 +114,7 @@
     <string name="error_no_filters">that preset had no filters in it</string>
 
     <!-- The car's browse tree (Android Auto). -->
-    <string name="car_root">nori</string>
+    <string name="car_root">Auralyx</string>
     <string name="car_recently_played">Recently played</string>
     <string name="car_recently_added">Recently added</string>
     <string name="car_most_played">Most played</string>
@@ -147,8 +147,8 @@
     <string name="car_repeat_off">Repeat off</string>
     <string name="car_repeat_all">Repeat all</string>
     <string name="car_repeat_one">Repeat one</string>
-    <string name="car_signed_out">Sign in to your server in nori on your phone</string>
-    <string name="car_open_nori">Open nori</string>
+    <string name="car_signed_out">Sign in to your server in Auralyx on your phone</string>
+    <string name="car_open_nori">Open Auralyx</string>
     <string name="car_unreachable">Can’t reach your server</string>
 
     <!-- The app updated itself: the notification after the install. -->
@@ -158,7 +158,7 @@
     <!-- The name of the profile a jam guest is signed in with. -->
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">This phone</string>
-    <!-- The permission another app asks for to run a nori plugin's commands. -->
-    <string name="permission_run_command">run nori plugin commands</string>
-    <string name="permission_run_command_about">Lets the app run commands your nori plugins offer.</string>
+    <!-- The permission another app asks for to run a Auralyx plugin's commands. -->
+    <string name="permission_run_command">run Auralyx plugin commands</string>
+    <string name="permission_run_command_about">Lets the app run commands your Auralyx plugins offer.</string>
 </resources>
