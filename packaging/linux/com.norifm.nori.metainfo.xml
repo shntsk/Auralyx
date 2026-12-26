@@ -4,16 +4,16 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-or-later</project_license>
 
-  <name>nori</name>
+  <name>Auralyx</name>
   <summary>Music player for Navidrome, Subsonic, and local files</summary>
 
   <developer id="com.norifm">
-    <name>nori</name>
+    <name>Auralyx</name>
   </developer>
 
   <description>
     <p>
-      nori is a fast, battery-friendly music player for your Navidrome or Subsonic server, local music folders, and plugins such as YouTube Music and SoundCloud.
+      Auralyx is a fast, battery-friendly music player for your Navidrome or Subsonic server, local music folders, and plugins such as YouTube Music and SoundCloud.
     </p>
     <ul>
       <li>Gapless album playback, AutoMix beat-matched transitions, and silence skipping</li>
