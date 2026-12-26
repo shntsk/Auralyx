@@ -633,13 +633,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>d</string>
       <key>one</key>
-      <string>nori przestanie się otwierać za %d dzień</string>
+      <string>Auralyx przestanie się otwierać za %d dzień</string>
       <key>few</key>
-      <string>nori przestanie się otwierać za %d dni</string>
+      <string>Auralyx przestanie się otwierać za %d dni</string>
       <key>many</key>
-      <string>nori przestanie się otwierać za %d dni</string>
+      <string>Auralyx przestanie się otwierać za %d dni</string>
       <key>other</key>
-      <string>nori przestanie się otwierać za %d dnia</string>
+      <string>Auralyx przestanie się otwierać za %d dnia</string>
     </dict>
   </dict>
   <key>sleep_minutes</key>
