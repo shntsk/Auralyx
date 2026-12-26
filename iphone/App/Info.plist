@@ -7,11 +7,11 @@
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
 	<key>CFBundleLocalizations</key>
 	<array><string>en</string><string>es</string><string>pl</string><string>zh-Hans</string><string>zh-Hant</string></array>
-	<key>CFBundleDisplayName</key><string>nori</string>
+	<key>CFBundleDisplayName</key><string>Auralyx</string>
 	<key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-	<key>CFBundleName</key><string>nori</string>
+	<key>CFBundleName</key><string>Auralyx</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
@@ -32,10 +32,10 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key><true/>
 	<key>NSSupportsLiveActivities</key><true/>
 	<key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
-	<key>NSLocalNetworkUsageDescription</key><string>nori finds your other devices, jams and speakers on this network.</string>
+	<key>NSLocalNetworkUsageDescription</key><string>Auralyx finds your other devices, jams and speakers on this network.</string>
 	<key>NSBonjourServices</key>
 	<array><string>_nori._tcp</string><string>_nori-pair._tcp</string><string>_nori-jam._tcp</string><string>_googlecast._tcp</string></array>
-	<key>NSCameraUsageDescription</key><string>nori scans the code your other device or a friend’s jam shows.</string>
+	<key>NSCameraUsageDescription</key><string>Auralyx scans the code your other device or a friend’s jam shows.</string>
 	<key>UTImportedTypeDeclarations</key>
 	<array><dict>
 		<key>UTTypeIdentifier</key><string>fm.nori.plugin</string>
