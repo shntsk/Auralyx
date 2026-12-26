@@ -7,7 +7,7 @@
   // is in, it asks its questions over the app.
   // A host that only plays from a server has the welcome pick it (`NORI_SKIP_WELCOME`).
   // Pairing from the welcome brings another device's profiles: the one in use opens once sync brings it.
-  // A nori link to a song, album or playlist (`/share`) opens on its page where the open profile's library
+  // A Auralyx link to a song, album or playlist (`/share`) opens on its page where the open profile's library
   // has it; else on a page that offers the installed app and the public link it carries.
   import { ask, playerUp, boot, endWhenLeft, facts, lastCrash, onMovedAway, onPlayerUp, onRestart, onUnopened, takeOver } from "../rpc";
   import { folder, pick } from "../state/folder.svelte";
@@ -39,7 +39,7 @@
 
   let entry = $state<"pair" | "jam" | "source">("pair");
   let phase = $state<"starting" | "login" | "elsewhere" | "in" | "inviteError" | "shared">("starting");
-  /** What a nori link opened here names, when no library open here holds it: its name, the public link it
+  /** What a Auralyx link opened here names, when no library open here holds it: its name, the public link it
    * carries, the app's own link to it, and whether a profile is open (which then is said not to hold it). */
   let shared = $state.raw<{ name: string; public: string | null; app: string; signedIn: boolean } | null>(null);
   let failed = $state("");
@@ -84,7 +84,7 @@
   async function updated(): Promise<boolean> {
     if (!("serviceWorker" in navigator)) return false;
     // Refused for a certificate the browser was told to accept, or a proxy's sign-in page in its place:
-    // nori runs without it.
+    // Auralyx runs without it.
     const registering = navigator.serviceWorker
       .register("sw.js", { updateViaCache: "none" })
       .then((reg) => ((facts.serviceWorker = true), reg))
@@ -340,7 +340,7 @@
   }
 
   /** Nori link `link` opened, which the installed app takes as `app`: with its item in the open profile's
-   * library the player opens on its page (false); else the page that offers nori and the public link
+   * library the player opens on its page (false); else the page that offers Auralyx and the public link
    * shows in the player's place (true). */
   async function openShared(link: string, app: string, signedIn: boolean): Promise<boolean> {
     type At = { at: "here"; kind: string; id: string; source: string | null } | { at: "elsewhere"; name: string; public: string | null };
@@ -395,7 +395,7 @@
     // Before any page: a count's words take the language's plural rule, and what moves the core's timings.
     await Promise.all([refreshLanguage(), readMotion().catch(() => {})]);
     await repairAsked();
-    // Signed in here before, nori opens though its host does not answer, as on another network.
+    // Signed in here before, Auralyx opens though its host does not answer, as on another network.
     // An invitation needs to know the host's relay.
     const before = !invitation && (JSON.parse(await ask<string>("profiles")) as Profiles).saved.length > 0;
     const told = await Promise.race([configReady.then(() => true), ...(before ? [configLate] : [])]);
@@ -476,7 +476,7 @@
   }
 
   void start().catch((err) => {
-    console.error("Could not start nori", err);
+    console.error("Could not start Auralyx", err);
     failed = W.startupFailed;
   });
 </script>
