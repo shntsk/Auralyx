@@ -1203,13 +1203,13 @@ fn groups(p: &StoredPrefs, f: &Facts, kinds: &Kinds, plugged: &Plugged, page: Se
 fn about(updates: Vec<(String, Vec<Row>)>) -> Vec<(String, Vec<Row>)> {
     let f = words::about_facts(env!("CARGO_PKG_VERSION"), cfg!(debug_assertions), std::env::consts::OS, std::env::consts::ARCH);
     let fact = |title: &str, detail: &str, end: &str, name: &str| Row { kind: FACT, name: name.into(), title: title.into(), detail: detail.into(), button: end.into(), enabled: true, ..Default::default() };
-    let Auralyx = vec![fact(&f.title, &f.build, tr("Copy"), COPY_REPORT)];
+    let nori = vec![fact(&f.title, &f.build, tr("Copy"), COPY_REPORT)];
     let hood = f.parts.iter().map(|(what, line)| fact(what, line, "", "")).collect();
     let open = vec![
         fact(tr("Auralyx is free software"), words::licence_line(), "AGPL-3.0", ""),
         Row { kind: PAGE, name: LICENCES.into(), title: tr("Licenses").into(), detail: tr("The libraries, fonts and data this app is made of, and their terms").into(), enabled: true, ..Default::default() },
     ];
-    let mut groups = vec![("nori".to_string(), Auralyx)];
+    let mut groups = vec![("Auralyx".to_string(), nori)];
     groups.extend(updates);
     groups.extend([(tr("Under the hood").to_string(), hood), (tr("Open source").to_string(), open)]);
     groups
@@ -2894,8 +2894,8 @@ mod tests {
         assert_eq!(titles(&paired)[4..], ["Pair a device", "Unpair this device", "SYNC SERVER", "Use a sync server", "Your own server", "Auth key", words::server_fixed(), "Keep an encrypted copy"], "the devices meet there: no other is offered");
         assert_eq!(row(&paired, "Your own server").2, "https://sync.example");
         assert!(!row(&paired, "Keep an encrypted copy").3, "the switch says whether the group keeps one");
-        let Auralyx = devices_page(&on, SyncFacts { server: ServerDraft { fixed: true, ..Default::default() }, ..group.clone() });
-        assert_eq!(titles(&Auralyx)[7..], ["Use a sync server", "Auralyx’s server", words::server_fixed(), "Keep an encrypted copy"][..]);
+        let nori = devices_page(&on, SyncFacts { server: ServerDraft { fixed: true, ..Default::default() }, ..group.clone() });
+        assert_eq!(titles(&nori)[7..], ["Use a sync server", "Auralyx’s server", words::server_fixed(), "Keep an encrypted copy"][..]);
         let looking = SyncFacts { server: own, state: nori_core::sync::SyncState::Stopped { refused: nori_core::sync::Refusal::AuthKey }, ..Default::default() };
         assert_eq!(row(&devices_page(&on, looking), "Use a sync server").2, "Check the sync server’s auth key.", "in no group, the switch says what the key came to");
         let off = devices_page(&StoredPrefs { sync: false, ..Default::default() }, SyncFacts { state: nori_core::sync::SyncState::Idle, ..group });
