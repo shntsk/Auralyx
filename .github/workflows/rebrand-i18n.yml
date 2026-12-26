@@ -1,0 +1,46 @@
+name: Regenerate Auralyx translations
+
+on:
+  push:
+    branches:
+      - candidate/pt-br
+    paths:
+      - .github/workflows/rebrand-i18n.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: candidate/pt-br
+          persist-credentials: true
+
+      - name: Generate translations and platform resources
+        run: python3 tools/i18n.py generate
+
+      - name: Validate translations and generated files
+        run: python3 tools/i18n.py check
+
+      - name: Commit generated resources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android/app/src/main/res android/core/src/main/res \
+            crates/cli/src/i18n_gen.rs crates/desktop/src/i18n_gen.rs \
+            iphone/Resources web/src/i18n
+          if git diff --cached --quiet; then
+            echo "No generated changes"
+            exit 0
+          fi
+          git commit -m "chore(i18n): regenerate Auralyx resources"
+          git push origin HEAD:candidate/pt-br
+
+      - name: Run the full checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/shntsk/Auralyx/actions/workflows/checks.yml/dispatches -f ref=candidate/pt-br
