@@ -16,7 +16,7 @@ enum Network {
             let up = path.status == .satisfied
             DispatchQueue.main.async { Nori.shared.networkChanged(up: up) }
         }
-        monitor.start(queue: DispatchQueue(label: "nori.network", qos: .utility))
+        monitor.start(queue: DispatchQueue(label: "Auralyx.network", qos: .utility))
     }
 }
 
@@ -174,7 +174,7 @@ final class Services: NSObject, NetServiceBrowserDelegate, NetServiceDelegate {
     static let shared = SignatureNotice()
     /// Whole days left, from two on down; nil while there is longer, or no end (a simulator).
     private(set) var days: Int?
-    private var dismissed = UserDefaults.standard.double(forKey: "nori.signature.seen")
+    private var dismissed = UserDefaults.standard.double(forKey: "Auralyx.signature.seen")
     private var ends: Date?
 
     func check() {
@@ -187,7 +187,7 @@ final class Services: NSObject, NetServiceBrowserDelegate, NetServiceDelegate {
     func dismiss() {
         guard let ends, let days else { return }
         dismissed = ends.timeIntervalSince1970 + Double(days)
-        UserDefaults.standard.set(dismissed, forKey: "nori.signature.seen")
+        UserDefaults.standard.set(dismissed, forKey: "Auralyx.signature.seen")
         self.days = nil
     }
 
