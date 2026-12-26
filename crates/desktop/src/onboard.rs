@@ -57,7 +57,7 @@ fn named(template: &str, name: &str) -> String {
     template.replace("%1$s", name)
 }
 
-/// Why nori's curve doesn't fit device `name`.
+/// Why Auralyx's curve doesn't fit device `name`.
 fn limit(name: &str, l: EqLimit) -> String {
     let pair = |t: &str, min: f32, max: f32| named(t, name).replace("%2$s", &number(min)).replace("%3$s", &number(max));
     match l {
@@ -114,7 +114,7 @@ pub fn shown(ui: &AppWindow, view: &OnboardView, prefs: Option<&StoredPrefs>) {
     g.set_choice(view.choice);
     g.set_on_device(view.on_device);
     g.set_on_device_label(named(tr("On %1$s"), name).into());
-    g.set_fit_label(named(tr("Fit nori’s curve to %1$s"), name).into());
+    g.set_fit_label(named(tr("Fit Auralyx’s curve to %1$s"), name).into());
     g.set_save_label(named(tr("Save to %1$s"), name).into());
     g.set_load_label(named(tr("Load from %1$s"), name).into());
     let (state, offer) = match &view.read {
@@ -142,7 +142,7 @@ pub fn shown(ui: &AppWindow, view: &OnboardView, prefs: Option<&StoredPrefs>) {
     if status.is_empty() && both {
         status = named(tr("%1$s is also applying its own EQ, so you hear both."), name);
     } else if status.is_empty() && view.on_device && !writable {
-        status = named(tr("nori’s EQ is off for this output. %1$s is read-only."), name);
+        status = named(tr("Auralyx’s EQ is off for this output. %1$s is read-only."), name);
     }
     g.set_status(status.into());
     let held = preview.map_or(curve, |fit| &fit.curve);
