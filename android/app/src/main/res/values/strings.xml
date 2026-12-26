@@ -267,7 +267,7 @@
     <string name="settings_update">Update</string>
     <string name="settings_updates">Updates</string>
     <string name="settings_update_check_now">Check for updates</string>
-    <string name="settings_hint_updates">A newer version of nori from its GitHub releases</string>
+    <string name="settings_hint_updates">A newer version of Auralyx from its GitHub releases</string>
     <string name="settings_update_auto">Check automatically</string>
     <string name="settings_update_auto_detail">At most once a day, from GitHub</string>
     <string name="settings_update_beta">Beta updates</string>
@@ -276,7 +276,7 @@
     <string name="settings_taste_model">Keep listening history</string>
     <string name="settings_queue_offer">Continue from other devices</string>
     <string name="settings_update_imports">Sync imported playlists</string>
-    <string name="settings_hint_update_imports">Once a day, while nori is open</string>
+    <string name="settings_hint_update_imports">Once a day, while Auralyx is open</string>
     <string name="settings_lookups">Look things up online</string>
 
     <!-- Downloads and storage. -->
@@ -362,7 +362,7 @@
     <string name="settings_backup_favorites_warning">Settings were restored, but some favorites could not be saved.</string>
     <string name="settings_backup_no_password">Set a password for the backup.</string>
     <string name="settings_backup_wrong_password">The password could not unlock the backup. The backup header may be damaged.</string>
-    <string name="settings_backup_not_backup">That isn\'t a nori backup.</string>
+    <string name="settings_backup_not_backup">That isn\'t a Auralyx backup.</string>
     <string name="settings_backup_newer">Made by a newer nori: update to restore it.</string>
     <string name="settings_backup_damaged">The backup is damaged.</string>
     <string name="settings_backup_database_read">Could not read the settings for the backup.</string>
@@ -391,7 +391,7 @@
     <string name="profile_icon_think">Thinking</string>
     <string name="profile_in_use">In use</string>
     <string name="remove_profile_title">Remove %1$s?</string>
-    <string name="remove_profile_text">What nori keeps for it on this device goes with it.</string>
+    <string name="remove_profile_text">What Auralyx keeps for it on this device goes with it.</string>
     <string name="profiles_unsaved">Could not save the profiles.</string>
     <string name="settings_music_folder_detail">Libraries shown in nori. Tap one to hide it.</string>
     <string name="settings_alt_bitrate">Bitrate limit on the second address</string>
@@ -512,7 +512,7 @@
     <string name="analysis_offer_yes">Analyze</string>
     <string name="analysis_offer_no">Not now</string>
     <!-- A device's own equalizer, on the equalizer screen. -->
-    <string name="onboard_in_nori">In nori</string>
+    <string name="onboard_in_nori">In Auralyx</string>
     <string name="onboard_on">On %1$s</string>
     <string name="onboard_choice_failed">Could not remember where to run the EQ.</string>
     <string name="onboard_reading">Reading EQ from %1$s…</string>
@@ -521,15 +521,15 @@
     <string name="onboard_keep">Keep both</string>
     <string name="onboard_active">%1$s is applying its own EQ.</string>
     <string name="onboard_flat">%1$s has a flat EQ.</string>
-    <string name="onboard_read_only">nori’s EQ is off for this output. %1$s is read-only.</string>
+    <string name="onboard_read_only">Auralyx’s EQ is off for this output. %1$s is read-only.</string>
     <string name="onboard_show_bands">Show bands</string>
     <string name="onboard_hide_bands">Hide bands</string>
     <string name="onboard_preamp">Pre-amp %1$s</string>
     <string name="onboard_slot">Active slot %1$s</string>
-    <string name="onboard_copy">Copy into nori</string>
+    <string name="onboard_copy">Copy into Auralyx</string>
     <string name="onboard_copy_hint">Replaces your bands and turns off EQ in nori. %1$s keeps playing its curve.</string>
-    <string name="onboard_copy_range">nori can’t copy this curve: a value is outside its range.</string>
-    <string name="onboard_fit">Fit nori’s curve to %1$s</string>
+    <string name="onboard_copy_range">Auralyx can’t copy this curve: a value is outside its range.</string>
+    <string name="onboard_fit">Fit Auralyx’s curve to %1$s</string>
     <string name="onboard_fit_hint">Preview what it can play. It keeps its current EQ until you save.</string>
     <string name="onboard_preview">Not saved yet · RMS error %1$.2f dB</string>
     <string name="onboard_save">Save to %1$s</string>
