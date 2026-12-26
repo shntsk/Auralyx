@@ -141,5 +141,5 @@
     <string name="jam_profile">Jam</string>
     <string name="remote_this_phone">Este celular</string>
     <string name="permission_run_command">executar comandos de plugins do Auralyx</string>
-    <string name="permission_run_command_about">Permite que o aplicativo execute comandos oferecidos pelos seus plugins do nori.</string>
+    <string name="permission_run_command_about">Permite que o aplicativo execute comandos oferecidos pelos seus plugins do Auralyx.</string>
 </resources>
