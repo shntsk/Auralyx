@@ -43,7 +43,7 @@ fn named(template: &str, name: &str) -> String {
     template.replace("%1$s", name)
 }
 
-/// Why nori's curve doesn't fit device `name`.
+/// Why Auralyx's curve doesn't fit device `name`.
 fn limit(name: &str, l: EqLimit) -> String {
     let pair = |t: &str, min: f32, max: f32| named(t, name).replace("%2$s", &number(min)).replace("%3$s", &number(max));
     match l {
@@ -99,7 +99,7 @@ pub fn lines(view: Option<&OnboardView>, prefs: &StoredPrefs) -> Vec<String> {
     let mut out = Vec::new();
     let key = tr("U: more");
     if view.choice {
-        let place = if view.on_device { named(tr("On %1$s"), name) } else { tr("In nori").into() };
+        let place = if view.on_device { named(tr("On %1$s"), name) } else { tr("In Auralyx").into() };
         out.push(format!("{place} · {key}"));
     }
     match &view.read {
@@ -115,7 +115,7 @@ pub fn lines(view: Option<&OnboardView>, prefs: &StoredPrefs) -> Vec<String> {
                 out.push(tr("Not saved yet · RMS error %1$.2f dB").replace("%1$.2f", &format!("{:.2}", fit.rms_db)));
             }
             if view.on_device && !writable {
-                out.push(named(tr("nori’s EQ is off for this output. %1$s is read-only."), name));
+                out.push(named(tr("Auralyx’s EQ is off for this output. %1$s is read-only."), name));
             }
             let held = preview(view).map_or(curve, |fit| &fit.curve);
             let mut said: Vec<String> = slot.iter().map(|s| named(tr("Active slot %1$s"), s)).collect();
@@ -137,7 +137,7 @@ pub fn menu(view: Option<&OnboardView>) -> Option<Overlay> {
     let (view, name) = shown(view)?;
     let mut options: Vec<(String, String)> = Vec::new();
     if view.choice {
-        options.push((tr("In nori").into(), "nori".into()));
+        options.push((tr("In Auralyx").into(), "Auralyx".into()));
         options.push((named(tr("On %1$s"), name), "device".into()));
     }
     let writable = matches!(view.read, OnboardRead::Ready { writable: true, .. });
@@ -146,7 +146,7 @@ pub fn menu(view: Option<&OnboardView>) -> Option<Overlay> {
             options.push((named(tr("Save to %1$s"), name), "save".into()));
             options.push((named(tr("Load from %1$s"), name), "read".into()));
         } else {
-            options.push((named(tr("Fit nori’s curve to %1$s"), name), "fit".into()));
+            options.push((named(tr("Fit Auralyx’s curve to %1$s"), name), "fit".into()));
         }
     }
     match view.read {
@@ -162,7 +162,7 @@ pub fn picked(value: &str, view: Option<&OnboardView>) -> (Option<crate::app::Cm
     use crate::app::Cmd;
     let cmd = |c| (Some(Cmd::OnboardEq(c)), None);
     match value {
-        "nori" => cmd(OnboardCmd::Choose(EqPlace::Nori)),
+        "Auralyx" => cmd(OnboardCmd::Choose(EqPlace::Nori)),
         "device" => cmd(OnboardCmd::Choose(EqPlace::Device)),
         "fit" => cmd(OnboardCmd::Fit),
         "read" => cmd(OnboardCmd::Read),
@@ -199,10 +199,10 @@ mod tests {
             _ => Vec::new(),
         };
         let previewing = view(true, OnboardSave::Preview { fit: OnboardFit { curve: curve.clone(), rms_db: 0.27 } }, true);
-        assert_eq!(values(&view(true, OnboardSave::Idle, false)), ["nori", "device"]);
-        assert_eq!(values(&view(true, OnboardSave::Idle, true)), ["nori", "device", "fit"]);
-        assert_eq!(values(&view(false, OnboardSave::Idle, true)), ["nori", "device"]);
-        assert_eq!(values(&previewing), ["nori", "device", "save", "read"]);
+        assert_eq!(values(&view(true, OnboardSave::Idle, false)), ["Auralyx", "device"]);
+        assert_eq!(values(&view(true, OnboardSave::Idle, true)), ["Auralyx", "device", "fit"]);
+        assert_eq!(values(&view(false, OnboardSave::Idle, true)), ["Auralyx", "device"]);
+        assert_eq!(values(&previewing), ["Auralyx", "device", "save", "read"]);
         assert!(lines(Some(&previewing), &StoredPrefs::default()).iter().any(|l| l.contains("0.27")));
         let (cmd, confirm) = picked("save", Some(&previewing));
         assert!(cmd.is_none());
