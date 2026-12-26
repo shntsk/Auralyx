@@ -318,7 +318,7 @@
     <string name="settings_backup_favorites_warning">As configurações foram restauradas, mas não foi possível salvar alguns favoritos.</string>
     <string name="settings_backup_no_password">Defina uma senha para o backup.</string>
     <string name="settings_backup_wrong_password">A senha não conseguiu desbloquear o backup. O cabeçalho do backup pode estar danificado.</string>
-    <string name="settings_backup_not_backup">Isso não é um backup do nori.</string>
+    <string name="settings_backup_not_backup">Isso não é um backup do Auralyx.</string>
     <string name="settings_backup_newer">Criado por uma versão mais recente do nori: atualize para restaurá-lo.</string>
     <string name="settings_backup_damaged">O backup está danificado.</string>
     <string name="settings_backup_database_read">Não foi possível ler as configurações do backup.</string>
@@ -346,7 +346,7 @@
     <string name="remove_profile_title">Remover %1$s?</string>
     <string name="remove_profile_text">Tudo o que o Auralyx armazena para ele neste dispositivo vai junto.</string>
     <string name="profiles_unsaved">Não foi possível salvar os perfis.</string>
-    <string name="settings_music_folder_detail">Bibliotecas exibidas no nori. Toque em uma para ocultá-la.</string>
+    <string name="settings_music_folder_detail">Bibliotecas exibidas no Auralyx. Toque em uma para ocultá-la.</string>
     <string name="settings_alt_bitrate">Limite de taxa de bits no segundo endereço</string>
     <string name="settings_alt_bitrate_none">Sem limite</string>
     <string name="settings_hint_crossfade">Uma música faz fade para a próxima</string>
@@ -475,7 +475,7 @@
     <string name="onboard_preamp">Pré-amplificação %1$s</string>
     <string name="onboard_slot">Faixa ativa %1$s</string>
     <string name="onboard_copy">Copiar para o Auralyx</string>
-    <string name="onboard_copy_hint">Substitui suas bandas e desativa o EQ no nori. %1$s continua reproduzindo sua curva.</string>
+    <string name="onboard_copy_hint">Substitui suas bandas e desativa o EQ no Auralyx. %1$s continua reproduzindo sua curva.</string>
     <string name="onboard_copy_range">o Auralyx não consegue copiar esta curva: um valor está fora do intervalo permitido.</string>
     <string name="onboard_fit">Ajustar a curva do Auralyx a %1$s</string>
     <string name="onboard_fit_hint">Pré-visualize o que pode ser reproduzido. O EQ atual será mantido até você salvar.</string>
