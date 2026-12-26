@@ -22,12 +22,12 @@ extension Say {
         case "NoPassword": return L("Enter a password.")
         case "WrongPassword": return L("Wrong password, or the file is damaged.")
         case "NotABackup": return L("That isn’t a Auralyx backup.")
-        case "Newer": return L("This backup was made by a newer nori. Update Auralyx to restore it.")
+        case "Newer": return L("This backup was made by a newer Auralyx. Update Auralyx to restore it.")
         case "Damaged": return L("The backup is damaged.")
         case "Database": return database
         case "File", "Local": return detail
         case "Unreadable": return L("That isn’t a Auralyx plugin, or it is damaged.")
-        case "Api": return L("This plugin was made for another version of nori.")
+        case "Api": return L("This plugin was made for another version of Auralyx.")
         case "Needs": return LF("This plugin needs what this Auralyx lacks: %1$@.", detail ?? "")
         case "Signature": return L("The plugin’s signature doesn’t match its author’s.")
         case "OtherKey": return L("Another author signed this version. Remove the plugin first to install it.")
@@ -148,8 +148,8 @@ extension Say {
     static func waits(_ name: String, _ wait: String) -> String {
         switch wait {
         case "Install": return LF("This profile plays from %1$@, a plugin that isn’t installed.", name)
-        case "Update": return LF("This profile plays from %1$@, a plugin being updated for this version of nori.", name)
-        case "UpdateByUser": return LF("This profile plays from %1$@, a plugin with an update for this version of nori.", name)
+        case "Update": return LF("This profile plays from %1$@, a plugin being updated for this version of Auralyx.", name)
+        case "UpdateByUser": return LF("This profile plays from %1$@, a plugin with an update for this version of Auralyx.", name)
         case "TurnOn": return LF("This profile plays from %1$@, a plugin that’s off.", name)
         case "PluginsOn": return LF("This profile plays from %1$@, a plugin, and plugins are off.", name)
         default: return LF("This profile plays from %1$@, a plugin, which can’t run here.", name)
