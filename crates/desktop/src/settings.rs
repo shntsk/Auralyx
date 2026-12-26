@@ -2974,7 +2974,7 @@ mod tests {
         let facts = Facts { rules: nori_core::browse::profile_rules(false), ..Default::default() };
         let about = groups(&StoredPrefs::default(), &facts, &Kinds::builtin(), &Plugged::default(), SettingsPage::About, OCTOBER);
         let titles: Vec<&str> = about.iter().map(|(t, _)| t.as_str()).collect();
-        assert_eq!(titles, ["nori", "Updates", words::under_the_hood(), words::open_source()]);
+        assert_eq!(titles, ["Auralyx", "Updates", words::under_the_hood(), words::open_source()]);
         let version = &about[0].1[0];
         assert_eq!((version.kind, version.title.as_str(), version.button.as_str()), (FACT, concat!("Auralyx ", env!("CARGO_PKG_VERSION")), words::copy_it()));
         assert!(version.detail.starts_with("Desktop "), "the client and platform under it: {}", version.detail);
