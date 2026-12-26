@@ -328,7 +328,7 @@
     <string name="settings_backup_no_password">Ustaw hasło do kopii.</string>
     <string name="settings_backup_wrong_password">Hasło nie otwiera kopii. Nagłówek kopii może być uszkodzony.</string>
     <string name="settings_backup_not_backup">To nie jest kopia Auralyx.</string>
-    <string name="settings_backup_newer">Utworzona przez nowsze nori: zaktualizuj, aby przywrócić.</string>
+    <string name="settings_backup_newer">Utworzona przez nowsze Auralyx: zaktualizuj, aby przywrócić.</string>
     <string name="settings_backup_damaged">Kopia jest uszkodzona.</string>
     <string name="settings_backup_database_read">Nie udało się odczytać ustawień do kopii.</string>
     <string name="settings_backup_database_write">Nie udało się zapisać przywróconych ustawień.</string>
