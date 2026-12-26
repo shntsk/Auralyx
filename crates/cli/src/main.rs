@@ -1,4 +1,4 @@
-//! nori's terminal client: a full-screen player (ratatui over crossterm), or with `--script` (or
+//! Auralyx's terminal client: a full-screen player (ratatui over crossterm), or with `--script` (or
 //! `--search`, `--play`, `--wav`, `--devices`) a non-interactive player for scripts and renders.
 
 mod app;
@@ -158,7 +158,7 @@ fn run() {
     let ran = runner::run(o);
     nori_core::recovery::ended();
     if let Err(e) = ran {
-        term::to_terminal(&format!("nori: {e}\n"));
+        term::to_terminal(&format!("Auralyx: {e}\n"));
         std::process::exit(1);
     }
 }
