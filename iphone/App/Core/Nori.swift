@@ -183,7 +183,7 @@ final class Nori {
         }
     }
 
-    private static let leftOutOfSight = "nori.leftOutOfSight"
+    private static let leftOutOfSight = "Auralyx.leftOutOfSight"
 
     private func say(repaired d: [String: Any]) {
         let words = Say.repaired(saved: d["saved"] as? Bool ?? true, lost: d["lost"] as? [String] ?? [])
