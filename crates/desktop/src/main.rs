@@ -1,4 +1,4 @@
-//! nori's Slint desktop client over the core and nori-engine; this crate only draws and forwards input.
+//! Auralyx's Slint desktop client over the core and nori-engine; this crate only draws and forwards input.
 // A window of its own on Windows, with no console behind it.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
@@ -63,14 +63,14 @@ fn main() -> Result<(), String> {
     finish(run).inspect_err(|e| unopened(e))
 }
 
-/// Says why nori does not open, where it was started with no terminal to read it in: opened from a menu it
+/// Says why Auralyx does not open, where it was started with no terminal to read it in: opened from a menu it
 /// would just not appear.
 fn unopened(why: &str) {
     use std::io::IsTerminal;
     if cfg!(feature = "test-control") || std::io::stderr().is_terminal() {
         return;
     }
-    rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("nori").set_description(why).show();
+    rfd::MessageDialog::new().set_level(rfd::MessageLevel::Error).set_title("Auralyx").set_description(why).show();
 }
 
 /// Runs `body`; on macOS a panic starts the process again in place, elsewhere it unwinds so the
@@ -82,7 +82,7 @@ fn finish(body: impl FnOnce() -> Result<(), String>) -> Result<(), String> {
         if ran.is_err() {
             nori_host::desktop::watch::restart_now();
         }
-        ran.unwrap_or_else(|_| Err("nori stopped at a panic".into()))
+        ran.unwrap_or_else(|_| Err("Auralyx stopped at a panic".into()))
     };
     body()
 }
@@ -104,7 +104,7 @@ fn run() -> Result<(), String> {
     #[cfg(all(feature = "test-control", unix))]
     let mut control_socket = None;
     let (mut url, mut user, mut password) = (None, None, String::new());
-    // A pairing code or jam invitation clicked outside nori: the system starts nori with it (the `nori`
+    // A pairing code or jam invitation clicked outside nori: the system starts Auralyx with it (the `Auralyx`
     // scheme its package registers).
     let mut link = None;
     let mut args = std::env::args().skip(1);
@@ -119,7 +119,7 @@ fn run() -> Result<(), String> {
             "--password" => password = v()?,
             "--silent-output" => output = Some(nori_host::desktop::Output::Silent),
             given if app::takes_link(given) => link = Some(a),
-            // A link of a kind a newer nori takes: the app opens without it.
+            // A link of a kind a newer Auralyx takes: the app opens without it.
             given if given.starts_with("nori:") => {}
             // Asked for, so no error: one opens a dialog where there is no terminal (`unopened`), and a script waits on it.
             "--help" => {
@@ -148,7 +148,7 @@ fn run() -> Result<(), String> {
     let handed = nori_host::desktop::instance::Given { server: given.clone(), link: link.clone(), activation: std::env::var("XDG_ACTIVATION_TOKEN").ok() };
     #[cfg_attr(not(windows), allow(unused_mut))]
     let mut claimed = nori_host::desktop::instance::claim(&data, Client::Desktop, &handed);
-    // A nori that holds the folder but is hung: on Windows the user may end it, and this launch goes on.
+    // A Auralyx that holds the folder but is hung: on Windows the user may end it, and this launch goes on.
     #[cfg(windows)]
     if matches!(claimed, Ok(Claim::Unanswered | Claim::Stuck)) && nori_host::desktop::instance::end_stuck_if_asked() {
         claimed = nori_host::desktop::instance::claim(&data, Client::Desktop, &handed);
@@ -157,9 +157,9 @@ fn run() -> Result<(), String> {
         Ok(Claim::Held(held)) => (Some(held), None),
         Ok(Claim::Unlocked(e)) => (None, Some(e)),
         Ok(Claim::Shown) => return Ok(()),
-        Ok(Claim::Unanswered) => return Err(format!("nori is running on {} and did not answer", data.display())),
-        Ok(Claim::Stuck) => return Err(format!("nori is running on {} and does not let go of it", data.display())),
-        Ok(Claim::Running(_)) => return Err(format!("nori is running in a terminal on {}", data.display())),
+        Ok(Claim::Unanswered) => return Err(format!("Auralyx is running on {} and did not answer", data.display())),
+        Ok(Claim::Stuck) => return Err(format!("Auralyx is running on {} and does not let go of it", data.display())),
+        Ok(Claim::Running(_)) => return Err(format!("Auralyx is running in a terminal on {}", data.display())),
         Err(e) => return Err(format!("{}: {e}", data.display())),
     };
     let crashed = nori_host::keep_log(&data);
