@@ -161,8 +161,8 @@ final class Theme {
     static let modes = ["SYSTEM", "LIGHT", "DARK", "MIDNIGHT"]
     static let seasons = ["SPRING", "SUMMER", "AUTUMN", "WINTER"]
 
-    private(set) var mode = UserDefaults.standard.string(forKey: "nori.mode") ?? "SYSTEM"
-    private(set) var season = UserDefaults.standard.string(forKey: "nori.season") ?? "FOLLOW"
+    private(set) var mode = UserDefaults.standard.string(forKey: "Auralyx.mode") ?? "SYSTEM"
+    private(set) var season = UserDefaults.standard.string(forKey: "Auralyx.season") ?? "FOLLOW"
     private(set) var worn: NoriLook
     private(set) var look: Look
     /// The `motion` setting: FULL, REDUCED or EINK. The system's Reduce Motion counts as REDUCED.
@@ -171,7 +171,7 @@ final class Theme {
     @ObservationIgnored private var measured: [String: Look] = [:]
 
     init() {
-        let w = Theme.wear(UserDefaults.standard.string(forKey: "nori.season") ?? "FOLLOW", UserDefaults.standard.string(forKey: "nori.mode") ?? "SYSTEM",
+        let w = Theme.wear(UserDefaults.standard.string(forKey: "Auralyx.season") ?? "FOLLOW", UserDefaults.standard.string(forKey: "Auralyx.mode") ?? "SYSTEM",
                            dark: UITraitCollection.current.userInterfaceStyle == .dark)
         worn = w
         look = Look(w.worn)
@@ -189,8 +189,8 @@ final class Theme {
         mode = Setting.value("theme") ?? mode
         season = Setting.value("season") ?? season
         motionKind = UIAccessibility.isReduceMotionEnabled ? "REDUCED" : Setting.value("motion") ?? motionKind
-        UserDefaults.standard.set(mode, forKey: "nori.mode")
-        UserDefaults.standard.set(season, forKey: "nori.season")
+        UserDefaults.standard.set(mode, forKey: "Auralyx.mode")
+        UserDefaults.standard.set(season, forKey: "Auralyx.season")
         settle()
     }
 
