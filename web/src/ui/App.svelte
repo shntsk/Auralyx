@@ -561,7 +561,7 @@
     {#if shared.signedIn}<p class="quiet-line">{W.sharedElsewhere(shared.name)}</p>{/if}
     <a class="pill" id="shared-app" href={shared.app}>{W.openInNori}</a>
     {#if shared.public}<a class="pill quiet" id="shared-public" href={shared.public} rel="noreferrer">{W.playInBrowser}</a>{/if}
-    <p class="quiet-line">{W.getNori()[0]}<a href="https://norifm.com">norifm.com</a>{W.getNori()[1]}</p>
+    <p class="quiet-line">{W.getNori()[0]}<a href="https://norifm.com">Auralyx</a>{W.getNori()[1]}</p>
     <a class="text-action" href="/">{W.back}</a>
   </div>
 {:else if phase === "elsewhere"}
